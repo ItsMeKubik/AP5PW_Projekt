@@ -1,5 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <ItemGroup>
+    <ProjectReference Include="..\Utulek.Domain\Utulek.Domain.csproj" />
+    <ProjectReference Include="..\Utulek.Infrastructure\Utulek.Infrastructure.csproj" />
+    <ProjectReference Include="..\Utulek.Application\Utulek.Application.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

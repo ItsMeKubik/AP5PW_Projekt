@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="Utulek.Application/Utulek.Application.csproj" />
+  <Project Path="Utulek.Domain/Utulek.Domain.csproj" />
+  <Project Path="Utulek.Infrastructure/Utulek.Infrastructure.csproj" />
   <Project Path="Utulek.Web/Utulek.Web.csproj" />
 </Solution>
