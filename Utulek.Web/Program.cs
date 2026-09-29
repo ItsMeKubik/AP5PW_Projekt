@@ -1,7 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using Utulek.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var connectionString = builder.Configuration.GetConnectionString("MySQL");
+var serverVersion = ServerVersion.AutoDetect(connectionString);
+builder.Services.AddDbContext<UtulekDbContext>(optionBuilder => optionBuilder.UseMySql(connectionString,serverVersion));
 
 var app = builder.Build();
 
