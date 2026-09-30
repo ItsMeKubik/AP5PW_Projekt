@@ -3,6 +3,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Utulek.Domain.Entities
 {
+
+    [Table(nameof(Payment))]
     public class Payment : Entity<int>
     {
         [Required]

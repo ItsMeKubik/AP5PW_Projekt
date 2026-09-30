@@ -1,20 +1,22 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Utulek.Domain.Entities.Interfaces;
 
 namespace Utulek.Domain.Entities
 {
+    [Table(nameof(Animal))]
     public class Animal : Entity<int>
     {
         [Required]
         [MaxLength(50)]
         public required string Name {get;set;}
-        public AnimalGender Gender {get;set;}
+        public required AnimalGender Gender {get;set;}
         
         [Required]
-        public int Age {get;set;}
+        public required int Age {get;set;}
 
         [Required]
-        public AnimalState State {get;set;}
+        public required AnimalState State {get;set;}
 
         [MaxLength(250)]
         public string? Description {get;set;}

@@ -4,6 +4,7 @@ using Utulek.Domain.Entities.Interfaces;
 
 namespace Utulek.Domain.Entities
 {
+    [Table(nameof(Adoption))]
     public class Adoption : Entity<int>
     {
         [Required]
@@ -14,11 +15,11 @@ namespace Utulek.Domain.Entities
         [ForeignKey(nameof(User))]
         public int UserId { get; set; }
 
-        public IUser<int> User { get; set; }
+        public IUser<int>? User { get; set; }
 
         [ForeignKey(nameof(Animal))]
         public int AnimalId { get; set; }
 
-        public Animal Animal { get; set; }
+        public Animal? Animal { get; set; }
     }
 }
