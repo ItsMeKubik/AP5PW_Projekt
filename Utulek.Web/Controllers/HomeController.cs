@@ -1,14 +1,22 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Utulek.Infrastructure;
 using Utulek.Web.Models;
 
 namespace Utulek.Web.Controllers;
 
 public class HomeController : Controller
 {
+    private readonly UtulekDbContext _context;
+    public HomeController(UtulekDbContext context)
+        {
+            _context = context;
+        }
     public IActionResult Index()
     {
-        return View();
+        var carousels = _context.Carousels.Include(c => c.Animal).ToList();
+        return View(carousels);
     }
 
     public IActionResult Privacy()
