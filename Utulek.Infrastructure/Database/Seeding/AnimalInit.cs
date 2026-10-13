@@ -15,7 +15,8 @@ namespace Utulek.Infrastructure
                 Gender = AnimalGender.Male,
                 Age = 4,
                 State = AnimalState.Adopted,
-                Description = "Distinguished gentleman"
+                Description = "Distinguished gentleman",
+                Type = AnimalType.Cat
             });
 
             animals.Add(new Animal()
@@ -25,7 +26,8 @@ namespace Utulek.Infrastructure
                 Gender = AnimalGender.Female,
                 Age = 1,
                 State = AnimalState.ForAdoption,
-                Description = "The Devil himself"
+                Description = "The Devil himself",
+                Type = AnimalType.Cat
             });
 
             return animals;

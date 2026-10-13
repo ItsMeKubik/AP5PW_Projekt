@@ -21,6 +21,8 @@ namespace Utulek.Domain.Entities
         [MaxLength(250)]
         public string? Description {get;set;}
 
+        public required AnimalType Type {get;set;}
+
     }
 }
 

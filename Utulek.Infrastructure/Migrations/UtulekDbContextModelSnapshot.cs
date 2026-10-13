@@ -77,6 +77,9 @@ namespace Utulek.Infrastructure.Migrations
                     b.Property<int>("State")
                         .HasColumnType("int");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Animal");
@@ -89,7 +92,8 @@ namespace Utulek.Infrastructure.Migrations
                             Description = "Distinguished gentleman",
                             Gender = 0,
                             Name = "Vilíček",
-                            State = 1
+                            State = 1,
+                            Type = 0
                         },
                         new
                         {
@@ -98,7 +102,8 @@ namespace Utulek.Infrastructure.Migrations
                             Description = "The Devil himself",
                             Gender = 1,
                             Name = "Minda",
-                            State = 0
+                            State = 0,
+                            Type = 0
                         });
                 });
 

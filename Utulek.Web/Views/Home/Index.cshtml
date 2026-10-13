@@ -4,28 +4,41 @@
 @{
     ViewData["Title"] = "Úvodní stránka";
 }
-
+<section style="padding: 85px 20px 45px; text-align: center;">
+    <div class="container">
+        <span>Místo plné druhých šancí!</span>
+        <h1>Každé zvířátko si zaslouží domov.</h1>
+        <p>
+            V našem útulku dostávají zvířátka novou naději. Poznejte jejich příběhy a pomozte nám měnit jejich životy k
+            lepšímu.
+        </p>
+    </div>
+</section>
 <!-- Pokud v databázi nějaké obrázky jsou, vykreslíme slider -->
 @if (Model != null && Model.Any())
 {
     <div id="utulekSlider" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
             
-            @{ var isFirst = true; }
+            @{
+                var isFirst = true;
+            }
             
             @foreach (var item in Model)
             {
                 <!-- První prvek musí mít třídu 'active' -->
                 <div class="carousel-item @(isFirst ? "active" : "")">
-                    <img src="@item.ImageSrc" class="d-block w-100" alt="@item.Title" style="max-height: 500px; object-fit: cover;">
+                    <img src="@item.ImageSrc" class="d-block w-100" alt="@item.Title"
+                         style="max-height: 500px; object-fit: cover;">
                     
-                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0,0,0,0.5); border-radius: 10px;">
+                    <div class="carousel-caption d-none d-md-block"
+                         style="background-color: rgba(0,0,0,0.5); border-radius: 10px;">
                         <h5>@item.Title</h5>
                         
                         <!-- Pokud je fotka napojená na zvíře, vypíšeme jeho jméno -->
                         @if (item.Animal != null)
                         {
-                            @if(item.Animal.Gender == AnimalGender.Male)
+                            @if (item.Animal.Gender == AnimalGender.Male)
                             {
                                 <p>Tohle je @item.Animal.Name! Jeho stav:
                                     @switch (item.Animal.State)
@@ -41,11 +54,11 @@
                                             break;
                                         case AnimalState.Departed:
                                             @:Kocourek již není k dispozici v našem útulku
-                                            break;  
+                                            break;
                                     }
                                 </p>
                             }
-                            else if(item.Animal.Gender == AnimalGender.Female)
+                            else if (item.Animal.Gender == AnimalGender.Female)
                             {
                                 <p>Tohle je @item.Animal.Name! Její stav:
                                     @switch (item.Animal.State)
@@ -61,10 +74,16 @@
                                             break;
                                         case AnimalState.Departed:
                                             @:Kočička již není k dispozici v našem útulku
-                                            break;  
+                                            break;
                                     }
                                 </p>
                             }
+                            <p>@item.Animal.Description</p>
+                            <div class="d-flex justify-content-center align-items-center" style="min-height: 100px;">
+                                <button type="button" class="btn find-more-btn">
+                                    <span aria-hidden=true class="fs-3 fw-bold">Zjistěte víc!</span>
+                                </button>
+                            </div>
                         }
                     </div>
                 </div>
@@ -77,6 +96,7 @@
         <button class="carousel-control-prev" type="button" data-bs-target="#utulekSlider" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Předchozí</span>
+        
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#utulekSlider" data-bs-slide="next">
             <span class="carousel-control-next-icon" aria-hidden="true"></span>
@@ -84,3 +104,56 @@
         </button>
     </div>
 }
+
+<section class="home-about">
+    <div class="container">
+        MALÉ SKUTKY, VELKÁ LÁSKA
+        <h2>Pomáháme těm, kteří si sami pomoci nemohou.</h2>
+    </div>
+    <p>
+        Každé zvířátko má svůj vlastní příběh. Všechna si ale zaslouží lásku.
+    </p>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eos sequi aspernatur minima ratione tenetur minus
+        non distinctio voluptates eum tempore, illo obcaecati consectetur repellat asperiores nesciunt unde. Qui,
+        saepe eos.</p>
+    </section>
+   
+   
+    <section class="animal-gallery">
+        <div class="container">
+            <h2>SEZNAMTE SE</h2>
+            <h3>Naši zvířecí kamarádi</h3>
+            <p>Prohlédněte si některé z našich svěřenců.</p>
+        </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <img src="~/images/vilicek.jpg" class="gallery-img" alt="Zvíře 1" />
+                </div>
+
+                <div class="col-md-4">
+                    <img src="~/images/minda.jpg" class="gallery-img" alt="Zvíře 2" />
+                </div>
+
+                <div class="col-md-4">
+                    <img src="~/images/animal.jpg" class="gallery-img" alt="Zvíře 3" />
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <img src="~/images/animal.jpg" class="gallery-img" alt="Zvíře 4" />
+                </div>
+
+                <div class="col-md-6">
+                    <img src="~/images/animal.jpg" class="gallery-img" alt="Zvíře 5" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Carousel bude zobrazovat stále popis zvířete 
+ Obrázky po hoveru zobrazí také popis - po kliknutí přesun na stránku zvířete
+ Zjistěte víc přesune na stránku o nás
+ Ve footeru udělat nějaké fake linky na socialní sítě
+ Vytvořit logo--> >
