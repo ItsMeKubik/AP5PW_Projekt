@@ -22,6 +22,116 @@ namespace Utulek.Infrastructure.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1,
+                            RoleId = 1
+                        });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
+
             modelBuilder.Entity("Utulek.Domain.Entities.Adoption", b =>
                 {
                     b.Property<int>("Id")
@@ -62,6 +172,9 @@ namespace Utulek.Infrastructure.Migrations
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
+                    b.Property<int>("AnimalCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .HasMaxLength(250)
                         .HasColumnType("varchar(250)");
@@ -74,13 +187,15 @@ namespace Utulek.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<int>("NumberOfAdoptees")
+                        .HasColumnType("int");
+
                     b.Property<int>("State")
                         .HasColumnType("int");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("AnimalCategoryId");
 
                     b.ToTable("Animal");
 
@@ -89,41 +204,81 @@ namespace Utulek.Infrastructure.Migrations
                         {
                             Id = 1,
                             Age = 4,
+                            AnimalCategoryId = 1,
                             Description = "Distinguished gentleman",
                             Gender = 0,
                             Name = "Vilíček",
-                            State = 1,
-                            Type = 0
+                            NumberOfAdoptees = 1,
+                            State = 1
                         },
                         new
                         {
                             Id = 2,
                             Age = 1,
+                            AnimalCategoryId = 1,
                             Description = "The Devil himself",
                             Gender = 1,
                             Name = "Minda",
-                            State = 0,
-                            Type = 0
+                            NumberOfAdoptees = 0,
+                            State = 0
                         },
                         new
                         {
                             Id = 3,
                             Age = 5,
+                            AnimalCategoryId = 2,
                             Description = "Umí mluvit",
                             Gender = 0,
                             Name = "Karel",
-                            State = 3,
-                            Type = 2
+                            NumberOfAdoptees = 2,
+                            State = 3
                         },
                         new
                         {
                             Id = 4,
                             Age = 4,
+                            AnimalCategoryId = 3,
                             Description = "Spí 20 hodin denně",
                             Gender = 1,
                             Name = "Božena",
-                            State = 0,
-                            Type = 3
+                            NumberOfAdoptees = 0,
+                            State = 0
+                        });
+                });
+
+            modelBuilder.Entity("Utulek.Domain.Entities.AnimalCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AnimalType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Breed")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AnimalCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AnimalType = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AnimalType = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AnimalType = 3
                         });
                 });
 
@@ -173,6 +328,22 @@ namespace Utulek.Infrastructure.Migrations
                             ImageAlt = "Vilíček pod stromečkem",
                             ImageSrc = "/images/vilicek.jpg",
                             Title = "Vilíček UwU"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AnimalId = 3,
+                            ImageAlt = "Papoušek Karel",
+                            ImageSrc = "/images/karel.jpg",
+                            Title = "Karel"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AnimalId = 4,
+                            ImageAlt = "Křečka Božena",
+                            ImageSrc = "/images/bozena.jpeg",
+                            Title = "Božena"
                         });
                 });
 
@@ -218,10 +389,12 @@ namespace Utulek.Infrastructure.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
                         .HasColumnType("longtext");
 
                     b.Property<string>("Email")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("tinyint(1)");
@@ -239,10 +412,12 @@ namespace Utulek.Infrastructure.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("NormalizedEmail")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
 
                     b.Property<string>("NormalizedUserName")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
 
                     b.Property<string>("PasswordHash")
                         .HasColumnType("longtext");
@@ -260,11 +435,142 @@ namespace Utulek.Infrastructure.Migrations
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("UserName")
-                        .HasColumnType("longtext");
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("User");
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "8ba6b26d-ba9f-4892-a0cc-2ffbc5a9d86f",
+                            Email = "admin@utulek.cz",
+                            EmailConfirmed = true,
+                            FirstName = "Hlavní",
+                            LastName = "Admin",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@UTULEK.CZ",
+                            NormalizedUserName = "ADMIN@",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOoUV+n9/UYykTqpvm1yeMA4EVoVCh3ikq6m7Kzll1J+wS7QGlXVhU0Dv06s50Mwyg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a",
+                            TwoFactorEnabled = false,
+                            UserName = "admin"
+                        });
+                });
+
+            modelBuilder.Entity("Utulek.Infrastructure.Role", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ConcurrencyStamp = "9facaa08-6b31-4137-8946-f9a9fd3911c9",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ConcurrencyStamp = "731b43f6-6b28-45f7-a6d6-a8f7d5f77f01",
+                            Name = "Manager",
+                            NormalizedName = "MANAGER"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ConcurrencyStamp = "be4fdc63-1135-4f7f-8e15-a85f28b808b6",
+                            Name = "Customer",
+                            NormalizedName = "CUSTOMER"
+                        });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
+                {
+                    b.HasOne("Utulek.Infrastructure.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
+                {
+                    b.HasOne("Utulek.Infrastructure.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
+                {
+                    b.HasOne("Utulek.Infrastructure.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
+                {
+                    b.HasOne("Utulek.Infrastructure.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Utulek.Infrastructure.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
+                {
+                    b.HasOne("Utulek.Infrastructure.Identity.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Utulek.Domain.Entities.Adoption", b =>
@@ -286,6 +592,17 @@ namespace Utulek.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Utulek.Domain.Entities.Animal", b =>
+                {
+                    b.HasOne("Utulek.Domain.Entities.AnimalCategory", "AnimalCategory")
+                        .WithMany("Animals")
+                        .HasForeignKey("AnimalCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AnimalCategory");
+                });
+
             modelBuilder.Entity("Utulek.Domain.Entities.Carousel", b =>
                 {
                     b.HasOne("Utulek.Domain.Entities.Animal", "Animal")
@@ -304,6 +621,11 @@ namespace Utulek.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Adoption");
+                });
+
+            modelBuilder.Entity("Utulek.Domain.Entities.AnimalCategory", b =>
+                {
+                    b.Navigation("Animals");
                 });
 #pragma warning restore 612, 618
         }
