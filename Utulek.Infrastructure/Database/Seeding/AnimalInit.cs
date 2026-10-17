@@ -16,7 +16,8 @@ namespace Utulek.Infrastructure
                 Age = 4,
                 State = AnimalState.Adopted,
                 Description = "Distinguished gentleman",
-                Type = AnimalType.Cat
+                AnimalCategoryId = 1,
+                NumberOfAdoptees = 1 
             });
 
             animals.Add(new Animal()
@@ -27,7 +28,8 @@ namespace Utulek.Infrastructure
                 Age = 1,
                 State = AnimalState.ForAdoption,
                 Description = "The Devil himself",
-                Type = AnimalType.Cat
+                AnimalCategoryId = 1,
+                NumberOfAdoptees = 0
             });
 
             animals.Add(new Animal()
@@ -38,7 +40,8 @@ namespace Utulek.Infrastructure
                 Age = 5,
                 State = AnimalState.Departed,
                 Description = "Umí mluvit",
-                Type = AnimalType.Parrot
+                AnimalCategoryId = 2,
+                NumberOfAdoptees = 2
             });
 
             animals.Add(new Animal()
@@ -49,12 +52,11 @@ namespace Utulek.Infrastructure
                 Age = 4,
                 State = AnimalState.ForAdoption,
                 Description = "Spí 20 hodin denně",
-                Type = AnimalType.Hamster
+                AnimalCategoryId = 3,
+                NumberOfAdoptees = 0
             });
 
             return animals;
         }
     } 
 }
-
-

@@ -7,12 +7,12 @@ namespace Utulek.Domain.Entities
     {
         [Required]
         [MaxLength(255)]
-        public required string ImageSrc { get; set; }   // Zde bude text např. "/images/minda_slider.jpg"
+        public required string ImageSrc { get; set; } 
+        
         public required string ImageAlt { get; set; }
         [MaxLength(50)]
-        public string? Title { get; set; } // Nadpis, který může svítit přes fotku
+        public string? Title { get; set; } 
         
-        // Vazba na konkrétní zvíře (nullable, aby šlo přidat i obecný banner bez zvířete)
         [ForeignKey(nameof(Animal))]
         public int? AnimalId { get; set; }
         public Animal? Animal { get; set; }

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Runtime.Versioning;
 using Utulek.Domain.Entities.Interfaces;
 
 namespace Utulek.Domain.Entities
@@ -10,6 +11,8 @@ namespace Utulek.Domain.Entities
         [Required]
         [MaxLength(50)]
         public required string Name {get;set;}
+
+        [Required]
         public required AnimalGender Gender {get;set;}
         
         [Required]
@@ -21,7 +24,13 @@ namespace Utulek.Domain.Entities
         [MaxLength(250)]
         public string? Description {get;set;}
 
-        public required AnimalType Type {get;set;}
+        [Required]
+        public required int NumberOfAdoptees { get; set; }
+
+        [ForeignKey(nameof(AnimalCategory))]
+        public required int AnimalCategoryId { get; set; }
+
+        public AnimalCategory? AnimalCategory {get; set;}
 
     }
 }
