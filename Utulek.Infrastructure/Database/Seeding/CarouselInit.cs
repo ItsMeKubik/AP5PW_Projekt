@@ -25,6 +25,25 @@ namespace Utulek.Infrastructure
                 AnimalId = 1
             });
 
+            carousels.Add(new Carousel
+            {
+                Id = 3,
+                ImageSrc = "/images/karel.jpg",
+                Title = "Karel",
+                ImageAlt = "Papoušek Karel",
+                AnimalId = 3
+            });
+
+            carousels.Add(new Carousel
+            {
+                Id = 4,
+                ImageSrc = "/images/bozena.jpeg",
+                Title = "Božena",
+                ImageAlt = "Křečka Božena",
+                AnimalId = 4
+            });
+            
+
             return carousels;
         }
     } 

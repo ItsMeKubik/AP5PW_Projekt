@@ -104,6 +104,26 @@ namespace Utulek.Infrastructure.Migrations
                             Name = "Minda",
                             State = 0,
                             Type = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Age = 5,
+                            Description = "Umí mluvit",
+                            Gender = 0,
+                            Name = "Karel",
+                            State = 3,
+                            Type = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Age = 4,
+                            Description = "Spí 20 hodin denně",
+                            Gender = 1,
+                            Name = "Božena",
+                            State = 0,
+                            Type = 3
                         });
                 });
 

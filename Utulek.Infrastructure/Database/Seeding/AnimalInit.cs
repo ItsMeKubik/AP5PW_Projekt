@@ -30,6 +30,28 @@ namespace Utulek.Infrastructure
                 Type = AnimalType.Cat
             });
 
+            animals.Add(new Animal()
+            {
+                Id = 3,
+                Name = "Karel",
+                Gender = AnimalGender.Male,
+                Age = 5,
+                State = AnimalState.Departed,
+                Description = "Umí mluvit",
+                Type = AnimalType.Parrot
+            });
+
+            animals.Add(new Animal()
+            {
+                Id = 4,
+                Name = "Božena",
+                Gender = AnimalGender.Female,
+                Age = 4,
+                State = AnimalState.ForAdoption,
+                Description = "Spí 20 hodin denně",
+                Type = AnimalType.Hamster
+            });
+
             return animals;
         }
     } 
