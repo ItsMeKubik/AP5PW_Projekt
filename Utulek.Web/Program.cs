@@ -10,6 +10,11 @@ var connectionString = builder.Configuration.GetConnectionString("MySQL");
 var serverVersion = ServerVersion.AutoDetect(connectionString);
 builder.Services.AddDbContext<UtulekDbContext>(optionBuilder => optionBuilder.UseMySql(connectionString,serverVersion));
 
+
+builder.Services.AddScoped(typeof(Utulek.Infrastructure.Repositories.IRepository<>), typeof(Utulek.Infrastructure.Repositories.Repository<>));
+builder.Services.AddScoped<Utulek.Application.Interfaces.IAnimalService, Utulek.Application.Services.AnimalService>();
+builder.Services.AddScoped<Utulek.Application.Interfaces.ICarouselService, Utulek.Application.Services.CarouselService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

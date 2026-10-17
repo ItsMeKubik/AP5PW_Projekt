@@ -14,6 +14,21 @@ namespace Utulek.Infrastructure.Repositories
             _context = context;
             _dbSet = context.Set<T>();
         }
+        public IEnumerable<T> GetAll(string? includeProperties = null)
+        {
+            IQueryable<T> query = _dbSet;
+
+            // Pokud si služba vyžádá připojení dalších tabulek, přidáme je do SQL dotazu
+            if (!string.IsNullOrWhiteSpace(includeProperties))
+            {
+                foreach (var includeProp in includeProperties.Split(new char[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProp);
+                }
+            }
+
+            return query.ToList();
+        }
 
         public IEnumerable<T> GetAll()
         {

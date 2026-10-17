@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Utulek.Application.Interfaces;
 using Utulek.Infrastructure;
 using Utulek.Web.Models;
 
@@ -8,14 +9,17 @@ namespace Utulek.Web.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly UtulekDbContext _context;
-    public HomeController(UtulekDbContext context)
+    private readonly ICarouselService _carouselService;
+    public HomeController(ICarouselService carouselService)
         {
-            _context = context;
+            _carouselService = carouselService;
         }
     public IActionResult Index()
     {
-        var carousels = _context.Carousels.Include(c => c.Animal).ToList();
+        // 1. Získáme obrázky pro slider
+        var carousels = _carouselService.GetAllCarousels().ToList();
+        
+        // 2. Pošleme je do View
         return View(carousels);
     }
 

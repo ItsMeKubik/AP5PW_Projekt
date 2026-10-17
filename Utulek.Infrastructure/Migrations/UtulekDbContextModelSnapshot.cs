@@ -454,7 +454,7 @@ namespace Utulek.Infrastructure.Migrations
                         {
                             Id = 1,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "8ba6b26d-ba9f-4892-a0cc-2ffbc5a9d86f",
+                            ConcurrencyStamp = "bdd2ce9a-ee3f-4785-9d07-105a1cd4f8cf",
                             Email = "admin@utulek.cz",
                             EmailConfirmed = true,
                             FirstName = "Hlavní",
@@ -462,7 +462,7 @@ namespace Utulek.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@UTULEK.CZ",
                             NormalizedUserName = "ADMIN@",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOoUV+n9/UYykTqpvm1yeMA4EVoVCh3ikq6m7Kzll1J+wS7QGlXVhU0Dv06s50Mwyg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDHWSTTwKyDExIyAFQ1Awu6mSC8noLiI6EXZoOVXBeJ5d5UIFWcUO480LgQ4/7Mw/Q==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a",
                             TwoFactorEnabled = false,
@@ -502,21 +502,21 @@ namespace Utulek.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "9facaa08-6b31-4137-8946-f9a9fd3911c9",
+                            ConcurrencyStamp = "cebf598b-87ed-4a2a-9aa5-0687e04929bc",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "731b43f6-6b28-45f7-a6d6-a8f7d5f77f01",
+                            ConcurrencyStamp = "de5c1800-b315-4c10-b680-9fd3610ba8df",
                             Name = "Manager",
                             NormalizedName = "MANAGER"
                         },
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "be4fdc63-1135-4f7f-8e15-a85f28b808b6",
+                            ConcurrencyStamp = "381b82d2-6053-4c70-941d-84e1a22f8d08",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

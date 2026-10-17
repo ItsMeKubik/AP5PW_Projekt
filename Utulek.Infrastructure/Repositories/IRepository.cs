@@ -4,7 +4,7 @@ namespace Utulek.Infrastructure.Repositories
 {
     public interface IRepository<T> where T : class
     {
-        IEnumerable<T> GetAll();
+        IEnumerable<T> GetAll(string? includeProperties = null);
         T? GetById(int id);
         void Add(T entity);
         void Update(T entity);
