@@ -1,27 +1,27 @@
-/* using Utulek.Domain.Entities;
+using Utulek.Domain.Entities;
 
 public static class AnimalDisplayHelper
 {
     public static string GetAnimalName(
-    AnimalType type,
-    AnimalGender gender)
+        AnimalType? type,
+        AnimalGender gender)
     {
         bool male = gender == AnimalGender.Male;
+
         return type switch
         {
             AnimalType.Cat => male ? "Kocourek" : "Kočička",
             AnimalType.Dog => male ? "Pejsek" : "Fenka",
-            AnimalType.Parrot => male ? "Papoušek" : "Papoušek",
-            AnimalType.Hamster => male ? "Křeček" : "Křeček",
+            AnimalType.Parrot => "Papoušek",
+            AnimalType.Hamster => "Křeček",
             _ => "Zvířátko"
-            
         };
     }
 
     public static string GetStatusText(
         AnimalState state,
         AnimalGender gender,
-        AnimalType type)
+        AnimalType? type)
     {
         bool male = gender == AnimalGender.Male;
         string animalName = GetAnimalName(type, gender);
@@ -38,17 +38,17 @@ public static class AnimalDisplayHelper
     public static string GetIntroduction(Animal animal)
     {
         string possessive = animal.Gender switch
-        {   AnimalGender.Male && (AnimalType.Cat || AnimalType.Dog) => "Jeho",
-            AnimalGender.Female && (AnimalType.Cat || AnimalType.Dog) => "Její",
+        {   AnimalGender.Male => "Jeho",
+            AnimalGender.Female => "Její",
             _=> "Jeho"
         };
 
         string status = GetStatusText(
             animal.State,
             animal.Gender,
-            animal.Type
+            animal.AnimalCategory?.AnimalType
         );
 
         return $"Tohle je {animal.Name}! {possessive} stav: {status}";
     }
-}*/
+}

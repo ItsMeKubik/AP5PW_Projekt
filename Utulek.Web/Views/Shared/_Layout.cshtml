@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using System.Diagnostics.Eventing.Reader
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -14,7 +15,7 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm text-light navbar-custom">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Utulek.Web</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
@@ -24,38 +25,57 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Animals" asp-action="Cats">Kočky</a>
+                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Cats">Kočky</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Animals" asp-action="Dogs">Psi</a>
+                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Dogs">Psi</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Animals" asp-action="Hamsters">Křečci</a>
+                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Hamsters">Křečci</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Animals" asp-action="Parrots">Papoušci</a>
+                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Parrots">Papoušci</a>
                         </li>
                         <li class="nav-item">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="For-adption">Zvířátka k adopci</a>
+                            <a class="nav-link"
+                            asp-controller="Home"
+                            asp-action="For-adption">Zvířátka k adopci</a>
                         </li>
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home"
-                               asp-action="Rainbow-bridge">Duhová louka</a>
+                            <a class="nav-link"
+                            asp-controller="Home"
+                            asp-action="Rainbow-bridge">Duhová louka</a>
                         </li>
                         </ul>
                         <div class="dropdown">
-                            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            <button class="btn-account dropdown-toggle" type="button" data-bs-toggle="dropdown"
                                     aria-expanded="false">
                                 Účet
                             </button>
                             <ul class="dropdown-menu dropdown-menu-sm-end">
                                 <li><a class="dropdown-item" href="#">Moje adopce</a></li>
                                 <li><a class="dropdown-item" href="#">Nastavení účtu</a></li>
-                                <li><a class="dropdown-item" href="#">Přihlásit se</a></li>
-                                <!--if(User.Role == User.Role.Admin)
+                                @if (User.Identity?.IsAuthenticated != true)
+                                {
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Login">Přihlásit se</a></li>
+                                }
+                                else {
+                                    @if(User.IsInRole("Admin"))
                                     {
-                                        <li><a class="dropdown-item" href="#">Admin</a></li>
-                                    }-->
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Adoptions">Správa adopcí</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Animals">Správa zvířat</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Users">Správa uživatel</a></li>
+                                    }
+                                    else if(User.IsInRole("Manager"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Manager" asp-action="Adoptions">Správa adopcí</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Manager" asp-action="Animals">Správa zvířat</a></li>
+                                    }
+
+                                        <li><form asp-controller="Account" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item">Odhlásit se</button>
+                                            </form></li>
+                                }
+                                
                             </ul>
                         </div>
                     </div>
@@ -68,7 +88,7 @@
             </main>
         </div>
 
-        <footer class="text-light py-5 mt-5" style="background-color: #365c45;">
+        <footer class="text-light footer-custom">
             <div class="container">
 
                 <div class="row align-items-center gy-4">
@@ -108,7 +128,7 @@
                 <hr class="border-secondary my-4" />
 
                 <div class="d-flex flex-column flex-md-row justify-content-between
-                    align-items-center gap-2 small text-white-50">
+                    align-items-center gap-2 small text-light">
 
                     <span>
                         2026 - Útulek

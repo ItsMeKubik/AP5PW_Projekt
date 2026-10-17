@@ -1,10 +1,10 @@
-﻿@using System.Diagnostics.Eventing.Reader
-@model IEnumerable<Utulek.Domain.Entities.Carousel>
+﻿@model IEnumerable<Utulek.Domain.Entities.Carousel>
+
 
 @{
     ViewData["Title"] = "Úvodní stránka";
 }
-<section style="padding: 85px 20px 45px; text-align: center;">
+<section class="intro">
     <div class="container">
         <span>Místo plné druhých šancí!</span>
         <h1>Každé zvířátko si zaslouží domov.</h1>
@@ -19,92 +19,59 @@
 {
     <div id="utulekSlider" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
-            
+
             @{
-                var isFirst = true;
+                bool isFirst = true;
             }
-            
-            @foreach (var item in Model)
+
+            @foreach (var slide in Model)
             {
-                <!-- První prvek musí mít třídu 'active' -->
                 <div class="carousel-item @(isFirst ? "active" : "")">
-                    <img src="@item.ImageSrc" class="d-block w-100" alt="@item.Title"
-                         style="max-height: 500px; object-fit: cover;">
-                    
-                    <div class="carousel-caption d-none d-md-block"
-                         style="background-color: rgba(0,0,0,0.5); border-radius: 10px;">
-                        <h5>@item.Title</h5>
-                        
-                        <!-- Pokud je fotka napojená na zvíře, vypíšeme jeho jméno -->
-                        @if (item.Animal != null)
+
+                    <img src="@slide.ImageSrc"
+                         class="d-block w-100"
+                         alt="@slide.ImageAlt" />
+
+                    <div class="carousel-caption">
+
+                        @if (!string.IsNullOrEmpty(slide.Title))
                         {
-                            @if (item.Animal.Gender == AnimalGender.Male)
-                            {
-                                <p>Tohle je @item.Animal.Name! Jeho stav:
-                                    @switch (item.Animal.State)
-                                    {
-                                        case AnimalState.Adopted:
-                                            @:Adoptovaný
-                                            break;
-                                        case AnimalState.ForAdoption:
-                                            @:Připraven na adopci
-                                            break;
-                                        case AnimalState.Deceased:
-                                            @:Kocourek je na lepším místě
-                                            break;
-                                        case AnimalState.Departed:
-                                            @:Kocourek již není k dispozici v našem útulku
-                                            break;
-                                    }
-                                </p>
-                            }
-                            else if (item.Animal.Gender == AnimalGender.Female)
-                            {
-                                <p>Tohle je @item.Animal.Name! Její stav:
-                                    @switch (item.Animal.State)
-                                    {
-                                        case AnimalState.Adopted:
-                                            @:Adoptovaná
-                                            break;
-                                        case AnimalState.ForAdoption:
-                                            @:Připravena na adopci
-                                            break;
-                                        case AnimalState.Deceased:
-                                            @:Kočička je na lepším místě
-                                            break;
-                                        case AnimalState.Departed:
-                                            @:Kočička již není k dispozici v našem útulku
-                                            break;
-                                    }
-                                </p>
-                            }
-                            <p>@item.Animal.Description</p>
-                            <div class="d-flex justify-content-center align-items-center" style="min-height: 100px;">
-                                <button type="button" class="btn find-more-btn">
-                                    <span aria-hidden=true class="fs-3 fw-bold">Zjistěte víc!</span>
-                                </button>
-                            </div>
+                            <h3>@slide.Title</h3>
                         }
+
+                        @if (slide.Animal != null)
+                        {
+                            <p>
+                                @AnimalDisplayHelper.GetIntroduction(slide.Animal)
+                            </p>
+                        }
+
                     </div>
                 </div>
-                
+
                 isFirst = false;
             }
+
         </div>
-        
-        <!-- Ovládací šipky (doleva / doprava) -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#utulekSlider" data-bs-slide="prev">
+
+        <!-- Ovládací šipky -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#utulekSlider"
+                data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Předchozí</span>
-        
         </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#utulekSlider" data-bs-slide="next">
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#utulekSlider"
+                data-bs-slide="next">
             <span class="carousel-control-next-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Další</span>
         </button>
     </div>
 }
-
 <section class="home-about">
     <div class="container">
         MALÉ SKUTKY, VELKÁ LÁSKA
@@ -124,7 +91,7 @@
             <h2>SEZNAMTE SE</h2>
             <h3>Naši zvířecí kamarádi</h3>
             <p>Prohlédněte si některé z našich svěřenců.</p>
-        </div>
+
             <div class="row g-3 mb-3">
                 <div class="col-md-4">
                     <img src="~/images/vilicek.jpg" class="gallery-img" alt="Zvíře 1" />
@@ -147,8 +114,6 @@
                 <div class="col-md-6">
                     <img src="~/images/animal.jpg" class="gallery-img" alt="Zvíře 5" />
                 </div>
-            </div>
-        </div>
     </div>
 </section>
 
