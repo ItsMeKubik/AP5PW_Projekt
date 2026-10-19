@@ -1,4 +1,5 @@
-﻿@model IEnumerable<Utulek.Domain.Entities.Carousel>
+﻿@using System.Security.Cryptography
+@model IEnumerable<Utulek.Domain.Entities.Carousel>
 
 
 @{
@@ -17,61 +18,77 @@
 <!-- Pokud v databázi nějaké obrázky jsou, vykreslíme slider -->
 @if (Model != null && Model.Any())
 {
-    <div id="utulekSlider" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
+    var slides = Model.ToList();
+    var slideGroups = slides .Select((slide, index) => new {slide, index})
+    .GroupBy(x => x.index/3)
+    .Select(g => g.Select(x => x.slide).ToList())
+    .ToList();
 
-            @{
-                bool isFirst = true;
-            }
+    <section class="animals-section">
+        <div class="container">
+            <h2 class="animals-heading">Naše zvířátka</h2>
 
-            @foreach (var slide in Model)
-            {
-                <div class="carousel-item @(isFirst ? "active" : "")">
+            <div id="utulekSlider"
+                 class="carousel slide"
+                 data-bs-interval="false">
 
-                    <img src="@slide.ImageSrc"
-                         class="d-block w-100"
-                         alt="@slide.ImageAlt" />
+                <div class="carousel-inner">
+                    @for (int i = 0; i < slideGroups.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <div class="row g-3">
+                                @foreach (var slide in slideGroups[i])
+                                {
+                                    <div class="col-md-4">
+                                        <div class="animal-card">
 
-                    <div class="carousel-caption">
+                                            <img src="@slide.ImageSrc"
+                                                 class="animal-card-image"
+                                                 alt="@slide.ImageAlt" />
 
-                        @if (!string.IsNullOrEmpty(slide.Title))
-                        {
-                            <h3>@slide.Title</h3>
-                        }
+                                            <div class="animal-card-body">
+                                                <h3 class="animal-card-title">
+                                                    @slide.Title
+                                                </h3>
 
-                        @if (slide.Animal != null)
-                        {
-                            <p>
-                                @AnimalDisplayHelper.GetIntroduction(slide.Animal)
-                            </p>
-                        }
+                                                @if (slide.Animal != null)
+                                                {
+                                                    <p class="animal-card-description">
+                                                        @AnimalDisplayHelper.GetIntroduction(slide.Animal)
+                                                    </p>
+                                                }
 
-                    </div>
+                                                <a asp-controller="Animal" asp-action="Details" asp-route-id="@slide.Animal.Name" class="animal-read-more">
+                                                    Zjistit více
+                                                </a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
                 </div>
 
-                isFirst = false;
-            }
+                @if (slideGroups.Count > 1)
+                {
+                    <div class="carousel-navigation">
+                        <button class="animal-carousel-btn" type="button" data-bs-target="#utulekSlider"data-bs-slide="prev" aria-label="Další zvířátka">
+                            &#10094;
+                        </button>
 
+                        <button class="animal-carousel-btn" type="button" data-bs-target="#utulekSlider"data-bs-slide="next" aria-label="Další zvířátka">
+                            &#10095;
+                        </button>
+                    </div>
+                }
+            </div>
         </div>
-
-        <!-- Ovládací šipky -->
-        <button class="carousel-control-prev"
-                type="button"
-                data-bs-target="#utulekSlider"
-                data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Předchozí</span>
-        </button>
-
-        <button class="carousel-control-next"
-                type="button"
-                data-bs-target="#utulekSlider"
-                data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Další</span>
-        </button>
-    </div>
+    </section>
 }
+
+ 
 <section class="home-about">
     <div class="container">
         MALÉ SKUTKY, VELKÁ LÁSKA
