@@ -16,11 +16,16 @@ namespace Utulek.Infrastructure
                 new AnimalCategory()
                 {
                     Id = 2,
-                    AnimalType = AnimalType.Parrot,
+                    AnimalType = AnimalType.Dog,
                 },
                 new AnimalCategory()
                 {
                     Id = 3,
+                    AnimalType = AnimalType.Parrot,
+                },
+                new AnimalCategory()
+                {
+                    Id = 4,
                     AnimalType = AnimalType.Hamster,
                 }
             };

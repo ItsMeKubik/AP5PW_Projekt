@@ -110,6 +110,11 @@ namespace Utulek.Infrastructure.Migrations
                         {
                             UserId = 1,
                             RoleId = 1
+                        },
+                        new
+                        {
+                            UserId = 2,
+                            RoleId = 2
                         });
                 });
 
@@ -226,7 +231,7 @@ namespace Utulek.Infrastructure.Migrations
                         {
                             Id = 3,
                             Age = 5,
-                            AnimalCategoryId = 2,
+                            AnimalCategoryId = 3,
                             Description = "Umí mluvit",
                             Gender = 0,
                             Name = "Karel",
@@ -237,7 +242,7 @@ namespace Utulek.Infrastructure.Migrations
                         {
                             Id = 4,
                             Age = 4,
-                            AnimalCategoryId = 3,
+                            AnimalCategoryId = 4,
                             Description = "Spí 20 hodin denně",
                             Gender = 1,
                             Name = "Božena",
@@ -273,11 +278,16 @@ namespace Utulek.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
-                            AnimalType = 2
+                            AnimalType = 1
                         },
                         new
                         {
                             Id = 3,
+                            AnimalType = 2
+                        },
+                        new
+                        {
+                            Id = 4,
                             AnimalType = 3
                         });
                 });
@@ -454,19 +464,37 @@ namespace Utulek.Infrastructure.Migrations
                         {
                             Id = 1,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "bdd2ce9a-ee3f-4785-9d07-105a1cd4f8cf",
+                            ConcurrencyStamp = "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
                             Email = "admin@utulek.cz",
                             EmailConfirmed = true,
                             FirstName = "Hlavní",
                             LastName = "Admin",
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@UTULEK.CZ",
-                            NormalizedUserName = "ADMIN@",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDHWSTTwKyDExIyAFQ1Awu6mSC8noLiI6EXZoOVXBeJ5d5UIFWcUO480LgQ4/7Mw/Q==",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAEArPLFBMc4pJAtn+18+I6pE8bg8JhpgzTZaYMXptC28d0Yw3kf0up64Hk/s38wT6nQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a",
                             TwoFactorEnabled = false,
                             UserName = "admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e",
+                            Email = "manager@utulek.cz",
+                            EmailConfirmed = true,
+                            FirstName = "Manager",
+                            LastName = "Manager",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MANAGER@UTULEK.CZ",
+                            NormalizedUserName = "MANAGER",
+                            PasswordHash = "AQAAAAIAAYagAAAAENACMrAPIIzbPzXhZakBkYd3emca3KMIhjPSY5v45pLxegp7eOp9gVSfDappGnCN0w==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "f84d96c2-12a4-4c83-8a8b-fa3942bc1290",
+                            TwoFactorEnabled = false,
+                            UserName = "manager"
                         });
                 });
 
@@ -502,21 +530,21 @@ namespace Utulek.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "cebf598b-87ed-4a2a-9aa5-0687e04929bc",
+                            ConcurrencyStamp = "31720fbb-988c-441c-a8a1-5e44cbb460e2",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "de5c1800-b315-4c10-b680-9fd3610ba8df",
+                            ConcurrencyStamp = "e3c67a81-913d-4573-97b9-e21a951ff4c3",
                             Name = "Manager",
                             NormalizedName = "MANAGER"
                         },
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "381b82d2-6053-4c70-941d-84e1a22f8d08",
+                            ConcurrencyStamp = "939c3228-bac9-489d-9833-99a9b5ef3148",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

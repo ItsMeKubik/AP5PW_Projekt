@@ -1,47 +1,33 @@
-@model IEnumerable<Utulek.Domain.Entities.Carousel>
+@model IEnumerable<Utulek.Web.Models.AnimalViewModel>
 
 @{
-    ViewData["Title"] = "Úvodní stránka";
+    ViewData["Title"] = "Zvířátka k adopci";
 }
 
-<!-- Pokud v databázi nějaké obrázky jsou, vykreslíme slider -->
-@if (Model != null && Model.Any())
-{
-    <div id="utulekSlider" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-            
-            @{ var isFirst = true; }
-            
-            @foreach (var item in Model)
+<div class="container mt-5">
+    <h2>Naši svěřenci</h2>
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var animal in Model)
             {
-                <!-- První prvek musí mít třídu 'active' -->
-                <div class="carousel-item @(isFirst ? "active" : "")">
-                    <img src="@item.ImageSrc" class="d-block w-100" alt="@item.Title" style="max-height: 500px; object-fit: cover;">
-                    
-                    <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0,0,0,0.5); border-radius: 10px;">
-                        <h5>@item.Title</h5>
-                        
-                        <!-- Pokud je fotka napojená na zvíře, vypíšeme jeho jméno -->
-                        @if (item.Animal != null)
-                        {
-                            <p>Tohle je @item.Animal.Name! Její stav: @item.Animal.State</p>
-                            <!-- Tady pak můžete přidat tlačítko, které odkáže na detail kočky -->
-                        }
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <!-- Zde využíváme váš chytrý Helper a ViewModel -->
+                            <h5 class="card-title">@animal.Name (@animal.DisplayName)</h5>
+                            <p class="card-text">@animal.Introduction</p>
+                            <p class="text-muted small">Věk: @animal.Age let</p>
+                        </div>
                     </div>
                 </div>
-                
-                isFirst = false;
             }
-        </div>
-        
-        <!-- Ovládací šipky (doleva / doprava) -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#utulekSlider" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Předchozí</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#utulekSlider" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Další</span>
-        </button>
+        }
+        else
+        {
+            <div class="col-12">
+                <p>V této kategorii zatím nejsou žádná zvířátka.</p>
+            </div>
+        }
     </div>
-}
+</div>

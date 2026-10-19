@@ -40,7 +40,7 @@ namespace Utulek.Infrastructure
                 Age = 5,
                 State = AnimalState.Departed,
                 Description = "Umí mluvit",
-                AnimalCategoryId = 2,
+                AnimalCategoryId = 3,
                 NumberOfAdoptees = 2
             });
 
@@ -52,7 +52,7 @@ namespace Utulek.Infrastructure
                 Age = 4,
                 State = AnimalState.ForAdoption,
                 Description = "Spí 20 hodin denně",
-                AnimalCategoryId = 3,
+                AnimalCategoryId = 4,
                 NumberOfAdoptees = 0
             });
 

@@ -1,4 +1,7 @@
 ﻿@using System.Diagnostics.Eventing.Reader
+<!-- Přidána injekce služby pro kategorie -->
+@inject Utulek.Application.Interfaces.ICategoryService CategoryService
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,129 +29,121 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        
+                        <!-- Dynamicky vygenerované kategorie z databáze -->
+                        @foreach (var category in CategoryService.GetAllCategories())
+                        {
+                            <li class="nav-item">
+                                <!-- Použijeme univerzální metodu Index s parametrem categoryId -->
+                                <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Index" asp-route-categoryId="@category.Id">
+                                    @category.AnimalType.ToString()
+                                </a>
+                            </li>
+                        }
+
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Cats">Kočky</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="For-adption">Zvířátka k adopci</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Dogs">Psi</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Rainbow-bridge">Duhová louka</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Hamsters">Křečci</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Parrots">Papoušci</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link"
-                            asp-controller="Home"
-                            asp-action="For-adption">Zvířátka k adopci</a>
-                        </li>
-                            <a class="nav-link"
-                            asp-controller="Home"
-                            asp-action="Rainbow-bridge">Duhová louka</a>
-                        </li>
-                        </ul>
-                        <div class="dropdown">
-                            <button class="btn-account dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                Účet
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-sm-end">
-                                <li><a class="dropdown-item" href="#">Moje adopce</a></li>
-                                <li><a class="dropdown-item" href="#">Nastavení účtu</a></li>
-                                @if (User.Identity?.IsAuthenticated != true)
+                    </ul>
+                    
+                    <div class="dropdown">
+                        <button class="btn-account dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                            Účet
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-sm-end">
+                            <li><a class="dropdown-item" href="#">Moje adopce</a></li>
+                            <li><a class="dropdown-item" href="#">Nastavení účtu</a></li>
+                            
+                            @if (User.Identity?.IsAuthenticated != true)
+                            {
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Login">Přihlásit se</a></li>
+                            }
+                            else
+                            {
+                                @if(User.IsInRole("Admin"))
                                 {
-                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Login">Přihlásit se</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Adoptions">Správa adopcí</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Animals">Správa zvířat</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Users">Správa uživatelů</a></li>
                                 }
-                                else {
-                                    @if(User.IsInRole("Admin"))
-                                    {
-                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Adoptions">Správa adopcí</a></li>
-                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Animals">Správa zvířat</a></li>
-                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Users">Správa uživatel</a></li>
-                                    }
-                                    else if(User.IsInRole("Manager"))
-                                    {
-                                        <li><a class="dropdown-item" asp-controller="Manager" asp-action="Adoptions">Správa adopcí</a></li>
-                                        <li><a class="dropdown-item" asp-controller="Manager" asp-action="Animals">Správa zvířat</a></li>
-                                    }
-
-                                        <li><form asp-controller="Account" asp-action="Logout" method="post">
-                                            <button type="submit" class="dropdown-item">Odhlásit se</button>
-                                            </form></li>
+                                else if(User.IsInRole("Manager"))
+                                {
+                                    <!-- Poznámka: Manažer by měl ideálně spravovat věci ve stejné Area "Admin", ale s omezenými právy, nebo mít vlastní Area "Manager". -->
+                                    <li><a class="dropdown-item" asp-controller="Manager" asp-action="Adoptions">Správa adopcí</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Manager" asp-action="Animals">Správa zvířat</a></li>
                                 }
-                                
-                            </ul>
-                        </div>
+
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                        <button type="submit" class="dropdown-item">Odhlásit se</button>
+                                    </form>
+                                </li>
+                            }
+                            
+                        </ul>
                     </div>
                 </div>
-            </nav>
-        </header>
-        <main role="main" class="pb-3">
-            <div class="container">
-                @RenderBody()
-            </main>
-        </div>
-
-        <footer class="text-light footer-custom">
-            <div class="container">
-
-                <div class="row align-items-center gy-4">
-
-                    <!-- Shelter message -->
-                    <div class="col-md-8">
-                        <h3 class="fw-bold mb-3">
-                            <i class="bi bi-heart-fill me-2"></i>
-                            I malá pomoc může změnit celý život.
-                        </h3>
-
-                        <p class="text-white-50 mb-0">
-                            Děkujeme všem, kterým není osud zvířat lhostejný.
-                            Společně můžeme dát více příběhům šťastný konec.
-                        </p>
-                    </div>
-                    <div class="col-md-4 text-md-end">
-                        <h5 class="mb-3">Sledujte nás</h5>
-
-                        <div class="d-flex gap-4 justify-content-md-end">
-                            <a href="https://www.facebook.com/" class="text-light fs-3" aria-label="Facebook" title="Facebook">
-                                <i class="bi bi-facebook" aria-hidden="true"></i>
-                            </a>
-
-                            <a href="https://www.instagram.com/" class="text-light fs-3" aria-label="Instagram" title="Instagram">
-                                <i class="bi bi-instagram" aria-hidden="true"></i>
-                            </a>
-
-                            <a href="https://www.youtube.com/" class="text-light fs-3" aria-label="YouTube" title="YouTube">
-                                <i class="bi bi-youtube" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-
-                <hr class="border-secondary my-4" />
-
-                <div class="d-flex flex-column flex-md-row justify-content-between
-                    align-items-center gap-2 small text-light">
-
-                    <span>
-                        2026 - Útulek
-                    </span>
-
-                    <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-white-50 text-decoration-none">
-                        Ochrana osobních údajů
-                    </a>
-
-                </div>
-
             </div>
-        </footer>
+        </nav>
+    </header>
+    
+    <main role="main" class="pb-3">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
 
-        <script src="~/lib/jquery/dist/jquery.min.js"></script>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="~/js/site.js" asp-append-version="true"></script>
-        @await RenderSectionAsync("Scripts", required: false)
-    </body>
+    <footer class="text-light footer-custom">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <!-- Shelter message -->
+                <div class="col-md-8">
+                    <h3 class="fw-bold mb-3">
+                        <i class="bi bi-heart-fill me-2"></i>
+                        I malá pomoc může změnit celý život.
+                    </h3>
+                    <p class="text-white-50 mb-0">
+                        Děkujeme všem, kterým není osud zvířat lhostejný.
+                        Společně můžeme dát více příběhům šťastný konec.
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="mb-3">Sledujte nás</h5>
+                    <div class="d-flex gap-4 justify-content-md-end">
+                        <a href="https://www.facebook.com/" class="text-light fs-3" aria-label="Facebook" title="Facebook">
+                            <i class="bi bi-facebook" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" class="text-light fs-3" aria-label="Instagram" title="Instagram">
+                            <i class="bi bi-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" class="text-light fs-3" aria-label="YouTube" title="YouTube">
+                            <i class="bi bi-youtube" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4" />
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-light">
+                <span>
+                    2026 - Útulek
+                </span>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-white-50 text-decoration-none">
+                    Ochrana osobních údajů
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
 
 </html>

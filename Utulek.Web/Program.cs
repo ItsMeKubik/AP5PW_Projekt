@@ -14,6 +14,7 @@ builder.Services.AddDbContext<UtulekDbContext>(optionBuilder => optionBuilder.Us
 builder.Services.AddScoped(typeof(Utulek.Infrastructure.Repositories.IRepository<>), typeof(Utulek.Infrastructure.Repositories.Repository<>));
 builder.Services.AddScoped<Utulek.Application.Interfaces.IAnimalService, Utulek.Application.Services.AnimalService>();
 builder.Services.AddScoped<Utulek.Application.Interfaces.ICarouselService, Utulek.Application.Services.CarouselService>();
+builder.Services.AddScoped<Utulek.Application.Interfaces.ICategoryService, Utulek.Application.Services.CategoryService>();
 
 var app = builder.Build();
 

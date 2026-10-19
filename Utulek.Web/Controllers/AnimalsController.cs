@@ -1,21 +1,63 @@
 using Microsoft.AspNetCore.Mvc;
+using Utulek.Application.Interfaces;
+using Utulek.Web.Models;
+using System.Linq;
 
-public class AnimalsController : Controller
+namespace Utulek.Web.Controllers
 {
-    public IActionResult Cats()
+    public class AnimalsController : Controller
     {
-        return View();
-    }
-        public IActionResult Dogs()
-    {
-        return View();
-    }
-        public IActionResult Parrots()
-    {
-        return View();
-    }
-        public IActionResult Hamsters()
-    {
-        return View();
+        private readonly IAnimalService _animalService;
+
+        // 1. Injekce vaší služby přes konstruktor
+        public AnimalsController(IAnimalService animalService)
+        {
+            _animalService = animalService;
+        }
+
+        // 2. Univerzální metoda reagující na kliknutí v menu
+        public IActionResult Index(int? categoryId)
+        {
+    // 1. Získáme zvířata z databáze
+            var animals = categoryId.HasValue 
+                ? _animalService.GetAnimalsByCategory(categoryId.Value) 
+                : _animalService.GetAllAnimals();
+
+        // 2. Překlopíme je do ViewModelu (aby fungovaly parťákovy helpery)
+            var viewModel = animals.Select(a => new AnimalViewModel
+            {
+                Id = a.Id,
+                Name = a.Name,
+                Gender = a.Gender.ToString(),
+                Age = a.Age,
+                Description = a.Description,
+                State = a.State.ToString(),
+                CategoryName = a.AnimalCategory?.AnimalType.ToString() ?? "Neznámá",
+                DisplayName = AnimalDisplayHelper.GetAnimalName(a.AnimalCategory?.AnimalType, a.Gender),
+                Introduction = AnimalDisplayHelper.GetIntroduction(a)
+            }).ToList();
+
+            // 3. ROZHODNUTÍ O ŠABLONĚ (Který soubor se načte)
+            // Pokud uživatel klikl na "Zvířátka k adopci" (žádné ID kategorie), 
+            // načteme nějakou vaši hlavní šablonu (např. vytvořte Index.cshtml nebo to pošlete jinam).
+            if (!categoryId.HasValue)
+            {
+                return View("Index", viewModel); 
+            }
+
+            // Pokud vybral kategorii, určíme šablonu podle ID z vašeho seedingu
+            // (1 = Cat, 2 = Parrot, 3 = Hamster, 4 = Dog)
+            string viewName = categoryId.Value switch
+            {
+                1 => "Cats",      // Načte Views/Animals/Cats.cshtml
+                2 => "Dogs",   // Načte Views/Animals/Dogs.cshtml
+                3 => "Parrots",  // Načte Views/Animals/Parrots.cshtml
+                4 => "Hamsters",      // Načte Views/Animals/Hamsters.cshtml
+                _ => "Index"      // Záloha, kdyby ID neexistovalo
+            };
+
+            // 4. Pošleme data do specificky vybraného souboru
+            return View(viewName, viewModel);
+        }
     }
 }

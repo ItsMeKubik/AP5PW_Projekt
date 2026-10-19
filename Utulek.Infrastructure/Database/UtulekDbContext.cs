@@ -39,19 +39,35 @@ public class UtulekDbContext : IdentityDbContext<User, Role, int>
         {
             Id = 1,
             UserName = "admin",
-            NormalizedUserName = "ADMIN@",
+            NormalizedUserName = "ADMIN",
             Email = "admin@utulek.cz",
             NormalizedEmail = "ADMIN@UTULEK.CZ",
             EmailConfirmed = true,
             FirstName = "Hlavní",
             LastName = "Admin",
-            SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a" 
+            SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a",
+            ConcurrencyStamp = "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+        };
+
+        var managerUser = new User
+        {
+            Id = 2,
+            UserName = "manager",
+            NormalizedUserName = "MANAGER",
+            Email = "manager@utulek.cz",
+            NormalizedEmail = "MANAGER@UTULEK.CZ",
+            EmailConfirmed = true,
+            FirstName = "Manager",
+            LastName = "Manager",
+            SecurityStamp = "f84d96c2-12a4-4c83-8a8b-fa3942bc1290",
+            ConcurrencyStamp = "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e"
         };
 
         var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<User>();
         adminUser.PasswordHash = hasher.HashPassword(adminUser, "admin");
+        managerUser.PasswordHash = hasher.HashPassword(managerUser, "manager");
 
-        modelBuilder.Entity<User>().HasData(adminUser);
+        modelBuilder.Entity<User>().HasData(adminUser,managerUser);
 
         // --- 6. PROPOJENÍ ADMINA S ROLÍ ---
         // Spojíme UserId 1 s RoleId 1 (Admin) do propojovací tabulky IdentityUserRole
@@ -60,6 +76,11 @@ public class UtulekDbContext : IdentityDbContext<User, Role, int>
             {
                 RoleId = 1,
                 UserId = 1
+            },
+            new Microsoft.AspNetCore.Identity.IdentityUserRole<int>
+            {
+                RoleId = 2,
+                UserId = 2
             }
         );
 
