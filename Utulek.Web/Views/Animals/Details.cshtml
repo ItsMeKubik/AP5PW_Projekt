@@ -1,0 +1,37 @@
+@model Utulek.Web.Models.AnimalViewModel
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <h1>@Model.Name</h1>
+            <p>
+                <b>Věk:</b>
+                @Model.Age
+                @(Model.Age switch
+                {
+                    1 => "rok",
+                    >= 2 and <= 4 => "roky",
+                    _ => "let"
+                })
+                </p>
+                <p>@Model.Description</p>
+                <!--if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
+                {
+                    <img src="Url.Content(Model.ImageSrc)"
+                        alt="Model.Name"
+                        class="img-fluid rounded"
+                        style="max-width: 400px; height: auto;" />
+                }
+                else
+                {
+                    <p>Fotografie není k dispozici.</p>
+                }-->
+
+                <a asp-controller="Home" asp-action="Index" class=btn btn-secondary">Zpět na hlavní stránku</a>
+        </div>
+    </div>
+</div>

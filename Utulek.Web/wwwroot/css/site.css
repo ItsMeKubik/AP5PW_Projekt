@@ -104,19 +104,62 @@ body {
 }
 
 /* Animal gallery */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
 .gallery-img {
     width: 100%;
-    height: 350px;
+    height: 100%;
     object-fit: cover;
     display: block;
-    border: 2px solid;
     border-radius: 20px;
     transition: 0.25s;
 }
 
-.gallery-img:hover {
-    transform: translateY(-3px);
+
+.gallery-overlay {
+    opacity: 0;
+    inset: 0;
+    flex-direction: column;
+    position: absolute;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    color: var(--text-light);
+    background-color: rgb(0,0,0, 0.55);
+    transform: opacity 0.4s ease;
 }
+
+.gallery-overlay h3 {
+    color: var(--text-light);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.gallery-overlay p {
+    color: var(--text-light);
+    font-size: 16px;
+    margin: 0px;
+}
+
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.08);
+    transition: 0.15s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+    transition: 0.15s;
+}
+
+
 
 /* Animal carousel */
 .animals-section {
@@ -138,6 +181,7 @@ body {
     min-height: 420px;
     background: white;
     border: 1px solid #d5d5d5;
+    border-radius: 5px;
     overflow: hidden;
 }
 
@@ -160,29 +204,50 @@ body {
     margin-top: auto;
 }
 
-/* Carousel navigation */
+/*Carousel navigation*/
 .carousel-navigation {
     display: flex;
     justify-content: center;
     gap: 15px;
     margin-top: 10px;
+    -webkit-text-stroke: 3px;
 }
  
 
 .animal-carousel-btn {
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border: 1px solid var(--forest-green);
     border-radius: 50%;
     background: var(--text-light);
     color: var(--forest-green);
-    cursor: pointer;
 }
 
 .animal-carousel-btn:hover {
     background: var(--warm-orange);
     color: var(--text-light);
     border:var(--dark-orange);
+}
+
+
+.search-input{
+    height: 50px;
+    border-radius: 30px;
+    padding-left: 35px;
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.search-icon{
+    position:absolute;
+    top:50%;
+    left:15px;
+    transform:translateY(-50%);
+    color: var(--forest-green);
+}
+
+
+.login-form{
+    margin: 20px;
+    padding: 20px;
 }

@@ -8,22 +8,26 @@ namespace Utulek.Web.Controllers
     public class AnimalsController : Controller
     {
         private readonly IAnimalService _animalService;
+        private readonly ICarouselService _carouselService;
 
         // 1. Injekce vaší služby přes konstruktor
-        public AnimalsController(IAnimalService animalService)
+        public AnimalsController(
+            IAnimalService animalService,
+            ICarouselService carouselService)
         {
             _animalService = animalService;
+            _carouselService = carouselService;
         }
 
         // 2. Univerzální metoda reagující na kliknutí v menu
         public IActionResult Index(int? categoryId)
         {
-    // 1. Získáme zvířata z databáze
-            var animals = categoryId.HasValue 
-                ? _animalService.GetAnimalsByCategory(categoryId.Value) 
+            // 1. Získáme zvířata z databáze
+            var animals = categoryId.HasValue
+                ? _animalService.GetAnimalsByCategory(categoryId.Value)
                 : _animalService.GetAllAnimals();
 
-        // 2. Překlopíme je do ViewModelu (aby fungovaly parťákovy helpery)
+            // 2. Překlopíme je do ViewModelu (aby fungovaly parťákovy helpery)
             var viewModel = animals.Select(a => new AnimalViewModel
             {
                 Id = a.Id,
@@ -42,7 +46,7 @@ namespace Utulek.Web.Controllers
             // načteme nějakou vaši hlavní šablonu (např. vytvořte Index.cshtml nebo to pošlete jinam).
             if (!categoryId.HasValue)
             {
-                return View("Index", viewModel); 
+                return View("Index", viewModel);
             }
 
             // Pokud vybral kategorii, určíme šablonu podle ID z vašeho seedingu
@@ -58,6 +62,32 @@ namespace Utulek.Web.Controllers
 
             // 4. Pošleme data do specificky vybraného souboru
             return View(viewName, viewModel);
+        }
+
+        public IActionResult Details(int id, string? imageSrc)
+        {
+            var animal = _animalService.GetAnimalById(id);
+
+            if (animal == null)
+            {
+                return NotFound();
+            }
+
+            var animalViewModel = new AnimalViewModel
+            {
+                Id = animal.Id,
+                Name = animal.Name,
+                Age = animal.Age,
+                Description = animal.Description,
+                Gender = animal.Gender.ToString(),
+                State = animal.State.ToString(),
+
+                CategoryName = "Neznámá kategorie",
+                DisplayName = animal.Name,
+                Introduction = animal.Description ?? ""
+            };
+
+            return View(animalViewModel);
         }
     }
 }

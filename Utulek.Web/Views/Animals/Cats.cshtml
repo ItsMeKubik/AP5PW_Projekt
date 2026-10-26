@@ -1,26 +1,47 @@
+@using System.Diagnostics.Eventing.Reader
 @model IEnumerable<Utulek.Web.Models.AnimalViewModel>
 
 @{
     ViewData["Title"] = "Zvířátka k adopci";
 }
 
+<div class="container">
+    <div class="row justify-content center">
+        <div class="col-md-6">
+            <div class="search">
+                <input type="text" class="form-control search-input" placeholder="Hledat..."/>
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <div class="container mt-5">
     <h2>Naši svěřenci</h2>
+    Filtrovat
     <div class="row">
         @if (Model != null && Model.Any())
         {
             @foreach (var animal in Model)
             {
-                <div class="col-md-4 mb-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <!-- Zde využíváme váš chytrý Helper a ViewModel -->
-                            <h5 class="card-title">@animal.Name (@animal.DisplayName)</h5>
+                            <h5 class="card-title">@animal.Name</h5>
                             <p class="card-text">@animal.Introduction</p>
-                            <p class="text-muted small">Věk: @animal.Age let</p>
+                            <p class="text-muted small">
+                                Věk: @animal.Age @(animal.Age switch
+                                {
+                                    1 => "rok",
+                                    >= 2 and <= 4 => "roky",
+                                    _ => "let"
+                                })
+                            </p>
+                            <p class="text-muted small">@animal.Description</p>
+
+                            <a asp-controller="Animals" asp-action="Details" asp-route-id="@animal.Id" class="animal-read-more"> Zjistit více</a>
                         </div>
                     </div>
-                </div>
             }
         }
         else

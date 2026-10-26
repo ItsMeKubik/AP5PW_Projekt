@@ -36,13 +36,13 @@
                             <li class="nav-item">
                                 <!-- Použijeme univerzální metodu Index s parametrem categoryId -->
                                 <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Index" asp-route-categoryId="@category.Id">
-                                    @category.AnimalType.ToString()
+                                    @category.AnimalType.GetDisplayName()
                                 </a>
                             </li>
                         }
 
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="For-adption">Zvířátka k adopci</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="For-adoption">Zvířátka k adopci</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Home" asp-action="Rainbow-bridge">Duhová louka</a>

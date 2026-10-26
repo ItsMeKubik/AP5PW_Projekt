@@ -12,9 +12,9 @@ namespace Utulek.Web.Models
         public string? Description { get; set; }
         public required string State { get; set; }
         
-        // 👇 TOTO TAM MUSETÉ PŘIDAT (Tyto tři hlásí chybu, pokud chybí)
         public required string CategoryName { get; set; } 
         public required string DisplayName { get; set; }
         public required string Introduction { get; set; }
+        
     }
 }

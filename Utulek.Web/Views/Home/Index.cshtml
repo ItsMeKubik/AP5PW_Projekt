@@ -19,8 +19,8 @@
 @if (Model != null && Model.Any())
 {
     var slides = Model.ToList();
-    var slideGroups = slides .Select((slide, index) => new {slide, index})
-    .GroupBy(x => x.index/3)
+    var slideGroups = slides.Select((slide, index) => new { slide, index })
+    .GroupBy(x => x.index / 3)
     .Select(g => g.Select(x => x.slide).ToList())
     .ToList();
 
@@ -28,9 +28,7 @@
         <div class="container">
             <h2 class="animals-heading">Naše zvířátka</h2>
 
-            <div id="utulekSlider"
-                 class="carousel slide"
-                 data-bs-interval="false">
+            <div id="utulekSlider" class="carousel slide" data-bs-interval="false">
 
                 <div class="carousel-inner">
                     @for (int i = 0; i < slideGroups.Count; i++)
@@ -42,9 +40,7 @@
                                     <div class="col-md-4">
                                         <div class="animal-card">
 
-                                            <img src="@slide.ImageSrc"
-                                                 class="animal-card-image"
-                                                 alt="@slide.ImageAlt" />
+                                            <img src="@slide.ImageSrc" class="animal-card-image" alt="@slide.ImageAlt" />
 
                                             <div class="animal-card-body">
                                                 <h3 class="animal-card-title">
@@ -58,7 +54,7 @@
                                                     </p>
                                                 }
 
-                                                <a asp-controller="Animal" asp-action="Details" asp-route-id="@slide.Animal.Name" class="animal-read-more">
+                                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal.Id" class="animal-read-more">
                                                     Zjistit více
                                                 </a>
                                             </div>
@@ -74,12 +70,14 @@
                 @if (slideGroups.Count > 1)
                 {
                     <div class="carousel-navigation">
-                        <button class="animal-carousel-btn" type="button" data-bs-target="#utulekSlider"data-bs-slide="prev" aria-label="Další zvířátka">
-                            &#10094;
+                        <button class="animal-carousel-btn" type="button" data-bs-target="#utulekSlider" data-bs-slide="prev"
+                                aria-label="Další zvířátka">
+                            <i class="bi bi-chevron-compact-left" aria-hidden="true"></i>
                         </button>
 
-                        <button class="animal-carousel-btn" type="button" data-bs-target="#utulekSlider"data-bs-slide="next" aria-label="Další zvířátka">
-                            &#10095;
+                        <button class="animal-carousel-btn" type="button" data-bs-target="#utulekSlider" data-bs-slide="next"
+                                aria-label="Další zvířátka">
+                            <i class="bi bi-chevron-compact-right" aria-hidden="true"></i>
                         </button>
                     </div>
                 }
@@ -92,50 +90,48 @@
 <section class="home-about">
     <div class="container">
         MALÉ SKUTKY, VELKÁ LÁSKA
-        <h2>Pomáháme těm, kteří si sami pomoci nemohou.</h2>
+        <h2>Pomáháme těm, kteří si sami pomoci nemohou. Pomáhejte s námi.</h2>
     </div>
     <p>
         Každé zvířátko má svůj vlastní příběh. Všechna si ale zaslouží lásku.
     </p>
-    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eos sequi aspernatur minima ratione tenetur minus
-        non distinctio voluptates eum tempore, illo obcaecati consectetur repellat asperiores nesciunt unde. Qui,
-        saepe eos.</p>
+    <p>Vyberte si svého zvířecího kamaráda a podpořte ho pravidelným nebo jednorázovým příspěvkem.
+        Vaše pomoc přispívá k zajištění kvalitního krmiva, veterinární péče a všeho, co naši svěřenci potřebují ke
+        spokojenému životu.</p>
+        <h1>Nemusíte si zvířátko odnést domů, abyste mu změnili život.</h1>
+        <b>Staňte se virtuálním adoptivním rodičem</b>
     </section>
    
    
     <section class="animal-gallery">
         <div class="container">
             <h2>SEZNAMTE SE</h2>
-            <h3>Naši zvířecí kamarádi</h3>
             <p>Prohlédněte si některé z našich svěřenců.</p>
 
-            <div class="row g-3 mb-3">
-                <div class="col-md-4">
-                    <img src="~/images/vilicek.jpg" class="gallery-img" alt="Zvíře 1" />
-                </div>
-
-                <div class="col-md-4">
-                    <img src="~/images/minda.jpg" class="gallery-img" alt="Zvíře 2" />
-                </div>
-
-                <div class="col-md-4">
-                    <img src="~/images/bozena.jpeg" class="gallery-img" alt="Zvíře 3" />
-                </div>
+            @{var galleryAnimals = Model?
+            .Where(slide => slide.Animal != null)
+            .Take(5)
+            .ToList();
+            }
+        @if (galleryAnimals != null && galleryAnimals.Any())
+        {
+             <div class="row g-3 mb-3">
+                @for (int i = 0; i < galleryAnimals.Count; i++)
+                {
+                    var slide = galleryAnimals[i];
+                    <div class="@(i < 3 ? "col-md-4" : "col-md-6")">
+                        <div class="gallery-item">
+                            <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal!.Id" asp-route-imageSrc="@slide.ImageSrc" class="animal-read-more">
+                            <img src="@slide.ImageSrc" class="gallery-img" alt="@slide.Animal!.Name"/>)
+                            <div class="gallery-overlay">
+                                <h3>@slide.Animal.Name</h3>
+                                <p>@slide.Animal.Description</p>
+                            </div>
+                        </a>
+                        </div>
+                    </div>
+                }
             </div>
-
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <img src="~/images/karel.jpg" class="gallery-img" alt="Zvíře 4" />
-                </div>
-
-                <div class="col-md-6">
-                    <img src="~/images/animal.jpg" class="gallery-img" alt="Zvíře 5" />
-                </div>
+        }
     </div>
 </section>
-
-<!-- Carousel bude zobrazovat stále popis zvířete 
- Obrázky po hoveru zobrazí také popis - po kliknutí přesun na stránku zvířete
- Zjistěte víc přesune na stránku o nás
- Ve footeru udělat nějaké fake linky na socialní sítě
- Vytvořit logo--> >
