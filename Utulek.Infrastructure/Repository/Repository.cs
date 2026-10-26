@@ -1,24 +1,26 @@
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
+using Utulek.Domain.Entities.Interfaces.Repository;
+using Utulek.Infrastructure.Database;
 
-namespace Utulek.Infrastructure.Repositories
+namespace Utulek.Infrastructure.Repository
 {
     public class Repository<T> : IRepository<T> where T : class
     {
-        private readonly UtulekDbContext _context;
-        private readonly DbSet<T> _dbSet;
+        protected readonly UtulekDbContext _context;
+        protected readonly DbSet<T> _dbSet;
 
         public Repository(UtulekDbContext context)
         {
             _context = context;
             _dbSet = context.Set<T>();
         }
+
         public IEnumerable<T> GetAll(string? includeProperties = null)
         {
             IQueryable<T> query = _dbSet;
 
-            // Pokud si služba vyžádá připojení dalších tabulek, přidáme je do SQL dotazu
             if (!string.IsNullOrWhiteSpace(includeProperties))
             {
                 foreach (var includeProp in includeProperties.Split(new char[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries))
@@ -30,11 +32,6 @@ namespace Utulek.Infrastructure.Repositories
             return query.ToList();
         }
 
-        public IEnumerable<T> GetAll()
-        {
-            return _dbSet.ToList();
-        }
-
         public T? GetById(int id)
         {
             return _dbSet.Find(id);
@@ -43,7 +40,7 @@ namespace Utulek.Infrastructure.Repositories
         public void Add(T entity)
         {
             _dbSet.Add(entity);
-            _context.SaveChanges(); // Rovnou propíšeme do databáze
+            _context.SaveChanges();
         }
 
         public void Update(T entity)

@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Utulek.Infrastructure;
+using Utulek.Domain.Entities.Interfaces.Repository;
+using Utulek.Infrastructure.Repository;
+using Utulek.Infrastructure.Database;
+using Utulek.Application.Abstraction;
+using Utulek.Application.Implementation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,11 +14,17 @@ var connectionString = builder.Configuration.GetConnectionString("MySQL");
 var serverVersion = ServerVersion.AutoDetect(connectionString);
 builder.Services.AddDbContext<UtulekDbContext>(optionBuilder => optionBuilder.UseMySql(connectionString,serverVersion));
 
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
-builder.Services.AddScoped(typeof(Utulek.Infrastructure.Repositories.IRepository<>), typeof(Utulek.Infrastructure.Repositories.Repository<>));
-builder.Services.AddScoped<Utulek.Application.Interfaces.IAnimalService, Utulek.Application.Services.AnimalService>();
-builder.Services.AddScoped<Utulek.Application.Interfaces.ICarouselService, Utulek.Application.Services.CarouselService>();
-builder.Services.AddScoped<Utulek.Application.Interfaces.ICategoryService, Utulek.Application.Services.CategoryService>();
+builder.Services.AddScoped<IAnimalRepository, AnimalRepository>();
+builder.Services.AddScoped<ICarouselRepository, CarouselRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IAdoptionRepository, AdoptionRepository>();
+builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+
+builder.Services.AddScoped<IAnimalService, AnimalService>();
+builder.Services.AddScoped<ICarouselService, CarouselService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 var app = builder.Build();
 

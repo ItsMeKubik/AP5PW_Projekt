@@ -3,7 +3,7 @@ using Utulek.Domain.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Utulek.Infrastructure.Identity; // Předpokládám, že zde máte User a Role
 
-namespace Utulek.Infrastructure;
+namespace Utulek.Infrastructure.Database;
 
 // 1. OPRAVA: Dědíme z IdentityDbContext, abychom měli uživatele a role
 public class UtulekDbContext : IdentityDbContext<User, Role, int>

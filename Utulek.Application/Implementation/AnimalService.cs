@@ -1,24 +1,20 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using Utulek.Application.Interfaces;
+using Utulek.Application.Abstraction;
 using Utulek.Domain.Entities;
-using Utulek.Infrastructure.Repositories; // Namespace vašeho repozitáře
+using Utulek.Domain.Entities.Interfaces.Repository;
 
-namespace Utulek.Application.Services
+namespace Utulek.Application.Implementation
 {
     public class AnimalService : IAnimalService
     {
-        // Soukromá proměnná pro uložení repozitáře
-        private readonly IRepository<Animal> _animalRepository;
+        private readonly IAnimalRepository _animalRepository;
 
-        // Konstruktor: Systém sem automaticky dodá správný repozitář
-        public AnimalService(IRepository<Animal> animalRepository)
+        public AnimalService(IAnimalRepository animalRepository)
         {
             _animalRepository = animalRepository;
         }
 
-        // --- 1. JEDNODUCHÉ METODY (Pouze předání z repozitáře) ---
-        
         public IEnumerable<Animal> GetAllAnimals()
         {
             return _animalRepository.GetAll();
@@ -34,24 +30,17 @@ namespace Utulek.Application.Services
             _animalRepository.Add(animal);
         }
 
-        // --- 2. METODY S BYZNYS LOGIKOU (Filtrování a úpravy) ---
-        
         public IEnumerable<Animal> GetAnimalsByCategory(int categoryId)
         {
-            // Tady služba dělá reálnou práci: vytáhne vše a vyfiltruje to
-            return _animalRepository.GetAll()
-                                    .Where(a => a.AnimalCategoryId == categoryId);
+            return _animalRepository.GetAnimalsByCategory(categoryId);
         }
 
         public void ChangeAnimalState(int id, AnimalState newState)
         {
-            // 1. Najdeme zvíře
             var animal = _animalRepository.GetById(id);
             if (animal != null)
             {
-                // 2. Změníme stav
                 animal.State = newState;
-                // 3. Uložíme změny
                 _animalRepository.Update(animal);
             }
         }

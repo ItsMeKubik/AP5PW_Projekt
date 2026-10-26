@@ -1,15 +1,15 @@
 using System.Collections.Generic;
-using Utulek.Application.Interfaces;
+using Utulek.Application.Abstraction;
 using Utulek.Domain.Entities;
-using Utulek.Infrastructure.Repositories;
+using Utulek.Domain.Entities.Interfaces.Repository;
 
-namespace Utulek.Application.Services
+namespace Utulek.Application.Implementation
 {
     public class CategoryService : ICategoryService
     {
-        private readonly IRepository<AnimalCategory> _categoryRepository;
+        private readonly ICategoryRepository _categoryRepository;
 
-        public CategoryService(IRepository<AnimalCategory> categoryRepository)
+        public CategoryService(ICategoryRepository categoryRepository)
         {
             _categoryRepository = categoryRepository;
         }

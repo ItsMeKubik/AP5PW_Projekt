@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Utulek.Application.Interfaces;
+using Utulek.Application.Abstraction;
 using Utulek.Infrastructure;
 using Utulek.Web.Models;
 

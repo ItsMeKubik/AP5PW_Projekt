@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Utulek.Domain\Utulek.Domain.csproj" />
+    <Using Include="Utulek.Infrastructure.Database" />
   </ItemGroup>
 
   <ItemGroup>
