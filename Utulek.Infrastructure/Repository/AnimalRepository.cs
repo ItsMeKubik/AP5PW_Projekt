@@ -59,5 +59,32 @@ namespace Utulek.Infrastructure.Repository
                 .Where(a => a.State == state)
                 .ToList();
         }
+
+        public IEnumerable<Animal> GetFilteredAnimals(AnimalState? state, int? ageFilter)
+        {
+            var query = _context.Animals.AsQueryable();
+            if (state.HasValue)
+            {
+                query = query.Where(a => a.State == state.Value);
+            }
+
+            if (ageFilter.HasValue)
+            {
+                if (ageFilter.Value == 1) 
+                {
+                    query = query.Where(a => a.Age >= 0 && a.Age <= 1);
+                }
+                else if (ageFilter.Value == 2) 
+                {
+                    query = query.Where(a => a.Age >= 2 && a.Age <= 5);
+                }
+                else if (ageFilter.Value == 6)
+                {
+                    query = query.Where(a => a.Age >= 6);
+                }
+            }
+
+            return query.ToList();
+        }
     }
 }
