@@ -14,9 +14,29 @@ namespace Utulek.Application.Implementation
             _categoryRepository = categoryRepository;
         }
 
-        public IEnumerable<AnimalCategory> GetAllCategories()
+        public IEnumerable<AnimalCategory> GetAllCategories(string? includeProperties = null)
         {
-            return _categoryRepository.GetAll();
+            return _categoryRepository.GetAll(includeProperties);
+        }
+
+        public AnimalCategory? GetCategoryById(int id)
+        {
+            return _categoryRepository.GetById(id);
+        }
+
+        public void AddCategory(AnimalCategory category)
+        {
+            _categoryRepository.Add(category);
+        }
+
+        public void UpdateCategory(AnimalCategory category)
+        {
+            _categoryRepository.Update(category);
+        }
+
+        public void DeleteCategory(int id)
+        {
+            _categoryRepository.Delete(id);
         }
     }
 }
