@@ -1,54 +1,10 @@
 @using System.Diagnostics.Eventing.Reader
 @model IEnumerable<Utulek.Web.Models.AnimalViewModel>
-
 @{
-    ViewData["Title"] = "Zvířátka k adopci";
+    ViewData["Title"] = "Kočky k adopci";
 }
 
-<div class="container">
-    <div class="row justify-content center">
-        <div class="col-md-6">
-            <div class="search">
-                <input type="text" class="form-control search-input" placeholder="Hledat..."/>
-                <i class="fas fa-search search-icon"></i>
-            </div>
-        </div>
-    </div>
-</div>
+<h2 class="text-center mt-4">Naše kočičky</h2>
 
-
-<div class="container mt-5">
-    <h2>Naši svěřenci</h2>
-    Filtrovat
-    <div class="row">
-        @if (Model != null && Model.Any())
-        {
-            @foreach (var animal in Model)
-            {
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">@animal.Name</h5>
-                            <p class="card-text">@animal.Introduction</p>
-                            <p class="text-muted small">
-                                Věk: @animal.Age @(animal.Age switch
-                                {
-                                    1 => "rok",
-                                    >= 2 and <= 4 => "roky",
-                                    _ => "let"
-                                })
-                            </p>
-                            <p class="text-muted small">@animal.Description</p>
-
-                            <a asp-controller="Animals" asp-action="Details" asp-route-id="@animal.Id" class="animal-read-more"> Zjistit více</a>
-                        </div>
-                    </div>
-            }
-        }
-        else
-        {
-            <div class="col-12">
-                <p>V této kategorii zatím nejsou žádná zvířátka.</p>
-            </div>
-        }
-    </div>
-</div>
+<partial name="_AnimalList" model="Model" />
+<script src="~/js/site.js" asp-append-version="true"></script>

@@ -4,11 +4,30 @@
     ViewData["Title"] = Model.Name;
 }
 
-<div class="container mt-5">
-    <div class="row">
+
+<div class="container animal-detail mt-5">
+    <div class="row align-items-start g-5">
         <div class="col-md-6">
+
+             @if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
+            {
+                <img src="@Url.Content(Model.ImageSrc)"
+                     alt="@Model.Name"
+                     class="animal-detail-image img-fluid" />
+            }
+            else
+            {
+                <div>
+                    Fotografie není k dispozici.
+                </div>
+            }
+        </div>
+
+
+<div class="col-md-6">
+    <div class="animal-detail-info">
             <h1>@Model.Name</h1>
-            <p>
+            <p class="animal-age">
                 <b>Věk:</b>
                 @Model.Age
                 @(Model.Age switch
@@ -18,20 +37,21 @@
                     _ => "let"
                 })
                 </p>
-                <p>@Model.Description</p>
-                <!--if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
-                {
-                    <img src="Url.Content(Model.ImageSrc)"
-                        alt="Model.Name"
-                        class="img-fluid rounded"
-                        style="max-width: 400px; height: auto;" />
-                }
-                else
-                {
-                    <p>Fotografie není k dispozici.</p>
-                }-->
 
-                <a asp-controller="Home" asp-action="Index" class=btn btn-secondary">Zpět na hlavní stránku</a>
+                <p class="animal-description">@Model.Description</p>
+                <div class="animal-detail-actions">
+                    <button type="button" class="btn-adopt">
+                        Chci adoptovat
+                    </button>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn-back">
+                        Zpět na hlavní stránku
+                    </a>
+                </div>
+            </div>
         </div>
+
     </div>
 </div>

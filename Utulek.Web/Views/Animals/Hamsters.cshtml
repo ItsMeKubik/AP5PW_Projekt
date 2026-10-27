@@ -1,35 +1,10 @@
+@using System.Diagnostics.Eventing.Reader
 @model IEnumerable<Utulek.Web.Models.AnimalViewModel>
-
 @{
-    ViewData["Title"] = "Naši křečci";
+    ViewData["Title"] = "Křečci k adopci";
 }
 
-<div class="container mt-5">
-    <h2>Křečci k adopci</h2>
-    <div class="row">
-        @if (Model != null && Model.Any())
-        {
-            @foreach (var animal in Model)
-            {
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 animal-card">
-                        <div class="card-body animal-card-body">
-                            <h3 class="animal-card-title">@animal.Name (@animal.DisplayName)</h3>
-                            <p class="animal-card-description">@animal.Introduction</p>
-                            <p class="text-muted small mb-3">Věk: @animal.Age let</p>
-                            <a asp-controller="Animal" asp-action="Details" asp-route-id="@animal.Id" class="animal-read-more">
-                                Zjistit více
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            }
-        }
-        else
-        {
-            <div class="col-12">
-                <p>V této kategorii zatím nejsou žádní křečci.</p>
-            </div>
-        }
-    </div>
-</div>
+<h2 class="text-center mt-4">Naši křečci</h2>
+
+<partial name="_AnimalList" model="Model" />
+<script src="~/js/site.js" asp-append-version="true"></script>

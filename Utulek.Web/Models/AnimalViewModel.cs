@@ -1,3 +1,5 @@
+using Utulek.Domain.Entities;
+
 namespace Utulek.Web.Models
 {
     public class AnimalViewModel
@@ -16,5 +18,7 @@ namespace Utulek.Web.Models
         public required string DisplayName { get; set; }
         public required string Introduction { get; set; }
         
+        public string? ImageSrc { get; set; }
+        public string StatusText { get; set; } = string.Empty;
     }
 }

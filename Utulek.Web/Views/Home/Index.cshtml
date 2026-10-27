@@ -54,7 +54,8 @@
                                                     </p>
                                                 }
 
-                                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal.Id" class="animal-read-more">
+                                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal.Id"
+                                                   class="animal-read-more">
                                                     Zjistit více
                                                 </a>
                                             </div>
@@ -89,18 +90,23 @@
  
 <section class="home-about">
     <div class="container">
-        MALÉ SKUTKY, VELKÁ LÁSKA
-        <h2>Pomáháme těm, kteří si sami pomoci nemohou. Pomáhejte s námi.</h2>
+        <div class="home-about-content">
+            <span class="home-section-label">MALÉ SKUTKY, VELKÁ LÁSKA</span>
+            <h2>Pomáháme těm, kteří si sami pomoci nemohou. Pomáhejte s námi.</h2>
+            <p>
+                Každé zvířátko má svůj vlastní příběh. Všechna si ale zaslouží lásku.
+            </p>
+            <p>Vyberte si svého zvířecího kamaráda a podpořte ho pravidelným nebo jednorázovým příspěvkem.
+                Vaše pomoc přispívá k zajištění kvalitního krmiva, veterinární péče a všeho, co naši svěřenci potřebují
+                ke
+                spokojenému životu.</p>
+                <div class="home-about-highlight">
+                    <h3>Nemusíte si zvířátko odnést domů, abyste mu změnili život.</h3>
+                    <b>Staňte se virtuálním adoptivním rodičem</b>
+                </div>
+            </div>
     </div>
-    <p>
-        Každé zvířátko má svůj vlastní příběh. Všechna si ale zaslouží lásku.
-    </p>
-    <p>Vyberte si svého zvířecího kamaráda a podpořte ho pravidelným nebo jednorázovým příspěvkem.
-        Vaše pomoc přispívá k zajištění kvalitního krmiva, veterinární péče a všeho, co naši svěřenci potřebují ke
-        spokojenému životu.</p>
-        <h1>Nemusíte si zvířátko odnést domů, abyste mu změnili život.</h1>
-        <b>Staňte se virtuálním adoptivním rodičem</b>
-    </section>
+</section>
    
    
     <section class="animal-gallery">
@@ -108,30 +114,32 @@
             <h2>SEZNAMTE SE</h2>
             <p>Prohlédněte si některé z našich svěřenců.</p>
 
-            @{var galleryAnimals = Model?
-            .Where(slide => slide.Animal != null)
-            .Take(5)
-            .ToList();
+            @{
+                var galleryAnimals = Model?
+                .Where(slide => slide.Animal != null)
+                .Take(5)
+                .ToList();
             }
-        @if (galleryAnimals != null && galleryAnimals.Any())
-        {
-             <div class="row g-3 mb-3">
-                @for (int i = 0; i < galleryAnimals.Count; i++)
-                {
-                    var slide = galleryAnimals[i];
-                    <div class="@(i < 3 ? "col-md-4" : "col-md-6")">
-                        <div class="gallery-item">
-                            <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal!.Id" asp-route-imageSrc="@slide.ImageSrc" class="animal-read-more">
-                            <img src="@slide.ImageSrc" class="gallery-img" alt="@slide.Animal!.Name"/>)
-                            <div class="gallery-overlay">
-                                <h3>@slide.Animal.Name</h3>
-                                <p>@slide.Animal.Description</p>
+            @if (galleryAnimals != null && galleryAnimals.Any())
+            {
+                <div class="row g-3 mb-3">
+                    @for (int i = 0; i < galleryAnimals.Count; i++)
+                    {
+                        var slide = galleryAnimals[i];
+                        <div class="@(i < 3 ? "col-md-4" : "col-md-6")">
+                            <div class="gallery-item">
+                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal!.Id"
+                                   asp-route-imageSrc="@slide.ImageSrc" class="animal-read-more">
+                                    <img src="@slide.ImageSrc" class="gallery-img" alt="@slide.Animal!.Name" />
+                                    <div class="gallery-overlay">
+                                        <h3>@slide.Animal.Name</h3>
+                                        <p>@slide.Animal.Description</p>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
                         </div>
-                    </div>
-                }
-            </div>
-        }
-    </div>
-</section>
+                    }
+                </div>
+            }
+        </div>
+    </section>

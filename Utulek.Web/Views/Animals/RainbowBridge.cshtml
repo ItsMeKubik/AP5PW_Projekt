@@ -1,0 +1,16 @@
+
+@model IEnumerable<Utulek.Web.Models.AnimalViewModel>
+
+@{
+    ViewData["Title"] = "Duhová louka";
+    ViewData["FilterMode"] = "Type";
+}
+
+<div class="container mt-4">
+    <h1>Duhový most</h1>
+    <p>
+        Vzpomínáme na naše svěřence, kteří nás již opustili.
+    </p>
+</div>
+
+<partial name="_AnimalList" model="Model" />

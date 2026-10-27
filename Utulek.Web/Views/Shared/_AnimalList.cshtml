@@ -1,0 +1,115 @@
+@model IEnumerable<Utulek.Web.Models.AnimalViewModel>
+@{
+    var filterMode = ViewData["FilterMode"]?.ToString() ?? "State";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center g-3">
+
+        <div class="col-md-6">
+            <div class="search">
+                <input type="search" id="animalSearch" class="form-control search-input"
+                       placeholder="Hledat podle jména nebo popisu..." />
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            @if (filterMode == "Type")
+            {
+            
+                <select id="typeFilter" class="form-select">
+                    <option value="">Všechny druhy</option>
+                    <option value="Cat">Kočky</option>
+                    <option value="Dog">Psi</option>
+                    <option value="Parrot">Papoušci</option>
+                    <option value="Hamster">Křečci</option>
+                </select>
+            }
+            else
+            {
+                <select id="stateFilter" class="form-select">
+                    <option value="">Všechny stavy</option>
+                    <option value="ForAdoption">K adopci</option>
+                    <option value="Adopted">Adoptovaní</option>
+                    <option value="Deceased">Zemřelí</option>
+                    <option value="Departed">Odešlí</option>
+                </select>
+            }
+        </div>
+
+
+        <div class="col-md-3">
+            <select id="ageFilter" class="form-select">
+                <option value="">Libovolný věk</option>
+                <option value="0-1">Do 1 roku</option>
+                <option value="2-5">2–5 let</option>
+                <option value="6+">6 let a více</option>
+            </select>
+        </div>
+
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var animal in Model)
+            {
+                <div class="col-md-4 mb-4 animal-item" data-name="@animal.Name" data-description="@animal.Description"
+                     data-category="@animal.CategoryName" data-state="@animal.State" data-age="@animal.Age">
+                       
+                    <div class="card h-100 animal-list-card">
+
+                        @if (!string.IsNullOrWhiteSpace(animal.ImageSrc))
+                        {
+                            <img src="@Url.Content(animal.ImageSrc)" alt="@animal.Name" class="card-img-top"
+                                 style="height: 250px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <p class="text-muted p-3">
+                                Fotografie není k dispozici.
+                            </p>
+                        }
+
+                        <div class="card-body">
+                            <h3 class="card-title">@animal.Name</h3>
+
+                            <p class="text-muted small">
+                                Věk: @animal.Age @(animal.Age switch
+                                {
+                                    1 => "rok",
+                                    >= 2 and <= 4 => "roky",
+                                    _ => "let"
+                                })
+                            </p>
+
+                            <p class="text-muted small">
+                                @animal.Description
+                            </p>
+                            <p class="text-muted small">
+                                @animal.StatusText
+                            </p>
+
+                            <a asp-controller="Animals" asp-action="Details" asp-route-id="@animal.Id" class="animal-read-more">
+                                Zjistit více
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <p>V této kategorii zatím nejsou žádná zvířátka.</p>
+            </div>
+        }
+    </div>
+
+    <p id="noFilterResults" class="text-muted d-none">
+        Žádná zvířátka neodpovídají zadaným filtrům.
+    </p>
+</div>

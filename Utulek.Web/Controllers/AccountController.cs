@@ -12,4 +12,9 @@ public class AccountController : Controller
     {
         return View();
     }
+
+    public IActionResult ForgotPassword()
+    {
+        return View();
+    }
 }
