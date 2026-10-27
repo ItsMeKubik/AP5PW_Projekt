@@ -18,5 +18,46 @@ namespace Utulek.Infrastructure.Repository
                 .Where(a => a.AnimalCategoryId == categoryId)
                 .ToList();
         }
+
+        public IEnumerable<Animal> SearchAnimalsByName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return new List<Animal>();
+            }
+
+            return _context.Animals
+                .Where(a => a.Name.Contains(name))
+                .ToList();
+        }
+
+        public IEnumerable<Animal> FilterAnimalsByAge(int age)
+        {
+            if(age <= 1 && age >= 0)
+            {
+                return _context.Animals
+                    .Where(a => a.Age <= 1 && a.Age >= 0)
+                    .ToList();
+            }
+            else if(age >= 2 && age <= 5)
+            {
+                return _context.Animals
+                    .Where(a => a.Age >= 2 && a.Age <=5)
+                    .ToList();
+            }
+            else
+            {
+                return _context.Animals
+                    .Where(a => a.Age >= 6)
+                    .ToList();
+            }
+        }
+
+        public IEnumerable<Animal> GetAnimalsByState(AnimalState state)
+        {
+            return _context.Animals
+                .Where(a => a.State == state)
+                .ToList();
+        }
     }
 }
