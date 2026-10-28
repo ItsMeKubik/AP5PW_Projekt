@@ -8,5 +8,6 @@ public interface IAnimalRepository : IRepository<Animal>
     IEnumerable<Animal> SearchAnimalsByName(string name);
     IEnumerable<Animal> FilterAnimalsByAge(int age);
     IEnumerable<Animal> GetAnimalsByState(AnimalState state);
+    IEnumerable<Animal> GetFilteredAnimals(AnimalState? state, int? ageFilter);
 
 }

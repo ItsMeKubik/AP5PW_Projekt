@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Utulek.Application.Abstraction;
 using Utulek.Domain.Entities;
@@ -15,9 +14,9 @@ namespace Utulek.Application.Implementation
             _animalRepository = animalRepository;
         }
 
-        public IEnumerable<Animal> GetAllAnimals()
+        public IEnumerable<Animal> GetAllAnimals(string? includeProperties = null)
         {
-            return _animalRepository.GetAll();
+            return _animalRepository.GetAll(includeProperties);
         }
 
         public Animal? GetAnimalById(int id)
@@ -30,34 +29,34 @@ namespace Utulek.Application.Implementation
             _animalRepository.Add(animal);
         }
 
+        public void UpdateAnimal(Animal animal)
+        {
+            _animalRepository.Update(animal);
+        }
+
+        public void DeleteAnimal(int id)
+        {
+            _animalRepository.Delete(id);
+        }
+
         public IEnumerable<Animal> GetAnimalsByCategory(int categoryId)
         {
             return _animalRepository.GetAnimalsByCategory(categoryId);
         }
 
-        public void ChangeAnimalState(int id, AnimalState newState)
+        public IEnumerable<Animal> SearchAnimalsByName(string name)
         {
-            var animal = _animalRepository.GetById(id);
-            if (animal != null)
-            {
-                animal.State = newState;
-                _animalRepository.Update(animal);
-            }
+            return _animalRepository.SearchAnimalsByName(name);
         }
 
-        public IEnumerable<Animal> SearchAnimalsByName(string searchTerm)
+        public IEnumerable<Animal> FilterAnimalsByAge(int age)
         {
-            throw new NotImplementedException();
+            return _animalRepository.FilterAnimalsByAge(age);
         }
 
-        public void UpdateAnimal(Animal animal)
+        public IEnumerable<Animal> GetAnimalsByState(AnimalState state)
         {
-            throw new NotImplementedException();
-        }
-
-        public void DeleteAnimal(int id)
-        {
-            throw new NotImplementedException();
+            return _animalRepository.GetAnimalsByState(state);
         }
     }
 }

@@ -14,9 +14,9 @@ namespace Utulek.Application.Implementation
             _carouselRepository = carouselRepository;
         }
 
-        public IEnumerable<Carousel> GetAllCarousels()
+        public IEnumerable<Carousel> GetAllCarousels(string? includeProperties = null)
         {
-            return _carouselRepository.GetAll("Animal");
+            return _carouselRepository.GetAll(includeProperties);
         }
 
         public Carousel? GetCarouselById(int id)
