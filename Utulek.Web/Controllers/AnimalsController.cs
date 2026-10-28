@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Utulek.Application.Abstraction;
 using Utulek.Web.Models;
 using System.Linq;
+using Utulek.Domain.Entities;
 
 namespace Utulek.Web.Controllers
 {
@@ -62,16 +63,19 @@ namespace Utulek.Web.Controllers
 
             // 4. Pošleme data do specificky vybraného souboru
             return View(viewName, viewModel);
+
+            
         }
 
-        public IActionResult Details(int id, string? imageSrc)
+ public IActionResult Details(int id)
         {
             var animal = _animalService.GetAnimalById(id);
-
             if (animal == null)
             {
                 return NotFound();
             }
+            var image = _carouselService.GetAllCarousels()
+                .FirstOrDefault(c => c.AnimalId == id);
 
             var animalViewModel = new AnimalViewModel
             {
@@ -81,13 +85,69 @@ namespace Utulek.Web.Controllers
                 Description = animal.Description,
                 Gender = animal.Gender.ToString(),
                 State = animal.State.ToString(),
-
-                CategoryName = "Neznámá kategorie",
+                CategoryName = "Neznámá kategorie"	,
                 DisplayName = animal.Name,
-                Introduction = animal.Description ?? ""
+                Introduction = animal.Description ?? "",
+
+                ImageSrc = image?.ImageSrc
             };
 
             return View(animalViewModel);
         }
+
+        public IActionResult ForAdoption()
+        {
+            var animals = _animalService.GetAllAnimals()
+                .Where(a => a.State == AnimalState.ForAdoption);
+
+            var viewModel = CreateAnimalViewModels(animals);
+
+            return View(viewModel);
+        }
+
+        public IActionResult RainbowBridge()
+        {
+            var animals = _animalService.GetAllAnimals()
+                .Where(a => a.State == AnimalState.Deceased);
+
+            var viewModel = CreateAnimalViewModels(animals);
+
+            return View(viewModel);
+        }
+
+        private List<AnimalViewModel> CreateAnimalViewModels(
+            IEnumerable<Animal> animals)
+        {
+            var images = _carouselService.GetAllCarousels().ToList();
+
+            return animals.Select(a => new AnimalViewModel
+            {
+                Id = a.Id,
+                Name = a.Name,
+                Gender = a.Gender.ToString(),
+                Age = a.Age,
+                Description = a.Description,
+                State = a.State.ToString(),
+
+                CategoryName =
+                    a.AnimalCategory?.AnimalType.ToString() ?? "Neznámá",
+
+                DisplayName = AnimalDisplayHelper.GetAnimalName(
+                    a.AnimalCategory?.AnimalType,
+                    a.Gender),
+
+                Introduction = AnimalDisplayHelper.GetIntroduction(a),
+
+                StatusText = AnimalDisplayHelper.GetStatusText(
+                    a.State,
+                    a.Gender,
+                    a.AnimalCategory?.AnimalType),
+
+                ImageSrc = images
+                    .FirstOrDefault(c => c.AnimalId == a.Id)?.ImageSrc
+
+            }).ToList();
+        }
+
     }
 }

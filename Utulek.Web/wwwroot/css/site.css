@@ -8,7 +8,6 @@
     --green-white: #e3eee5;
 }
 
-/* General */
 html {
     font-size: 14px;
     position: relative;
@@ -21,7 +20,7 @@ body {
 
 
 
-/* Navbar and footer */
+/*Navbar and footer*/
 .navbar-custom,
 .footer-custom {
     background: var(--forest-green);
@@ -55,7 +54,7 @@ body {
     background: var(--warm-orange);
 }
 
-/* Account dropdown */
+/*Account dropdown*/
 .dropdown .dropdown-menu {
     background: var(--text-light);
     border: 2px solid var(--green-white);
@@ -91,7 +90,7 @@ body {
     color: var(--forest-green);
 }
 
-/* Buttons */
+
 .find-more-btn,
 .btn-account {
     background: var(--dark-orange);
@@ -101,6 +100,7 @@ body {
     padding: 7px 25px;
     font-weight: 700;
     font-size: 0.95rem;
+    text-decoration: none;
     transition: 0.25s;
 }
 
@@ -108,10 +108,12 @@ body {
 .btn-account:hover {
     background: var(--warm-orange);
     color: var(--text-light);
-    transform: translateY(-2px);
+    text-decoration: none;
 }
 
-/* Introduction */
+
+
+/*Introduction*/
 .intro {
     width: 100vw;
     position: relative;
@@ -137,7 +139,7 @@ body {
     color: var(--dark-brown);
 }
 
-/* Animal gallery */
+/*Animal gallery*/
 .gallery-item {
     position: relative;
     overflow: hidden;
@@ -195,7 +197,7 @@ body {
 
 
 
-/* Animal carousel */
+/*Animal carousel*/
 .animals-section {
     padding: 70px 0;
     background: #faf9f6;
@@ -235,7 +237,7 @@ body {
 }
 
 
-/* Read more buttons - carousel and animal list */
+/*Read more buttons - carousel and animal list*/
 .animal-card .animal-read-more,
 .animal-list-card .animal-read-more {
     display: inline-block;
@@ -291,17 +293,19 @@ body {
     border:var(--dark-orange);
 }
 
-
+.animal-list-card {
+    background-color: var(--text-light);
+}
 .search-input{
-    height: 50px;
     border-radius: 10px;
     padding-left: 35px;
-    border: none;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
+.form-select{
+    border-radius: 2px;
+}
 
-/* Login forms */
+/*Login forms*/
 .login-form, .register-form {
     max-width: 600px;
     margin: 50px auto;
@@ -356,12 +360,12 @@ body {
 
 
 
-/* Animal detail page */
+/*Animal detail page*/
 .animal-detail {
     margin-bottom: 60px;
 }
 
-/* Animal image */
+/*Animal image*/
 .animal-detail-image {
     width: 100%;
     max-height: 450px;
@@ -427,7 +431,7 @@ body {
 
 
 
-/* Home introduction text */
+/*Home introduction text*/
 .home-about {
     background: var(--text-light);
 }
