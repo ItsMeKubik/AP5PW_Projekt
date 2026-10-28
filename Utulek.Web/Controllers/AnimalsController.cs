@@ -11,7 +11,6 @@ namespace Utulek.Web.Controllers
         private readonly IAnimalService _animalService;
         private readonly ICarouselService _carouselService;
 
-        // 1. Injekce vaší služby přes konstruktor
         public AnimalsController(
             IAnimalService animalService,
             ICarouselService carouselService)
@@ -20,15 +19,12 @@ namespace Utulek.Web.Controllers
             _carouselService = carouselService;
         }
 
-        // 2. Univerzální metoda reagující na kliknutí v menu
         public IActionResult Index(int? categoryId)
         {
-            // 1. Získáme zvířata z databáze
             var animals = categoryId.HasValue
                 ? _animalService.GetAnimalsByCategory(categoryId.Value)
                 : _animalService.GetAllAnimals();
 
-            // 2. Překlopíme je do ViewModelu (aby fungovaly parťákovy helpery)
             var viewModel = animals.Select(a => new AnimalViewModel
             {
                 Id = a.Id,
@@ -42,26 +38,20 @@ namespace Utulek.Web.Controllers
                 Introduction = AnimalDisplayHelper.GetIntroduction(a)
             }).ToList();
 
-            // 3. ROZHODNUTÍ O ŠABLONĚ (Který soubor se načte)
-            // Pokud uživatel klikl na "Zvířátka k adopci" (žádné ID kategorie), 
-            // načteme nějakou vaši hlavní šablonu (např. vytvořte Index.cshtml nebo to pošlete jinam).
             if (!categoryId.HasValue)
             {
                 return View("Index", viewModel);
             }
 
-            // Pokud vybral kategorii, určíme šablonu podle ID z vašeho seedingu
-            // (1 = Cat, 2 = Parrot, 3 = Hamster, 4 = Dog)
             string viewName = categoryId.Value switch
             {
-                1 => "Cats",      // Načte Views/Animals/Cats.cshtml
-                2 => "Dogs",   // Načte Views/Animals/Dogs.cshtml
-                3 => "Parrots",  // Načte Views/Animals/Parrots.cshtml
-                4 => "Hamsters",      // Načte Views/Animals/Hamsters.cshtml
-                _ => "Index"      // Záloha, kdyby ID neexistovalo
+                1 => "Cats",    
+                2 => "Dogs",   
+                3 => "Parrots",  
+                4 => "Hamsters",      
+                _ => "Index"      
             };
 
-            // 4. Pošleme data do specificky vybraného souboru
             return View(viewName, viewModel);
 
             

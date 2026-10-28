@@ -7,8 +7,6 @@ namespace Utulek.Web.Models
         public int Id { get; set; }
         public required string Name { get; set; }
         
-        // Zde záleží, jestli používáte Enum nebo string. 
-        // Podle vašeho screenshotu to vypadá, že jste zachoval Enumy.
         public required string Gender { get; set; }
         public int Age { get; set; }
         public string? Description { get; set; }

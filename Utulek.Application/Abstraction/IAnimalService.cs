@@ -14,4 +14,5 @@ public interface IAnimalService
     IEnumerable<Animal> SearchAnimalsByName(string name);
     IEnumerable<Animal> FilterAnimalsByAge(int age);
     IEnumerable<Animal> GetAnimalsByState(AnimalState state);
+
 }

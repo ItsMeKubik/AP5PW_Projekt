@@ -63,6 +63,8 @@ namespace Utulek.Infrastructure.Repository
         public IEnumerable<Animal> GetFilteredAnimals(AnimalState? state, int? ageFilter)
         {
             var query = _context.Animals.AsQueryable();
+
+
             if (state.HasValue)
             {
                 query = query.Where(a => a.State == state.Value);
