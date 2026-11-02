@@ -1,11 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Utulek.Domain.Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Utulek.Infrastructure.Identity; // Předpokládám, že zde máte User a Role
+using Utulek.Infrastructure.Identity; 
 
 namespace Utulek.Infrastructure.Database;
 
-// 1. OPRAVA: Dědíme z IdentityDbContext, abychom měli uživatele a role
 public class UtulekDbContext : IdentityDbContext<User, Role, int>
 {
     public DbSet<Animal> Animals { get; set; }
@@ -13,7 +12,6 @@ public class UtulekDbContext : IdentityDbContext<User, Role, int>
     public DbSet<Adoption> Adoptions { get; set; }
     public DbSet<Carousel> Carousels { get; set; }
     
-    // 2. OPRAVA: Překlep v názvu
     public DbSet<AnimalCategory> AnimalCategories { get; set; }
 
     public UtulekDbContext(DbContextOptions options) : base(options)
@@ -64,13 +62,11 @@ public class UtulekDbContext : IdentityDbContext<User, Role, int>
         };
 
         var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<User>();
-        adminUser.PasswordHash = hasher.HashPassword(adminUser, "admin");
-        managerUser.PasswordHash = hasher.HashPassword(managerUser, "manager");
+        adminUser.PasswordHash = hasher.HashPassword(adminUser, "Adminheslo123");
+        managerUser.PasswordHash = hasher.HashPassword(managerUser, "Managerheslo123");
 
         modelBuilder.Entity<User>().HasData(adminUser,managerUser);
 
-        // --- 6. PROPOJENÍ ADMINA S ROLÍ ---
-        // Spojíme UserId 1 s RoleId 1 (Admin) do propojovací tabulky IdentityUserRole
         modelBuilder.Entity<Microsoft.AspNetCore.Identity.IdentityUserRole<int>>().HasData(
             new Microsoft.AspNetCore.Identity.IdentityUserRole<int>
             {

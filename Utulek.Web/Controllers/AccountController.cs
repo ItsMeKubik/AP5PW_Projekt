@@ -1,25 +1,58 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+using Utulek.Application.Abstraction;
 
-public class AccountController : Controller
+namespace Utulek.Web.Controllers
 {
-    [HttpGet]
-    public IActionResult Login()
+    public class AccountController : Controller
     {
-        return View();
-    }
+        private readonly IAccountService _accountService;
 
-    public IActionResult Register()
-    {
-        return View();
-    }
+        public AccountController(IAccountService accountService)
+        {
+            _accountService = accountService;
+        }
 
-    public IActionResult ForgotPassword()
-    {
-        return View();
-    }
+        [HttpGet]
+        public IActionResult Login() => View();
 
-    public IActionResult Settings()
-    {
-        return View();
+        [HttpPost]
+        public async Task<IActionResult> Login(string email, string password)
+        {
+            var success = await _accountService.LoginAsync(email, password);
+            if (success)
+            {
+                return RedirectToAction("Index", "Home"); 
+            }
+            ViewBag.Error = "Neplatné přihlašovací údaje.";
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Register() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Register(string userName, string email, string password, string firstName, string lastName, string phone, DateTime? birthDate)
+        {
+            var success = await _accountService.RegisterAsync(userName, email, password, firstName, lastName, phone, birthDate);
+            if (success)
+            {
+                await _accountService.LoginAsync(email, password);
+                return RedirectToAction("Index", "Home");
+            }
+            ViewBag.Error = "Registrace se nezdařila.";
+            return View();
+        }
+
+        [Authorize]
+        public async Task<IActionResult> Logout()
+        {
+            await _accountService.LogoutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+        public IActionResult ForgotPassword() => View();
+        public IActionResult Settings() => View();
     }
 }

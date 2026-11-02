@@ -28,13 +28,26 @@ builder.Services.AddScoped<IAnimalService, AnimalService>();
 builder.Services.AddScoped<ICarouselService, CarouselService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
-builder.Services
-    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/DevLogin";
-        options.AccessDeniedPath = "/Home/AccessDenied";
-    });
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+
+builder.Services.AddScoped<IAccountManager, AccountIdentityManager>();
+builder.Services.AddScoped<IAccountService, AccountService>();
+
+builder.Services.AddIdentity<Utulek.Infrastructure.Identity.User, Utulek.Infrastructure.Role>(options =>
+{
+    options.Password.RequireDigit = true;
+    options.Password.RequiredLength = 8;
+    options.Password.RequireNonAlphanumeric = false;
+    options.User.RequireUniqueEmail = true;
+})
+.AddEntityFrameworkStores<UtulekDbContext>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Home/AccessDenied";
+});
+
 builder.Services.AddAuthorization();
 var app = builder.Build();
 

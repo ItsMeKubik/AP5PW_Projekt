@@ -1,5 +1,11 @@
 <form class="login-form" method="post">
     <h3 class="login-heading">Přihlaste se</h3>
+    @if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @ViewBag.Error
+    </div>
+}
     <div class="mb-4">
         <label for="email" class="form-label">E-mailová adresa</label>
         <input type="email" id="email" name="email" class="form-control" autocomplete="email" required />
