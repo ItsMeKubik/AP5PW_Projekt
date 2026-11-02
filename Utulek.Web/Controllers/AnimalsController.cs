@@ -25,19 +25,7 @@ namespace Utulek.Web.Controllers
                 ? _animalService.GetAnimalsByCategory(categoryId.Value)
                 : _animalService.GetAllAnimals();
 
-            var viewModel = animals.Select(a => new AnimalViewModel
-            {
-                Id = a.Id,
-                Name = a.Name,
-                Gender = a.Gender.ToString(),
-                Age = a.Age,
-                Description = a.Description,
-                State = a.State.ToString(),
-                CategoryName = a.AnimalCategory?.AnimalType.ToString() ?? "Neznámá",
-                DisplayName = AnimalDisplayHelper.GetAnimalName(a.AnimalCategory?.AnimalType, a.Gender),
-                Introduction = AnimalDisplayHelper.GetIntroduction(a)
-            }).ToList();
-
+            var viewModel = CreateAnimalViewModels(animals);
             if (!categoryId.HasValue)
             {
                 return View("Index", viewModel);
@@ -53,8 +41,6 @@ namespace Utulek.Web.Controllers
             };
 
             return View(viewName, viewModel);
-
-            
         }
 
  public IActionResult Details(int id)
@@ -119,8 +105,14 @@ namespace Utulek.Web.Controllers
                 Description = a.Description,
                 State = a.State.ToString(),
 
-                CategoryName =
-                    a.AnimalCategory?.AnimalType.ToString() ?? "Neznámá",
+                CategoryName = a.AnimalCategoryId switch
+                {
+                    1 => "Cat",
+                    2 => "Dog",
+                    3 => "Parrot",
+                    4 => "Hamster",
+                    _ => "Neznámá"
+                },
 
                 DisplayName = AnimalDisplayHelper.GetAnimalName(
                     a.AnimalCategory?.AnimalType,

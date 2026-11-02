@@ -39,8 +39,9 @@
                                 {
                                     <div class="col-md-4">
                                         <div class="animal-card">
-
+                                            <div class="animal-card-image-wrapper">
                                             <img src="@slide.ImageSrc" class="animal-card-image" alt="@slide.ImageAlt" />
+                                            </div>
 
                                             <div class="animal-card-body">
                                                 <h3 class="animal-card-title">
@@ -128,12 +129,11 @@
                         var slide = galleryAnimals[i];
                         <div class="@(i < 3 ? "col-md-4" : "col-md-6")">
                             <div class="gallery-item">
-                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal!.Id"
-                                   asp-route-imageSrc="@slide.ImageSrc" class="animal-read-more">
-                                    <img src="@slide.ImageSrc" class="gallery-img" alt="@slide.Animal!.Name" />
+                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal?.Id" class="animal-read-more">
+                                    <img src="@slide.ImageSrc" class="gallery-img" alt="@slide.Animal?.Name" />
                                     <div class="gallery-overlay">
-                                        <h3>@slide.Animal.Name</h3>
-                                        <p>@slide.Animal.Description</p>
+                                        <h3>@slide.Animal?.Name</h3>
+                                        <p>@slide.Animal?.Description</p>
                                     </div>
                                 </a>
                             </div>

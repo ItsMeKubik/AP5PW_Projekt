@@ -17,4 +17,9 @@ public class AccountController : Controller
     {
         return View();
     }
+
+    public IActionResult Settings()
+    {
+        return View();
+    }
 }

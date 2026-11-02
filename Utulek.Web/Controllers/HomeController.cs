@@ -17,7 +17,7 @@ public class HomeController : Controller
     public IActionResult Index()
     {
         // 1. Získáme obrázky pro slider
-        var carousels = _carouselService.GetAllCarousels().ToList();
+        var carousels = _carouselService.GetAllCarousels(includeProperties: "Animal").ToList();
         
         // 2. Pošleme je do View
         return View(carousels);

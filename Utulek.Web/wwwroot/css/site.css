@@ -18,8 +18,6 @@ body {
     margin-bottom: 60px;
 }
 
-
-
 /*Navbar and footer*/
 .navbar-custom,
 .footer-custom {
@@ -110,8 +108,6 @@ body {
     color: var(--text-light);
     text-decoration: none;
 }
-
-
 
 /*Introduction*/
 .intro {
@@ -221,21 +217,28 @@ body {
     overflow: hidden;
 }
 
-#utulekSlider .animal-card-image {
+#utulekSlider .animal-card-image-wrapper {
     width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-    flex-shrink: 0;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+#utulekSlider .animal-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    object-position: center;
+    display: block;
+}
 .animal-card-body {
     display: flex;
     flex-direction: column;
     flex: 1;
     padding: 30px;
 }
-
 
 /*Read more buttons - carousel and animal list*/
 .animal-card .animal-read-more,
@@ -306,7 +309,7 @@ body {
 }
 
 /*Login forms*/
-.login-form, .register-form {
+.login-form, .register-form, .account-form {
     max-width: 600px;
     margin: 50px auto;
     padding: 35px;
@@ -316,12 +319,12 @@ body {
     color: var(--dark-brown);
 }
 
-.login-form .form-check-input:checked, .register-form .form-check-input:checked  {
+.login-form .form-check-input:checked, .register-form .form-check-input:checked, .account-form .form-check-input:checked  {
     background-color: var(--forest-green);
     border-color: var(--forest-green);
 }
 
-.login-form a, .register-form a{
+.login-form a, .register-form a, .account-form a{
     color: var(--forest-green);
     text-decoration: none;
 }
@@ -352,12 +355,28 @@ body {
     margin-bottom: 0;
 }
 
-.login-form .form-control:focus, .register-form .form-control:focus  {
+.login-form .form-control:focus, .register-form .form-control:focus, .account-form .form-control:focus  {
     border-color: var(--forest-green);
     box-shadow: var(--forest-green);
     outline: none;
 }
 
+.account-form .account-section-title {
+    color: var(--forest-green);
+    font-size: 1.2rem;
+}
+
+
+.account-form .form-control {
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+.account-form .account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
 
 /*Animal detail page*/
@@ -419,12 +438,12 @@ body {
 }
 
 
-.btn-back {
+.btn-back, .account-form .btn-account-reset {
     color: var(--forest-green);
     border: 1px solid var(--forest-green);
 }
 
-.btn-back:hover {
+.btn-back:hover, .account-form .btn-account-reset:hover {
     background: var(--forest-green);
     color: var(--text-light);
 }
@@ -465,12 +484,25 @@ body {
     line-height: 1.8;
 }
 
-
-
-.home-about-highlight h3, .login-heading {
+.home-about-highlight h3, .login-heading, .account-heading {
     color: var(--forest-green);
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 700;
     line-height: 1.4;
     margin-bottom: 15px;
+}
+
+.filter-form{
+    margin: 50px auto;
+    padding: 35px;
+    background: var(--text-light);
+    border: 2px solid var(--green-white);
+    border-radius: 20px;
+    color: var(--dark-brown);
+}
+
+.filter-form select:focus,
+.filter-form input:focus {
+    border-color: var(--forest-green);
+    box-shadow: 0 0;
 }

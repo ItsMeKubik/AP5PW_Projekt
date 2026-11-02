@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Development Login";
+}
+
+<h2>Login as test user</h2>
+
+<form asp-controller="DevLogin" asp-action="Login" method="post">
+    <button class="btn btn-primary" name="role" value="User">
+        Login as User
+    </button>
+
+    <button class="btn btn-warning" name="role" value="Manager">
+        Login as Manager
+    </button>
+
+    <button class="btn btn-danger" name="role" value="Admin">
+        Login as Admin
+    </button>
+</form>
+
+<hr />
+
+<form asp-controller="DevLogin" asp-action="Logout" method="post">
+    <button class="btn btn-secondary">
+        Logout
+    </button>
+</form>

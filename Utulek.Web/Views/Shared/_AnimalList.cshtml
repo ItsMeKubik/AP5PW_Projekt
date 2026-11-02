@@ -1,14 +1,37 @@
 @model IEnumerable<Utulek.Web.Models.AnimalViewModel>
 @{
     var filterMode = ViewData["FilterMode"]?.ToString() ?? "State";
+    var search = Context.Request.Query["search"].ToString();
+    var type = Context.Request.Query["type"].ToString();
+    var state = Context.Request.Query["state"].ToString();
+    var age = Context.Request.Query["age"].ToString();
+
+    var animals = Model?.Where(a =>
+        (string.IsNullOrWhiteSpace(search) ||
+            (a.Name?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
+            (a.Description?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false)) &&
+        (filterMode != "Type" || string.IsNullOrEmpty(type) ||
+            string.Equals(a.CategoryName, type, StringComparison.OrdinalIgnoreCase)) &&
+        (filterMode == "Type" || string.IsNullOrEmpty(state) ||
+            string.Equals(a.State.ToString(), state, StringComparison.OrdinalIgnoreCase)) &&
+        (age != "0-1" || (a.Age >= 0 && a.Age <= 1)) &&
+        (age != "2-5" || (a.Age >= 2 && a.Age <= 5)) &&
+        (age != "6+" || a.Age >= 6)
+    );
 }
 
 <div class="container mt-4">
+    <form method="get" class="filter-form">
+        @if (!string.IsNullOrEmpty(Context.Request.Query["categoryId"].ToString()))
+        {
+            <input type="hidden" name="categoryId"
+                value="@Context.Request.Query["categoryId"]" />
+        }
     <div class="row justify-content-center g-3">
 
         <div class="col-md-6">
             <div class="search">
-                <input type="search" id="animalSearch" class="form-control search-input"
+                <input type="search" id="animalSearch" name="search" value="@search" class="form-control search-input"
                        placeholder="Hledat podle jména nebo popisu..." />
             </div>
         </div>
@@ -18,44 +41,48 @@
             @if (filterMode == "Type")
             {
             
-                <select id="typeFilter" class="form-select">
-                    <option value="">Všechny druhy</option>
-                    <option value="Cat">Kočky</option>
-                    <option value="Dog">Psi</option>
-                    <option value="Parrot">Papoušci</option>
-                    <option value="Hamster">Křečci</option>
+                <select id="typeFilter" name="type" class="form-select">
+                    <option value="">Všechna zvířata</option>
+                    <option value="Cat" selected="@(type == "Cat")">Kočky</option>
+                    <option value="Dog" selected="@(type == "Dog")">Psi</option>
+                    <option value="Parrot" selected="@(type == "Parrot")">Papoušci</option>
+                    <option value="Hamster" selected="@(type == "Hamster")">Křečci</option>
                 </select>
             }
             else
             {
-                <select id="stateFilter" class="form-select">
-                    <option value="">Všechny stavy</option>
-                    <option value="ForAdoption">K adopci</option>
-                    <option value="Adopted">Adoptovaní</option>
-                    <option value="Deceased">Zemřelí</option>
-                    <option value="Departed">Odešlí</option>
+                <select id="stateFilter" name="state" class="form-select">
+                    <option value="">Všechna zvířata</option>
+                    <option value="ForAdoption" selected="@(state == "ForAdoption")">K adopci</option>
+                    <option value="Adopted" selected="@(state == "Adopted")">Adoptovaní</option>
+                    <option value="Deceased" selected="@(state == "Deceased")">Zemřelí</option>
+                    <option value="Departed" selected="@(state == "Departed")">Odešlí</option>
                 </select>
             }
         </div>
 
 
         <div class="col-md-3">
-            <select id="ageFilter" class="form-select">
+            <select id="ageFilter" name="age" class="form-select">
                 <option value="">Libovolný věk</option>
-                <option value="0-1">Do 1 roku</option>
-                <option value="2-5">2–5 let</option>
-                <option value="6+">6 let a více</option>
+                <option value="0-1" selected="@(age == "0-1")">Do 1 roku</option>
+                <option value="2-5" selected="@(age == "2-5")">2–5 let</option>
+                <option value="6+" selected="@(age == "6+")">6 let a více</option>
             </select>
         </div>
 
+        <div class="col-12 text-center">
+            <button type="submit" class="btn-adopt">Filtrovat</button>
+        </div>
     </div>
+    </form>
 </div>
 
 <div class="container mt-5">
     <div class="row">
-        @if (Model != null && Model.Any())
+        @if (animals != null && animals.Any())
         {
-            @foreach (var animal in Model)
+            @foreach (var animal in animals!)
             {
                 <div class="col-md-4 mb-4 animal-item" data-name="@animal.Name" data-description="@animal.Description"
                      data-category="@animal.CategoryName" data-state="@animal.State" data-age="@animal.Age">
@@ -104,12 +131,9 @@
         else
         {
             <div class="col-12">
-                <p>V této kategorii zatím nejsou žádná zvířátka.</p>
+                <p>Žádná zvířátka neodpovídají zadaným filtrům.</p>
             </div>
         }
     </div>
 
-    <p id="noFilterResults" class="text-muted d-none">
-        Žádná zvířátka neodpovídají zadaným filtrům.
-    </p>
 </div>

@@ -1,0 +1,43 @@
+
+<form class="account-form">
+    <h1 class="account-heading">Váš účet</h1>
+    <p class="text-muted mb-4">
+        Upravte své osobní údaje a zabezpečení účtu.
+    </p>
+
+    <section class="mb-4">
+        <h3 class="h5 mb-3">Osobní údaje</h3>
+
+        <div class="mb-3">
+            <label for="nickname" class="form-label">Přezdívka</label>
+            <input type="text" id="nickname" name="nickname" class="form-control" autocomplete="nickname" maxlength="50" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">E-mailová adresa</label>
+            <input type="email" id="email"  name="email" class="form-control" autocomplete="email" required>
+        </div>
+    </section>
+
+<hr class="account-divider">
+<div class="change-password">
+    <h3 class="account-section-title">Změnit heslo</h3>
+        <p class="text-muted small mb-3"> Pokud nechcete změnit heslo, ponechte tato pole prázdná.</p>
+        <div class="mb-3">
+            <label for="currentPassword" class="form-label"> Současné heslo</label>
+            <input type="password" id="currentPassword" name="currentPassword" class="form-control" autocomplete="current-password"></div>
+        <div class="mb-3">
+            <label for="newPassword" class="form-label">Nové heslo</label>
+            <input type="password" id="newPassword" name="newPassword" class="form-control" autocomplete="new-password" minlength="12">
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Potvrzení nového hesla</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" autocomplete="new-password">
+        </div>
+    </section>
+<div class="account-actions">
+    <button type="reset" class="btn btn-account-reset">Vrátit změny</button>
+    <button type="submit" class="btn btn-login">Aktualizovat údaje</button>
+</div>
+</form>
