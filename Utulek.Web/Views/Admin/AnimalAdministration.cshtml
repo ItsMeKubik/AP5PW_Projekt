@@ -1,0 +1,86 @@
+
+@model Utulek.Web.Models.AnimalAdministrationViewModel
+
+@{
+    ViewData["Title"] = "Správa zvířat";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-1">Správa zvířat</h1>
+            <p class="text-muted">Přehled zvířat v útulku.</p>
+        </div>
+        <a asp-controller="Admin" asp-action="AddAnimal" class="btn btn-success">+ Přidat zvíře</a>
+    </div>
+
+    <form method="get" asp-action="AnimalAdministration" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="search" name="search" value="@Model.Search" class="form-control" placeholder="Hledat podle jména..." />
+        </div>
+
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Hledat</button>
+        </div>
+
+        <div class="col-auto">
+            <a asp-action="AnimalAdministration" class="btn btn-outline-secondary">Vymazat filtr</a>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Jméno</th>
+                        <th>Věk</th>
+                        <th>Stav</th>
+                        <th>Typ</th>
+                        <th>Akce</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var animal in Model.Animals)
+                    {
+                        <tr>
+                            <td>@animal.Name</td>
+                            <td>@animal.Age</td>
+                            <td>@animal.State</td>
+                            <td>@animal.AnimalCategory</td>
+                            <td>
+                                <div class="d-flex justify-content-end flex-wrap gap-2">
+                                    <a asp-controller="Admin" asp-action="EditAnimal" asp-route-id="@animal.Id"
+                                    class="btn btn-sm btn-outline-primary">Upravit</a>
+
+                                    <form asp-controller="Admin" asp-action="ArchiveAnimal" method="post" class="d-inline"
+                                        onsubmit="return confirm('Opravdu chcete archivovat toto zvíře?');">
+                                        <input type="hidden" name="id" value="@animal.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-warning">Archivovat</button>
+                                    </form>
+
+                                    <form asp-controller="Admin" asp-action="DeleteAnimal" method="post" class="d-inline"
+                                        onsubmit="return confirm('Opravdu chcete toto zvíře trvale smazat?');">
+                                        <input type="hidden" name="id" value="@animal.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Smazat</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (Model.Animals.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="2"
+                                class="text-center text-muted py-4">
+                                Nebyla nalezena žádná zvířata.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

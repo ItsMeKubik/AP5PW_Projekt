@@ -23,6 +23,8 @@ namespace Utulek.Web.Controllers
             var success = await _accountService.LoginAsync(email, password);
             if (success)
             {
+                await _accountService.LoginAsync(email, password);
+                TempData["SuccessMessage"] = "Přihlášení proběhlo úspěšně!";
                 return RedirectToAction("Index", "Home"); 
             }
             ViewBag.Error = "Neplatné přihlašovací údaje.";
@@ -39,10 +41,13 @@ namespace Utulek.Web.Controllers
             if (success)
             {
                 await _accountService.LoginAsync(email, password);
+
+                TempData["SuccessMessage"] = "Registrace proběhla úspěšně!";
                 return RedirectToAction("Index", "Home");
             }
             ViewBag.Error = "Registrace se nezdařila.";
             return View();
+            
         }
 
         [Authorize]

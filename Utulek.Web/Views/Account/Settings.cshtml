@@ -1,3 +1,15 @@
+@using Microsoft.AspNetCore.Identity
+@using Utulek.Infrastructure.Identity
+@inject UserManager<Utulek.Infrastructure.Identity.User> UserManager
+
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+}
+
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
 
 <form class="account-form" method="post">
     <h1 class="account-heading">Váš účet</h1>
@@ -8,16 +20,15 @@
     <section class="mb-4">
         <h3 class="h5 mb-3">Osobní údaje</h3>
 
-        <div class="mb-3">
-            <label for="nickname" class="form-label">Přezdívka</label>
-            <input type="text" id="nickname" name="nickname" class="form-control" autocomplete="nickname" maxlength="50" required>
-        </div>
+<div class="mb-3">
+    <label for="nickname" class="form-label">Uživatelské jméno</label>
+    <input type="text" id="nickname" name="nickname" class="form-control" value="@currentUser?.UserName" />
+</div>
 
-        <div class="mb-3">
-            <label for="email" class="form-label">E-mailová adresa</label>
-            <input type="email" id="email"  name="email" class="form-control" autocomplete="email" required>
-        </div>
-    </section>
+<div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" id="email" name="email" class="form-control" value="@currentUser?.Email" />
+</div>
 
 <hr class="account-divider">
 <div class="change-password">
@@ -41,3 +52,13 @@
     <button type="submit" class="btn btn-login">Aktualizovat údaje</button>
 </div>
 </form>
+
+<section class="account-form mt-5" aria-labelledby="delete-account-heading">
+    <h3 id="delete-account-heading" class="h5 text-danger">Odstranit účet</h3>
+    <p class="text-muted">Tímto trvale odstraníte svůj uživatelský účet. Tuto akci nelze vrátit zpět.</p>
+    <form asp-controller="Settings" asp-action="DeleteAccount" method="post"
+          onsubmit="return confirm('Opravdu chcete trvale odstranit svůj účet?')">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Trvale odstranit můj účet</button>
+    </form>
+</section>

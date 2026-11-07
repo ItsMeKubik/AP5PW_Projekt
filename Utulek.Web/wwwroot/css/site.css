@@ -350,7 +350,7 @@ body {
     margin-bottom: 25px;
 }
 
-.login-form .register-link {
+.login-form .register-link, .message {
     margin-top: 25px;
     margin-bottom: 0;
 }
@@ -416,7 +416,7 @@ body {
 }
 
 .btn-adopt,
-.btn-back{
+.btn-back, .btn-edit{
     display: inline-block;
     padding: 10px 25px;
     border-radius: 20px;
@@ -437,8 +437,17 @@ body {
     color: var(--text-light);
 }
 
+.btn-edit{
+    background: var(--forest-green);
+    color: var(--text-light);
+    border:none;
+}
+.btn-edit:hover {
+    background: var(--green-white);
+    color: var(--dark-brown);
+}
 
-.btn-back, .account-form .btn-account-reset {
+.btn-back, .account-form .btn-account-reset{
     color: var(--forest-green);
     border: 1px solid var(--forest-green);
 }
@@ -447,8 +456,6 @@ body {
     background: var(--forest-green);
     color: var(--text-light);
 }
-
-
 
 /*Home introduction text*/
 .home-about {

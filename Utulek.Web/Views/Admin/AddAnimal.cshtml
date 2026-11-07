@@ -1,0 +1,71 @@
+@using Utulek.Domain.Entities
+@model Utulek.Web.Models.AnimalFormViewModel
+
+@{
+    ViewData["Title"] = "Přidat zvíře";
+}
+
+<div class="container py-4" style="max-width: 780px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Přidat zvíře</h1>
+        <a asp-controller="Admin" asp-action="AnimalAdministration" class="btn btn-outline-secondary">Zpět na seznam</a>
+    </div>
+
+    <form asp-controller="Admin" asp-action="AddAnimal" method="post" enctype="multipart/form-data" class="card shadow-sm">
+        @Html.AntiForgeryToken()
+        <div class="card-body p-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Jméno</label>
+                <input asp-for="Name" class="form-control" maxlength="50" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Age" class="form-label">Věk (roky)</label>
+                    <input asp-for="Age" type="number" min="0" max="100" class="form-control" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="State" class="form-label">Stav</label>
+                    <select asp-for="State" asp-items="Html.GetEnumSelectList<AnimalState>()" class="form-select"></select>
+                    <span asp-validation-for="State" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Gender" class="form-label">Pohlaví</label>
+                    <select asp-for="Gender" asp-items="Html.GetEnumSelectList<AnimalGender>()" class="form-select"></select>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="AnimalCategoryId" class="form-label">ID kategorie</label>
+                    <input asp-for="AnimalCategoryId" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="AnimalCategoryId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NumberOfAdoptees" class="form-label">Počet adoptujících</label>
+                    <input asp-for="NumberOfAdoptees" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="NumberOfAdoptees" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Popis</label>
+                <textarea asp-for="Description" class="form-control" rows="3" maxlength="250"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ImageFile" class="form-label">Fotografie</label>
+                <input asp-for="ImageFile" type="file" accept="image/jpeg,image/png,image/webp, image/jpg" class="form-control" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 p-3">
+            <a asp-controller="Admin" asp-action="AnimalAdministration" class="btn btn-outline-secondary">Zrušit</a>
+            <button type="post" class="btn btn-success">Přidat zvíře</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

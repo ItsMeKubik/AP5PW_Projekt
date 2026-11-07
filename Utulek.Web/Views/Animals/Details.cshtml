@@ -11,9 +11,7 @@
 
              @if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
             {
-                <img src="@Url.Content(Model.ImageSrc)"
-                     alt="@Model.Name"
-                     class="animal-detail-image img-fluid" />
+                <img src="@Url.Content(Model.ImageSrc)" alt="@Model.Name" class="animal-detail-image img-fluid" />
             }
             else
             {
@@ -44,11 +42,11 @@
                         Chci adoptovat
                     </button>
 
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="btn-back">
-                        Zpět na hlavní stránku
-                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="btn-back"> Zpět na hlavní stránku</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <button class="btn-edit">Upravit</button>
+                }
                 </div>
             </div>
         </div>
