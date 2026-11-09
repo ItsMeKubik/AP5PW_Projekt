@@ -418,4 +418,9 @@ public class AdminController : Controller
             DeleteOwnedFile(oldSrc);
         }
     }
+    public IActionResult AdoptionAdministration()
+    {
+        var model = new AdoptionAdministrationViewModel();
+        return View(model);
+    }
 }

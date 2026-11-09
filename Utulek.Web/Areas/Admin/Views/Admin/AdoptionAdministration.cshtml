@@ -1,0 +1,104 @@
+@using Utulek.Domain.Entities
+
+@model Utulek.Web.Models.AdoptionAdministrationViewModel
+
+@{
+    ViewData["Title"] = "Správa Adopcí";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-1">Správa adopcí</h1>
+            <p class="text-muted">Přehled adopcí útulku.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Admin" asp-action="AddAdoption" class="btn btn-success">+ Přidat adopci</a>
+    </div>
+
+    <form method="get" asp-area="Admin" asp-controller="Admin"
+          asp-action="AdoptionAdministration" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="search" name="search" value="@Model.Search" class="form-control"
+                   placeholder="Hledat podle ID uživatele nebo zvířete..." />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Hledat</button>
+        </div>
+        <div class="col-auto">
+            <a asp-area="Admin" asp-controller="Admin" asp-action="AdoptionAdministration"
+               class="btn btn-outline-secondary">Vymazat filtr</a>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>ID adopce</th>
+                        <th>ID uživatele</th>
+                        <th>ID zvířete</th>
+                        <th>Začátek adopce</th>
+                        <th>Konec adopce</th>
+                        <th>Stav</th>
+                        <th class="text-end">Akce</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var adoption in Model.Adoptions)
+                    {
+                        <tr>
+                            <td>@adoption.Id</td>
+                            <td>@adoption.UserId</td>
+                            <td>@adoption.AnimalId</td>
+                            <td>@adoption.StartDate.ToString("dd.MM.yyyy")</td>
+                            <td>@(adoption.EndDate?.ToString("dd.MM.yyyy") ?? "—")</td>
+                            <td>
+                                @if (adoption.EndDate == null)
+                                {
+                                    <span class="badge bg-success">Probíhá</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Ukončena</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-end flex-wrap gap-2">
+                                    <a asp-area="Admin" asp-controller="Admin" asp-action="EditAdoption"
+                                       asp-route-id="@adoption.Id"
+                                       class="btn btn-sm btn-outline-primary">Upravit</a>
+
+                                    @if (adoption.EndDate == null)
+                                    {
+                                        <form asp-area="Admin" asp-controller="Admin" asp-action="EndAdoption"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('Opravdu chcete tuto adopci ukončit?');">
+                                            <input type="hidden" name="id" value="@adoption.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-warning">Zastavit</button>
+                                        </form>
+                                    }
+
+                                    <form asp-area="Admin" asp-controller="Admin" asp-action="DeleteAdoption"
+                                          method="post" class="d-inline"
+                                          onsubmit="return confirm('Opravdu chcete tuto adopci trvale smazat?');">
+                                        <input type="hidden" name="id" value="@adoption.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Smazat</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Adoptions.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                Nebyly nalezeny žádné adopce.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

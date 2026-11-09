@@ -23,3 +23,9 @@ public class AnimalAdministrationViewModel
     public List<Animal> Animals { get; set; } = new();
     public Dictionary<int, string?> ImageUrls { get; set; } = new();
 }
+
+public class AdoptionAdministrationViewModel
+{
+    public string Search { get; set; } = "";
+    public List<Adoption> Adoptions { get; set; } = new();
+}
