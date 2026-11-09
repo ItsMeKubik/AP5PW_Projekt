@@ -11,7 +11,7 @@
         <a asp-controller="Admin" asp-action="AnimalAdministration" class="btn btn-outline-secondary">Zpět na seznam</a>
     </div>
 
-    <form asp-controller="Admin" asp-action="EditAnimal" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="card shadow-sm">
+    <form asp-area="Admin" asp-action="EditAnimal" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="card shadow-sm">
         @Html.AntiForgeryToken()
         <div class="card-body p-4">
             <input asp-for="Id" type="hidden" />
@@ -79,7 +79,7 @@
             </div>
         </div>
         <div class="card-footer bg-transparent d-flex justify-content-end gap-2 p-3">
-            <a asp-controller="Admin" asp-action="AnimalAdministration" class="btn btn-outline-secondary">Zrušit</a>
+            <a asp-area="Admin" asp-controller="Admin" asp-action="AnimalAdministration" class="btn btn-outline-secondary">Zrušit</a>
             <button type="submit" class="btn btn-primary">Uložit změny</button>
         </div>
     </form>
@@ -87,7 +87,7 @@
 
 @if (Model.Image is { } photoToRemove)
 {
-    <form id="remove-photo" asp-controller="Admin" asp-action="DeleteAnimalPhoto" method="post">
+    <form id="remove-photo" asp-area="Admin" asp-controller="Admin" asp-action="DeleteAnimalPhoto" method="post">
         @Html.AntiForgeryToken()
         <input type="hidden" name="animalId" value="@Model.Id" />
         <input type="hidden" name="photoId" value="@photoToRemove.Id" />

@@ -1,17 +1,23 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 using Utulek.Application.Abstraction;
-
+using Utulek.Infrastructure.Identity;
+using System.Threading.Tasks;
 namespace Utulek.Web.Controllers
 {
     public class AccountController : Controller
     {
         private readonly IAccountService _accountService;
+        private readonly UserManager<User> _userManager;
+        private readonly IAdoptionService _adoptionService;
 
-        public AccountController(IAccountService accountService)
+        public AccountController(IAccountService accountService,UserManager<User> userManager, IAdoptionService adoptionService)
         {
             _accountService = accountService;
+            _userManager = userManager;
+            _adoptionService = adoptionService;
+            
         }
 
         [HttpGet]
@@ -59,5 +65,16 @@ namespace Utulek.Web.Controllers
 
         public IActionResult ForgotPassword() => View();
         public IActionResult Settings() => View();
+
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> MyAdoptions()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Challenge();
+
+            var adoptions = _adoptionService.GetAdoptionsByUser(user.Id);
+            return View(adoptions);
+        }
     }
 }

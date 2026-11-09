@@ -7,9 +7,15 @@ using AppRole = Utulek.Infrastructure.Role;
 using Utulek.Application.Abstraction;
 using Utulek.Domain.Entities;
 using Microsoft.AspNetCore.Hosting;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using System.IO;
 
-namespace Utulek.Web.Controllers;
+namespace Utulek.Web.Areas.Admin.Controllers;
 
+[Area("Admin")]
 [Authorize(Roles = "Admin")]
 public class AdminController : Controller
 {
@@ -18,6 +24,7 @@ public class AdminController : Controller
     private readonly IAnimalService _animalService;
     private readonly ICarouselService _carouselService;
     private readonly IWebHostEnvironment _environment;
+
     public AdminController(
         UserManager<AppUser> users,
         RoleManager<AppRole> roles,
@@ -55,7 +62,7 @@ public class AdminController : Controller
         {
             model.Users.Add(new AdminRowViewModel
             {
-                Id = person.Id.ToString()!,
+                Id = person.Id.ToString(),
                 UserName = person.UserName ?? "",
                 Email = person.Email ?? "",
                 IsLocked = await _users.IsLockedOutAsync(person),
@@ -78,7 +85,6 @@ public class AdminController : Controller
             return RedirectToAction(nameof(UserAdministration), new { search });
         }
 
-        // Lockout must be enabled for the account to be locked
         var currentlyLocked = await _users.IsLockedOutAsync(person);
         if (!currentlyLocked && await _users.IsInRoleAsync(person, "Admin"))
         {
@@ -243,7 +249,7 @@ public class AdminController : Controller
             NumberOfAdoptees = form.NumberOfAdoptees
         };
         _animalService.AddAnimal(animal);
-        // Save only the first uploaded image (one photo per animal).
+        
         if (form.ImageFile is { Length: > 0 } image)
         {
             if (animal.Id <= 0)
@@ -297,6 +303,7 @@ public class AdminController : Controller
         animal.AnimalCategoryId = form.AnimalCategoryId;
         animal.NumberOfAdoptees = form.NumberOfAdoptees;
         _animalService.UpdateAnimal(animal);
+        
         var photo = GetAnimalImage(id);
         if (photo != null)
         {
@@ -305,7 +312,6 @@ public class AdminController : Controller
             _carouselService.UpdateCarousel(photo);
         }
 
-        // Replacing the picture keeps exactly one linked image.
         if (form.ImageFile is { Length: > 0 } newImage)
             await SaveImageAsync(animal, newImage);
 
@@ -322,7 +328,7 @@ public class AdminController : Controller
         if (!Enum.TryParse<AnimalState>("Archived", ignoreCase: true, out var archived)
             || !Enum.IsDefined(typeof(AnimalState), archived))
         {
-            TempData["Error"] = "Archivaci nelze provést: v AnimalState chybí hodnota Archived. Upravte ji podle svého enumu.";
+            TempData["Error"] = "Archivaci nelze provést: v AnimalState chybí hodnota Archived.";
             return RedirectToAction(nameof(AnimalAdministration));
         }
         animal.State = archived;
@@ -381,7 +387,6 @@ public class AdminController : Controller
     private async Task SaveImageAsync(Animal animal, IFormFile image)
     {
         Directory.CreateDirectory(ImageDirectory);
-
         var filename = Guid.NewGuid().ToString("N") + Path.GetExtension(image.FileName);
         var path = Path.Combine(ImageDirectory, filename);
         var src = "/images/animals/" + filename;

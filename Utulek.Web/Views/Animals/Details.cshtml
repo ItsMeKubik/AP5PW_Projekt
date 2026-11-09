@@ -4,11 +4,18 @@
     ViewData["Title"] = Model.Name;
 }
 
-
 <div class="container animal-detail mt-5">
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @error
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Zavřít"></button>
+        </div>
+    }
+
     <div class="row align-items-start g-5">
         <div class="col-md-6">
-
              @if (!string.IsNullOrWhiteSpace(Model.ImageSrc))
             {
                 <img src="@Url.Content(Model.ImageSrc)" alt="@Model.Name" class="animal-detail-image img-fluid" />
@@ -21,35 +28,51 @@
             }
         </div>
 
-
-<div class="col-md-6">
-    <div class="animal-detail-info">
-            <h1>@Model.Name</h1>
-            <p class="animal-age">
-                <b>Věk:</b>
-                @Model.Age
-                @(Model.Age switch
-                {
-                    1 => "rok",
-                    >= 2 and <= 4 => "roky",
-                    _ => "let"
-                })
+        <div class="col-md-6">
+            <div class="animal-detail-info">
+                <h1>@Model.Name</h1>
+                <p class="animal-age">
+                    <b>Věk:</b>
+                    @Model.Age
+                    @(Model.Age switch
+                    {
+                        1 => "rok",
+                        >= 2 and <= 4 => "roky",
+                        _ => "let"
+                    })
                 </p>
 
                 <p class="animal-description">@Model.Description</p>
+                
                 <div class="animal-detail-actions">
-                    <button type="button" class="btn-adopt">
-                        Chci adoptovat
-                    </button>
+                    
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Animals" asp-action="Adopt" method="post" style="display: inline-block;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <button type="submit" class="btn-adopt">
+                                Chci adoptovat
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path" class="btn-adopt" style="text-decoration: none;">
+                            Pro adopci se přihlaste
+                        </a>
+                    }
 
-                    <a asp-controller="Home" asp-action="Index" class="btn-back"> Zpět na hlavní stránku</a>
-                @if (User.IsInRole("Admin"))
-                {
-                    <button class="btn-edit">Upravit</button>
-                }
+                    <a asp-controller="Home" asp-action="Index" class="btn-back">Zpět na hlavní stránku</a>
+                    
+                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                    {
+                        <a asp-area="Admin" asp-controller="Admin" asp-action="EditAnimal" asp-route-id="@Model.Id" class="btn-edit" style="text-decoration: none; display: inline-block; text-align: center;">
+                            Upravit
+                        </a>
+                    }
                 </div>
             </div>
         </div>
-
     </div>
 </div>
