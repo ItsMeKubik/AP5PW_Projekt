@@ -16,7 +16,7 @@ using System.IO;
 namespace Utulek.Web.Areas.Admin.Controllers;
 
 [Area("Admin")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin, Manager")]
 public class AdminController : Controller
 {
     private readonly UserManager<AppUser> _users;

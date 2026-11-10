@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="../Utulek.Infrastructure/Utulek.Infrastructure.csproj" />
     <ProjectReference Include="..\Utulek.Domain\Utulek.Domain.csproj" />
   </ItemGroup>
 
