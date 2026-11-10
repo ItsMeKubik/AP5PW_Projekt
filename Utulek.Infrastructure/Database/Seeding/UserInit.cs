@@ -31,7 +31,6 @@ namespace Utulek.Infrastructure.Database.Seeding
 
 
             // Manager
-
             users.Add(new User
             {
                 Id = 2,

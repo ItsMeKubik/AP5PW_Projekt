@@ -333,7 +333,7 @@ namespace Utulek.Infrastructure.Migrations
                             Id = 1,
                             AnimalId = 2,
                             ImageAlt = "M̵͈̽i̵͑͜n̶̢͝d̶̠̈ạ̵͝",
-                            ImageSrc = "/images/minda.jpg",
+                            ImageSrc = "/images/animals/minda.jpg",
                             Title = "M̵͈̽i̵͑͜n̶̢͝d̶̠̈ạ̵͝"
                         },
                         new
@@ -341,7 +341,7 @@ namespace Utulek.Infrastructure.Migrations
                             Id = 2,
                             AnimalId = 1,
                             ImageAlt = "Vilíček pod stromečkem",
-                            ImageSrc = "/images/vilicek.jpg",
+                            ImageSrc = "/images/animals/vilicek.jpg",
                             Title = "Vilíček UwU"
                         },
                         new
@@ -349,7 +349,7 @@ namespace Utulek.Infrastructure.Migrations
                             Id = 3,
                             AnimalId = 3,
                             ImageAlt = "Papoušek Karel",
-                            ImageSrc = "/images/karel.jpg",
+                            ImageSrc = "/images/animals/karel.jpg",
                             Title = "Karel"
                         },
                         new
@@ -357,7 +357,7 @@ namespace Utulek.Infrastructure.Migrations
                             Id = 4,
                             AnimalId = 4,
                             ImageAlt = "Křečka Božena",
-                            ImageSrc = "/images/bozena.jpeg",
+                            ImageSrc = "/images/animals/bozena.jpeg",
                             Title = "Božena"
                         });
                 });
@@ -477,7 +477,7 @@ namespace Utulek.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@UTULEK.CZ",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEEN2+SYz9xb0FxGvSybc3PuQMIt57qYxD8ffmDuCHia6Fl12m92Ke4XdhjTT1S9uiQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELrDBlUaBmEU2Vo9L39R/76Ai8hDyCVq9WOFE7PbKx0Z5cJZyx0kW3jCoWu99SAiGQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a",
                             TwoFactorEnabled = false,
@@ -495,7 +495,7 @@ namespace Utulek.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "MANAGER@UTULEK.CZ",
                             NormalizedUserName = "MANAGER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBhiZK3cz6RpKHQXiYWsFuNO6Ax5qmfgdJ3jdKBBY5QbNNa43Ek5X/DzAvA2FOHHEA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKrWP0NG0mlgmt9n4vza2fesKkTKm/6jmnPfE8Wak6wK/UmWihfzOpetyMAYD/dUFg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "f84d96c2-12a4-4c83-8a8b-fa3942bc1290",
                             TwoFactorEnabled = false,
@@ -513,7 +513,7 @@ namespace Utulek.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "FRANTA@UTULEK.CZ",
                             NormalizedUserName = "FRANTA",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPsgANxgJwx1ZWAWW8WO9/SawNmXFb08MeRBAa2gkyURvyaJ4AcnjSpUr71xUer8Fg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHu9APjHbdn2oL0kvV0ONGwTKN4lcCFlhzay+2xMR8gfg7E+DyP+ZXOtOUSN+9m2GQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "e57c8b21-4f93-4a1d-9c8b-d73a62f59041",
                             TwoFactorEnabled = false,
@@ -553,21 +553,21 @@ namespace Utulek.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "73804391-c4b6-44c1-8089-9067494fb647",
+                            ConcurrencyStamp = "3973a19d-c9e5-4b0a-8b18-611f04c59062",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "bdb38372-2fd7-449a-86d5-16338507a883",
+                            ConcurrencyStamp = "e0446c0d-ec7f-456a-a251-f66b22eb1052",
                             Name = "Manager",
                             NormalizedName = "MANAGER"
                         },
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "7ab48322-f3f4-4c9c-92f0-fd1578450b12",
+                            ConcurrencyStamp = "ab1c4901-4952-49b0-bdac-9003bf65bdb0",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

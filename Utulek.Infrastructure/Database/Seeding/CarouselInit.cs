@@ -11,7 +11,7 @@ namespace Utulek.Infrastructure
             carousels.Add(new Carousel
             {
                 Id = 1,
-                ImageSrc = "/images/minda.jpg",
+                ImageSrc = "/images/animals/minda.jpg",
                 Title = "M̵͈̽i̵͑͜n̶̢͝d̶̠̈ạ̵͝",
                 ImageAlt = "M̵͈̽i̵͑͜n̶̢͝d̶̠̈ạ̵͝",
                 AnimalId = 2
@@ -19,7 +19,7 @@ namespace Utulek.Infrastructure
             carousels.Add(new Carousel
             {
                 Id = 2,
-                ImageSrc = "/images/vilicek.jpg",
+                ImageSrc = "/images/animals/vilicek.jpg",
                 Title = "Vilíček UwU",
                 ImageAlt = "Vilíček pod stromečkem",
                 AnimalId = 1
@@ -28,7 +28,7 @@ namespace Utulek.Infrastructure
             carousels.Add(new Carousel
             {
                 Id = 3,
-                ImageSrc = "/images/karel.jpg",
+                ImageSrc = "/images/animals/karel.jpg",
                 Title = "Karel",
                 ImageAlt = "Papoušek Karel",
                 AnimalId = 3
@@ -37,7 +37,7 @@ namespace Utulek.Infrastructure
             carousels.Add(new Carousel
             {
                 Id = 4,
-                ImageSrc = "/images/bozena.jpeg",
+                ImageSrc = "/images/animals/bozena.jpeg",
                 Title = "Božena",
                 ImageAlt = "Křečka Božena",
                 AnimalId = 4
