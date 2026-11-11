@@ -8,5 +8,7 @@ namespace Utulek.Infrastructure.Identity
         public virtual string? FirstName { get; set; }
         public virtual string? LastName { get; set; }
         public virtual DateTime? BirthDate {get;set;}
+
+        public double Money {get;set;} = 5000;
     }
 }

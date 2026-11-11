@@ -17,17 +17,20 @@ namespace Utulek.Web.Controllers
         private readonly IAnimalService _animalService;
         private readonly ICarouselService _carouselService;
         private readonly IAdoptionService _adoptionService;
+        private readonly IPaymentService _paymentService;
         private readonly UserManager<User> _userManager;
 
         public AnimalsController(
             IAnimalService animalService,
             ICarouselService carouselService,
             IAdoptionService adoptionService,
+            IPaymentService paymentService,
             UserManager<User> userManager)
         {
             _animalService = animalService;
             _carouselService = carouselService;
             _adoptionService = adoptionService;
+            _paymentService = paymentService;
             _userManager = userManager;
         }
 
@@ -174,6 +177,72 @@ namespace Utulek.Web.Controllers
             };
 
             return View(model);
+        }
+
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Adopt(int id, string paymentPlan, int months = 1)
+        {
+            var animal = _animalService.GetAnimalById(id);
+            if (animal == null || animal.State != AnimalState.ForAdoption)
+            {
+                TempData["Error"] = "Toto zvíře bohužel aktuálně nelze adoptovat.";
+                return RedirectToAction(nameof(Details), new { id = id });
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Challenge();
+
+            double pricePerMonth = 300;
+            int monthsToAdopt = 1;
+
+            if (paymentPlan == "once")
+            {
+                monthsToAdopt = Math.Max(1, Math.Min(36, months));
+            }
+            else if (paymentPlan == "yearly")
+            {
+                monthsToAdopt = 12;
+            }
+
+            double totalPrice = monthsToAdopt * pricePerMonth;
+
+            if (user.Money < totalPrice)
+            {
+                TempData["Error"] = $"Nedostatek prostředků. Částka k úhradě je {totalPrice} Kč, ale váš zůstatek je pouze {user.Money} Kč.";
+                return RedirectToAction(nameof(AdoptAnimal), new { id = id });
+            }
+
+            user.Money -= totalPrice;
+            await _userManager.UpdateAsync(user);
+
+            var adoption = new Adoption
+            {
+                Id = 0,
+                AnimalId = id,
+                UserId = user.Id,
+                StartDate = DateTime.Now,
+                EndDate = DateTime.Now.AddMonths(monthsToAdopt)
+            };
+            _adoptionService.AddAdoption(adoption);
+
+            var payment = new Payment
+            {
+                Id = 0,
+                Price = totalPrice,
+                PaymentDate = DateTime.Now,
+                State = (PaymentState)1,
+                AdoptionId = adoption.Id
+            };
+            _paymentService.AddPayment(payment);
+
+            animal.NumberOfAdoptees += 1;
+            animal.State = AnimalState.Adopted;
+            _animalService.UpdateAnimal(animal);
+
+            TempData["Success"] = $"Adopce v pořádku vyřízena. Zvířátko bylo adoptováno na {monthsToAdopt} měsíc(ů) a z účtu bylo strženo {totalPrice} Kč.";
+            return RedirectToAction(nameof(Details), new { id = id });
         }
     }
 }

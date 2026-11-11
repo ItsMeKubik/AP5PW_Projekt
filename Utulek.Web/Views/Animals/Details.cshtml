@@ -54,7 +54,7 @@
                     }
                     else
                     {
-                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path" class="btn-adopt" style="text-decoration: none;">
+                        <a asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path" class="btn-adopt" style="text-decoration: none;">
                             Pro adopci se přihlaste
                         </a>
                     }
@@ -63,7 +63,7 @@
                     
                     @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
                     {
-                        <a asp-area="Admin" asp-controller="Admin" asp-action="EditAnimal" asp-route-id="@Model.Id" class="btn-edit" style="text-decoration: none; display: inline-block; text-align: center;">
+                        <a asp-area="Manager" asp-controller="AnimalAdministration" asp-action="EditAnimal" asp-route-id="@Model.Id" class="btn-edit" style="text-decoration: none; display: inline-block; text-align: center;">
                             Upravit
                         </a>
                     }

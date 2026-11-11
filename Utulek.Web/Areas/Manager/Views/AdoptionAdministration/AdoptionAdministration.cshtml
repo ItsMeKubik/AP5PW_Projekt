@@ -1,5 +1,4 @@
 @using Utulek.Domain.Entities
-
 @model Utulek.Web.Models.AdoptionAdministrationViewModel
 
 @{
@@ -13,6 +12,14 @@
             <p class="text-muted">Přehled adopcí útulku.</p>
         </div>
     </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @success
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Zavřít"></button>
+        </div>
+    }
 
     <form method="get" asp-area="Manager" asp-controller="AdoptionAdministration"
           asp-action="AdoptionAdministration" class="row g-2 mb-3">
@@ -53,7 +60,7 @@
                             <td>@adoption.StartDate.ToString("dd.MM.yyyy")</td>
                             <td>@(adoption.EndDate?.ToString("dd.MM.yyyy") ?? "—")</td>
                             <td>
-                                @if (adoption.EndDate == null)
+                                @if (adoption.EndDate == null || adoption.EndDate > DateTime.Now)
                                 {
                                     <span class="badge bg-success">Probíhá</span>
                                 }
@@ -68,11 +75,12 @@
                                        asp-route-id="@adoption.Id"
                                        class="btn btn-sm btn-outline-primary">Upravit</a>
 
-                                    @if (adoption.EndDate == null)
+                                    @if (adoption.EndDate == null || adoption.EndDate > DateTime.Now)
                                     {
                                         <form asp-area="Manager" asp-controller="AdoptionAdministration" asp-action="EndAdoption"
                                               method="post" class="d-inline"
                                               onsubmit="return confirm('Opravdu chcete tuto adopci ukončit?');">
+                                            @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@adoption.Id" />
                                             <button type="submit" class="btn btn-sm btn-outline-warning">Zastavit</button>
                                         </form>
@@ -81,6 +89,7 @@
                                     <form asp-area="Manager" asp-controller="AdoptionAdministration" asp-action="DeleteAdoption"
                                           method="post" class="d-inline"
                                           onsubmit="return confirm('Opravdu chcete tuto adopci trvale smazat?');">
+                                        @Html.AntiForgeryToken()
                                         <input type="hidden" name="id" value="@adoption.Id" />
                                         <button type="submit" class="btn btn-sm btn-outline-danger">Smazat</button>
                                     </form>

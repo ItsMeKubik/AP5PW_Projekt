@@ -426,6 +426,9 @@ namespace Utulek.Infrastructure.Migrations
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<double>("Money")
+                        .HasColumnType("double");
+
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
                         .HasColumnType("varchar(256)");
@@ -475,9 +478,10 @@ namespace Utulek.Infrastructure.Migrations
                             FirstName = "Hlavní",
                             LastName = "Admin",
                             LockoutEnabled = false,
+                            Money = 5000.0,
                             NormalizedEmail = "ADMIN@UTULEK.CZ",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAELrDBlUaBmEU2Vo9L39R/76Ai8hDyCVq9WOFE7PbKx0Z5cJZyx0kW3jCoWu99SAiGQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECjePg/oIpENvttt6tXd5rkhhr8UH60RASCI+1KJvCBp8tFv37gm4QRLFvrnYsxVmA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "341490b8-450f-4b06-a887-1d8f89ea343a",
                             TwoFactorEnabled = false,
@@ -493,9 +497,10 @@ namespace Utulek.Infrastructure.Migrations
                             FirstName = "Manager",
                             LastName = "Manager",
                             LockoutEnabled = false,
+                            Money = 5000.0,
                             NormalizedEmail = "MANAGER@UTULEK.CZ",
                             NormalizedUserName = "MANAGER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKrWP0NG0mlgmt9n4vza2fesKkTKm/6jmnPfE8Wak6wK/UmWihfzOpetyMAYD/dUFg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEichouyG/VE6fmPZET9/TkfA5+6VAT1IRWJcW2wRdQL+vclcQF4S8dOAVPeZTIfXw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "f84d96c2-12a4-4c83-8a8b-fa3942bc1290",
                             TwoFactorEnabled = false,
@@ -511,9 +516,10 @@ namespace Utulek.Infrastructure.Migrations
                             FirstName = "Běžný",
                             LastName = "Franta uživatel",
                             LockoutEnabled = false,
+                            Money = 5000.0,
                             NormalizedEmail = "FRANTA@UTULEK.CZ",
                             NormalizedUserName = "FRANTA",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHu9APjHbdn2oL0kvV0ONGwTKN4lcCFlhzay+2xMR8gfg7E+DyP+ZXOtOUSN+9m2GQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMdrhmMLpOY5Yf3ETxeDv6EJ2pHPWChry4NMo5aCQY7yEOX4hgAS5MetSBeqOn5mXA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "e57c8b21-4f93-4a1d-9c8b-d73a62f59041",
                             TwoFactorEnabled = false,
@@ -553,21 +559,21 @@ namespace Utulek.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "3973a19d-c9e5-4b0a-8b18-611f04c59062",
+                            ConcurrencyStamp = "9543a70b-402a-4fd6-832c-1070dfd4d2c0",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "e0446c0d-ec7f-456a-a251-f66b22eb1052",
+                            ConcurrencyStamp = "5e613112-e7af-4b09-bf07-66eae046e68c",
                             Name = "Manager",
                             NormalizedName = "MANAGER"
                         },
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "ab1c4901-4952-49b0-bdac-9003bf65bdb0",
+                            ConcurrencyStamp = "23ffeb23-42c6-4ccf-8d1f-4295d1e4cba6",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

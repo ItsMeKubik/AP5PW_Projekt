@@ -36,7 +36,7 @@
                         <div class="p-4">
                             <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
                                 <h2 class="h4 mb-0">@adoption.AnimalName</h2>
-                                @if (adoption.EndDate == null)
+                                @if (adoption.EndDate == null || adoption.EndDate > DateTime.Now)
                                 {
                                     <span class="badge bg-success">Probíhá</span>
                                 }
@@ -55,13 +55,13 @@
                                    asp-route-id="@adoption.AnimalId" class="btn-ma-back">
                                     Detail zvířete
                                 </a>
-                                @if (adoption.EndDate == null)
+                                @if (adoption.EndDate == null || adoption.EndDate > DateTime.Now)
                                 {
                                     <form asp-controller="Account" asp-action="CancelAdoption"
                                           method="post"
                                           onsubmit="return confirm('Opravdu chcete ukončit tuto adopci?');">
                                         @Html.AntiForgeryToken()
-                                        <input type="hidden" name="adoptionId" value="@adoption.AdoptionId" />
+                                        <input type="hidden" name="id" value="@adoption.AdoptionId" />
                                         <button type="submit" class="btn btn-outline-danger">
                                             Ukončit adopci
                                         </button>

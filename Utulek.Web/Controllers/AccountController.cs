@@ -4,31 +4,42 @@ using Microsoft.AspNetCore.Mvc;
 using Utulek.Application.Abstraction;
 using Utulek.Infrastructure.Identity;
 using Utulek.Web.Models;
+using Utulek.Domain.Entities;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
+namespace Utulek.Web.Controllers
+{
     public class AccountController : Controller
     {
         private readonly IAccountService _accountService;
         private readonly UserManager<User> _userManager;
         private readonly IAdoptionService _adoptionService;
+        private readonly IAnimalService _animalService; // Přidáno pro rušení adopcí
 
-        public AccountController(IAccountService accountService,UserManager<User> userManager, IAdoptionService adoptionService)
+        public AccountController(
+            IAccountService accountService,
+            UserManager<User> userManager, 
+            IAdoptionService adoptionService,
+            IAnimalService animalService)
         {
             _accountService = accountService;
             _userManager = userManager;
             _adoptionService = adoptionService;
-            
+            _animalService = animalService;
         }
 
         [HttpGet]
         public IActionResult Login() => View();
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string email, string password)
         {
             var success = await _accountService.LoginAsync(email, password);
             if (success)
             {
-                await _accountService.LoginAsync(email, password);
                 TempData["SuccessMessage"] = "Přihlášení proběhlo úspěšně!";
                 return RedirectToAction("Index", "Home"); 
             }
@@ -40,19 +51,33 @@ using Utulek.Web.Models;
         public IActionResult Register() => View();
 
         [HttpPost]
-        public async Task<IActionResult> Register(string userName, string email, string password, string firstName, string lastName, string phone, DateTime? birthDate)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            var success = await _accountService.RegisterAsync(userName, email, password, firstName, lastName, phone, birthDate);
+            // Kontrola validace - zde se aktivuje váš StrongPassword a PastDate atribut
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var success = await _accountService.RegisterAsync(
+                model.UserName, 
+                model.Email, 
+                model.Password, 
+                model.FirstName, 
+                model.LastName, 
+                model.Phone, 
+                model.BirthDate);
+
             if (success)
             {
-                await _accountService.LoginAsync(email, password);
+                await _accountService.LoginAsync(model.Email, model.Password);
 
                 TempData["SuccessMessage"] = "Registrace proběhla úspěšně!";
                 return RedirectToAction("Index", "Home");
             }
             ViewBag.Error = "Registrace se nezdařila.";
-            return View();
-            
+            return View(model);
         }
 
         [Authorize]
@@ -63,6 +88,7 @@ using Utulek.Web.Models;
         }
 
         public IActionResult ForgotPassword() => View();
+        
         public IActionResult Settings() => View();
 
         [Authorize]
@@ -77,12 +103,48 @@ using Utulek.Web.Models;
 
             var model = adoptions.Select(a => new MyAdoptionViewModel
             {
+                AdoptionId = a.Id,
                 AnimalId = a.AnimalId,
-                AnimalName = a.Animal.Name,
+                AnimalName = a.Animal?.Name ?? "Neznámé zvíře",
                 StartDate = a.StartDate,
-                EndDate = a.EndDate,
+                EndDate = a.EndDate
             }).ToList();
 
             return View(model);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize]
+        public async Task<IActionResult> CancelAdoption(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Challenge();
+
+            var adoption = _adoptionService.GetAdoptionById(id);
+            
+            // Ochrana: Zrušit lze jen existující adopci, která patří aktuálnímu uživateli
+            if (adoption == null || adoption.UserId != user.Id) 
+            {
+                return NotFound();
+            }
+
+            adoption.EndDate = DateTime.Now;
+            _adoptionService.UpdateAdoption(adoption);
+
+            var animal = _animalService.GetAnimalById(adoption.AnimalId);
+            if (animal != null)
+            {
+                animal.NumberOfAdoptees = Math.Max(0, animal.NumberOfAdoptees - 1);
+                if (animal.NumberOfAdoptees == 0)
+                {
+                    animal.State = AnimalState.ForAdoption;
+                }
+                _animalService.UpdateAnimal(animal);
+            }
+
+            TempData["Success"] = "Adopce byla úspěšně zrušena.";
+            return RedirectToAction(nameof(MyAdoptions));
+        }
     }
+}

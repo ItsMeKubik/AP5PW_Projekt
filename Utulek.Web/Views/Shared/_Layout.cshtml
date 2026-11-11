@@ -1,6 +1,8 @@
 ﻿@using System.Diagnostics.Eventing.Reader
-<!-- Přidána injekce služby pro kategorie -->
+@using Microsoft.AspNetCore.Identity
+@using Utulek.Infrastructure.Identity
 @inject Utulek.Application.Abstraction.ICategoryService CategoryService
+@inject UserManager<User> UserManager
 
 <!DOCTYPE html>
 <html lang="en">
@@ -47,8 +49,7 @@
                         </li>
                     </ul>
                     
-                    
-                    <div class="dropdown">
+                    <div class="d-flex align-items-center">
                         @if (User.Identity?.IsAuthenticated != true)
                         {
                             <a class="btn-account"
@@ -60,78 +61,88 @@
                         }
                         else
                         {
-                            <button class="btn-account dropdown-toggle"
-                                    type="button"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                Účet
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-sm-end">
-                                <li>
-                                    <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="MyAdoptions">Moje adopce</a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Settings">Nastavení účtu</a>
-                                </li>
+                            var currentUser = await UserManager.GetUserAsync(User);
 
-                                @if (User.IsInRole("Admin"))
-                                {
-                                    <li>
-                                        <a class="dropdown-item"
-                                        asp-area="Manager"
-                                        asp-controller="AdoptionAdministration"
-                                        asp-action="AdoptionAdministration">
-                                            Správa adopcí
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item"
-                                        asp-area="Manager"
-                                        asp-controller="AnimalAdministration"
-                                        asp-action="AnimalAdministration">
-                                            Správa zvířat
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item"
-                                        asp-area="Admin"
-                                        asp-controller="Admin"
-                                        asp-action="UserAdministration">
-                                            Správa uživatelů
-                                        </a>
-                                    </li>
-                                }
-                                else if (User.IsInRole("Manager"))
-                                {
-                                    <li>
-                                        <a class="dropdown-item"
-                                        asp-area="Manager"
-                                        asp-controller="AdoptionAdministration"
-                                        asp-action="AdoptionAdministration">
-                                            Správa adopcí
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item"
-                                        asp-area="Manager"
-                                        asp-controller="AnimalAdministration"
-                                        asp-action="AnimalAdministration">
-                                            Správa zvířat
-                                        </a>
-                                    </li>
-                                }
+                            <div class="me-3">
+                                <span class="badge bg-success px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.95rem;">
+                                    <i class="bi bi-wallet2 me-2"></i>@(currentUser?.Money ?? 0) Kč
+                                </span>
+                            </div>
 
-                                <li>
-                                    <form asp-area=""
-                                        asp-controller="Account"
-                                        asp-action="Logout"
-                                        method="post">
-                                        <button type="submit" class="dropdown-item">
-                                            Odhlásit se
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
+                            <div class="dropdown">
+                                <button class="btn-account dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    Účet
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-sm-end">
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="MyAdoptions">Moje adopce</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Settings">Nastavení účtu</a>
+                                    </li>
+
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li>
+                                            <a class="dropdown-item"
+                                            asp-area="Manager"
+                                            asp-controller="AdoptionAdministration"
+                                            asp-action="AdoptionAdministration">
+                                                Správa adopcí
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            asp-area="Manager"
+                                            asp-controller="AnimalAdministration"
+                                            asp-action="AnimalAdministration">
+                                                Správa zvířat
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            asp-area="Admin"
+                                            asp-controller="Admin"
+                                            asp-action="UserAdministration">
+                                                Správa uživatelů
+                                            </a>
+                                        </li>
+                                    }
+                                    else if (User.IsInRole("Manager"))
+                                    {
+                                        <li>
+                                            <a class="dropdown-item"
+                                            asp-area="Manager"
+                                            asp-controller="AdoptionAdministration"
+                                            asp-action="AdoptionAdministration">
+                                                Správa adopcí
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                            asp-area="Manager"
+                                            asp-controller="AnimalAdministration"
+                                            asp-action="AnimalAdministration">
+                                                Správa zvířat
+                                            </a>
+                                        </li>
+                                    }
+
+                                    <li>
+                                        <form asp-area=""
+                                            asp-controller="Account"
+                                            asp-action="Logout"
+                                            method="post">
+                                            <button type="submit" class="dropdown-item">
+                                                Odhlásit se
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
                         }
                     </div>
 
@@ -149,7 +160,6 @@
     <footer class="text-light footer-custom">
         <div class="container">
             <div class="row align-items-center gy-4">
-                <!-- Shelter message -->
                 <div class="col-md-8">
                     <h3 class="fw-bold mb-3">
                         <i class="bi bi-heart-fill me-2"></i>
