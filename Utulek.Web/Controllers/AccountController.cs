@@ -3,9 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Utulek.Application.Abstraction;
 using Utulek.Infrastructure.Identity;
-using System.Threading.Tasks;
-namespace Utulek.Web.Controllers
-{
+using Utulek.Web.Models;
+
     public class AccountController : Controller
     {
         private readonly IAccountService _accountService;
@@ -71,10 +70,19 @@ namespace Utulek.Web.Controllers
         public async Task<IActionResult> MyAdoptions()
         {
             var user = await _userManager.GetUserAsync(User);
-            if (user == null) return Challenge();
+            if (user == null)
+                return Challenge();
 
             var adoptions = _adoptionService.GetAdoptionsByUser(user.Id);
-            return View(adoptions);
+
+            var model = adoptions.Select(a => new MyAdoptionViewModel
+            {
+                AnimalId = a.AnimalId,
+                AnimalName = a.Animal.Name,
+                StartDate = a.StartDate,
+                EndDate = a.EndDate,
+            }).ToList();
+
+            return View(model);
         }
     }
-}

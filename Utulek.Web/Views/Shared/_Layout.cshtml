@@ -30,11 +30,9 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         
-                        <!-- Dynamicky vygenerované kategorie z databáze -->
                         @foreach (var category in CategoryService.GetAllCategories())
                         {
                             <li class="nav-item">
-                                <!-- Použijeme univerzální metodu Index s parametrem categoryId -->
                                 <a class="nav-link" asp-area="" asp-controller="Animals" asp-action="Index" asp-route-categoryId="@category.Id">
                                     @category.AnimalType.GetDisplayName()
                                 </a>
@@ -70,7 +68,7 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-sm-end">
                                 <li>
-                                    <a class="dropdown-item" href="#">Moje adopce</a>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="MyAdoptions">Moje adopce</a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Settings">Nastavení účtu</a>
@@ -80,16 +78,16 @@
                                 {
                                     <li>
                                         <a class="dropdown-item"
-                                        asp-area="Admin"
-                                        asp-controller="Admin"
+                                        asp-area="Manager"
+                                        asp-controller="AdoptionAdministration"
                                         asp-action="AdoptionAdministration">
                                             Správa adopcí
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                        asp-area="Admin"
-                                        asp-controller="Admin"
+                                        asp-area="Manager"
+                                        asp-controller="AnimalAdministration"
                                         asp-action="AnimalAdministration">
                                             Správa zvířat
                                         </a>
@@ -107,17 +105,17 @@
                                 {
                                     <li>
                                         <a class="dropdown-item"
-                                        asp-area=""
-                                        asp-controller="Manager"
-                                        asp-action="Adoptions">
+                                        asp-area="Manager"
+                                        asp-controller="AdoptionAdministration"
+                                        asp-action="AdoptionAdministration">
                                             Správa adopcí
                                         </a>
                                     </li>
                                     <li>
                                         <a class="dropdown-item"
-                                        asp-area=""
-                                        asp-controller="Manager"
-                                        asp-action="Animals">
+                                        asp-area="Manager"
+                                        asp-controller="AnimalAdministration"
+                                        asp-action="AnimalAdministration">
                                             Správa zvířat
                                         </a>
                                     </li>

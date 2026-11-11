@@ -309,7 +309,7 @@ body {
 }
 
 /*Login forms*/
-.login-form, .register-form, .account-form {
+.login-form, .register-form, .account-form, .adoption-form{
     max-width: 600px;
     margin: 50px auto;
     padding: 35px;
@@ -336,12 +336,12 @@ body {
     font-weight: 700;
 }
 
-.login-form .btn-login:hover {
+.login-form .btn-login:hover, .adoption-form .adoption-submit:hover {
     background: var(--warm-orange);
     color: var(--text-light);
 }
 
-.login-form .login-options {
+.login-form .login-options, .adoption-total {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -361,7 +361,7 @@ body {
     outline: none;
 }
 
-.account-form .account-section-title {
+.account-form .account-section-title, .adoption-form-heading {
     color: var(--forest-green);
     font-size: 1.2rem;
 }
@@ -512,4 +512,76 @@ body {
 .filter-form input:focus {
     border-color: var(--forest-green);
     box-shadow: 0 0;
+}
+
+.adoption-option {
+    display: block;
+    padding: 15px 17px;
+    margin-bottom: 12px;
+    border: 1px solid var(--green-white);
+    border-radius: 12px;
+    transition: border-color .2s, background-color .2s;
+}
+
+.adoption-option:has(input:checked), .adoption-option:hover  {
+    border-color: var(--forest-green);
+    background: var(--green-white);
+}
+
+.adoption-months {
+    padding: 0 0 12px 18px;
+    margin-top: -4px;
+}
+
+
+.adoption-months input {
+    width: 130px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--forest-green);
+    border-radius: 8px;
+    background: white;
+    color: var(--dark-brown);
+}
+
+.adoption-submit {
+    display: block;
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--dark-orange);
+    color: var(--text-light);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.adoption-form .adoption-back {
+    display: block;
+    margin-top: 17px;
+    text-align: center;
+    color: var(--forest-green);
+}
+
+.my-adoption-card {
+    height: 100%;
+    overflow: hidden;
+    background: var(--text-light);
+    border: 2px solid var(--green-white);
+    border-radius: 20px;
+    color: var(--dark-brown);
+}
+
+.btn-ma-back{
+    padding: 6px 20px;
+    border-radius: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-light);
+    background-color: var(--warm-orange);
+}
+.btn-ma-back:hover, .btn-ma-back:focus {
+    background-color: var(--dark-orange);
+    transition: 0.2s;
 }

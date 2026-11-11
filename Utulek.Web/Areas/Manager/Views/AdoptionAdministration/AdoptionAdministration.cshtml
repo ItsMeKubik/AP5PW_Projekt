@@ -12,10 +12,9 @@
             <h1 class="mb-1">Správa adopcí</h1>
             <p class="text-muted">Přehled adopcí útulku.</p>
         </div>
-        <a asp-area="Admin" asp-controller="Admin" asp-action="AddAdoption" class="btn btn-success">+ Přidat adopci</a>
     </div>
 
-    <form method="get" asp-area="Admin" asp-controller="Admin"
+    <form method="get" asp-area="Manager" asp-controller="AdoptionAdministration"
           asp-action="AdoptionAdministration" class="row g-2 mb-3">
         <div class="col-md-5">
             <input type="search" name="search" value="@Model.Search" class="form-control"
@@ -25,7 +24,7 @@
             <button type="submit" class="btn btn-primary">Hledat</button>
         </div>
         <div class="col-auto">
-            <a asp-area="Admin" asp-controller="Admin" asp-action="AdoptionAdministration"
+            <a asp-area="Manager" asp-controller="AdoptionAdministration"
                class="btn btn-outline-secondary">Vymazat filtr</a>
         </div>
     </form>
@@ -37,7 +36,7 @@
                     <tr>
                         <th>ID adopce</th>
                         <th>ID uživatele</th>
-                        <th>ID zvířete</th>
+                        <th>Zvíře</th>
                         <th>Začátek adopce</th>
                         <th>Konec adopce</th>
                         <th>Stav</th>
@@ -65,13 +64,13 @@
                             </td>
                             <td>
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
-                                    <a asp-area="Admin" asp-controller="Admin" asp-action="EditAdoption"
+                                    <a asp-area="Manager" asp-controller="AdoptionAdministration" asp-action="EditAdoption"
                                        asp-route-id="@adoption.Id"
                                        class="btn btn-sm btn-outline-primary">Upravit</a>
 
                                     @if (adoption.EndDate == null)
                                     {
-                                        <form asp-area="Admin" asp-controller="Admin" asp-action="EndAdoption"
+                                        <form asp-area="Manager" asp-controller="AdoptionAdministration" asp-action="EndAdoption"
                                               method="post" class="d-inline"
                                               onsubmit="return confirm('Opravdu chcete tuto adopci ukončit?');">
                                             <input type="hidden" name="id" value="@adoption.Id" />
@@ -79,7 +78,7 @@
                                         </form>
                                     }
 
-                                    <form asp-area="Admin" asp-controller="Admin" asp-action="DeleteAdoption"
+                                    <form asp-area="Manager" asp-controller="AdoptionAdministration" asp-action="DeleteAdoption"
                                           method="post" class="d-inline"
                                           onsubmit="return confirm('Opravdu chcete tuto adopci trvale smazat?');">
                                         <input type="hidden" name="id" value="@adoption.Id" />

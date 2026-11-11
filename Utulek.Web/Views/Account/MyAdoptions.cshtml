@@ -1,0 +1,77 @@
+@model IEnumerable<Utulek.Web.Models.MyAdoptionViewModel>
+
+@{
+    ViewData["Title"] = "Moje adopce";
+}
+
+<div class="container py-5">
+    <h1 class="login-heading text-center">Moje adopce</h1>
+    <p class="text-center mb-4">Děkujeme, že pomáháte zvířátkům v našem útulku.</p>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success" role="alert">@success</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="adoption-form text-center">
+            <h2 class="h4">Zatím nemáte žádnou adopci</h2>
+            <p>Prohlédněte si zvířátka, která čekají na vaši pomoc.</p>
+            <a asp-controller="Animals" asp-action="ForAdoption" class="btn-adopt">Zobrazit zvířátka</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var adoption in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="my-adoption-card h-100">
+                        @if (!string.IsNullOrEmpty(adoption.ImageSrc))
+                        {
+                            <img class="my-adoption-image" src="@adoption.ImageSrc"
+                                 alt="@adoption.AnimalName" loading="lazy" />
+                        }
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <h2 class="h4 mb-0">@adoption.AnimalName</h2>
+                                @if (adoption.EndDate == null)
+                                {
+                                    <span class="badge bg-success">Probíhá</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Ukončena</span>
+                                }
+                            </div>
+                            <p class="mb-2"><strong>Začátek:</strong> @adoption.StartDate.ToString("dd.MM.yyyy")</p>
+                            @if (adoption.EndDate.HasValue)
+                            {
+                                <p><strong>Konec:</strong> @adoption.EndDate.Value.ToString("dd.MM.yyyy")</p>
+                            }
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <a asp-controller="Animals" asp-action="Details"
+                                   asp-route-id="@adoption.AnimalId" class="btn-ma-back">
+                                    Detail zvířete
+                                </a>
+                                @if (adoption.EndDate == null)
+                                {
+                                    <form asp-controller="Account" asp-action="CancelAdoption"
+                                          method="post"
+                                          onsubmit="return confirm('Opravdu chcete ukončit tuto adopci?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="adoptionId" value="@adoption.AdoptionId" />
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            Ukončit adopci
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</div>

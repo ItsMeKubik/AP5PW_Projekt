@@ -1,0 +1,92 @@
+@model Utulek.Web.Models.AnimalViewModel
+
+@{
+    ViewData["Title"] = "Virtuální adopce – " + Model.Name;
+    const int monthlyPrice = 300;
+}
+
+<div class="adoption-page py-5">
+    <form asp-area="" asp-controller="Animals" asp-action="Adopt" method="post"
+          class="adoption-form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="adoption-form-heading">
+            <h1>Virtuální adopce</h1>
+            <p>Podpořte zvířátko <strong>@Model.Name</strong> a vyberte si způsob příspěvku.</p>
+        </div>
+
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger" role="alert">@error</div>
+        }
+
+        <fieldset class="adoption-plans">
+            <legend>Jak chcete přispět?</legend>
+
+            <label class="adoption-option" for="planOnce">
+                <span class="adoption-option__top">
+                    <input type="radio" name="paymentPlan" id="planOnce" value="once" checked />
+                    <span class="adoption-option__name">Jednorázově</span>
+                </span>
+                <span class="adoption-option__description">Přispějete předem za vybraný počet měsíců.</span>
+            </label>
+            <div class="adoption-months" id="monthsBox">
+                <label for="months">Počet měsíců</label>
+                <input type="number" name="months" id="months" min="1" max="36" value="1" required />
+            </div>
+
+            <label class="adoption-option" for="planMonthly">
+                <span class="adoption-option__top">
+                    <input type="radio" name="paymentPlan" id="planMonthly" value="monthly" />
+                    <span class="adoption-option__name">Měsíčně</span>
+                </span>
+                <span class="adoption-option__description">Platba každý měsíc.</span>
+            </label>
+
+            <label class="adoption-option" for="planYearly">
+                <span class="adoption-option__top">
+                    <input type="radio" name="paymentPlan" id="planYearly" value="yearly" />
+                    <span class="adoption-option__name">Ročně</span>
+                </span>
+                <span class="adoption-option__description">Platba předem na 12 měsíců.</span>
+            </label>
+        </fieldset>
+
+        <div class="adoption-total" aria-live="polite">
+            <span>Částka k úhradě</span>
+            <strong id="total">@monthlyPrice Kč</strong>
+            <small>@monthlyPrice Kč za měsíc</small>
+        </div>
+
+        <button type="submit" class="btn-adopt w-100">Zaplatit a adoptovat</button>
+        <a asp-area="" asp-controller="Animals" asp-action="Details" asp-route-id="@Model.Id"
+           class="btn-back d-block text-center mt-3">Zpět na stránku zvířete</a>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const pricePerMonth = @monthlyPrice;
+            const plans = document.querySelectorAll('.adoption-form input[name="paymentPlan"]');
+            const monthsInput = document.getElementById('months');
+            const monthsBox = document.getElementById('monthsBox');
+            const total = document.getElementById('total');
+
+            function updatePrice() {
+                const plan = document.querySelector('.adoption-form input[name="paymentPlan"]:checked').value;
+                const isOnce = plan === 'once';
+                monthsBox.hidden = !isOnce;
+                monthsInput.disabled = !isOnce;
+                const months = isOnce ? Math.max(1, Math.min(36, Number(monthsInput.value) || 1))
+                                      : plan === 'yearly' ? 12 : 1;
+                total.textContent = (months * pricePerMonth).toLocaleString('cs-CZ') + ' Kč';
+            }
+
+            plans.forEach(radio => radio.addEventListener('change', updatePrice));
+            monthsInput.addEventListener('input', updatePrice);
+            updatePrice();
+        })();
+    </script>
+}

@@ -143,37 +143,37 @@ namespace Utulek.Web.Controllers
         }
 
         [Authorize]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Adopt(int id)
+        [HttpGet]
+        public IActionResult AdoptAnimal(int id)
         {
             var animal = _animalService.GetAnimalById(id);
+            if (animal == null)
+                return NotFound();
 
-            if (animal == null || animal.State != AnimalState.ForAdoption)
+            if (animal.State != AnimalState.ForAdoption)
             {
                 TempData["Error"] = "Toto zvíře bohužel aktuálně nelze adoptovat.";
-                return RedirectToAction(nameof(Details), new { id = id });
+                return RedirectToAction(nameof(Details), new { id });
             }
 
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null) return Challenge();
+            var image = _carouselService.GetAllCarousels()
+                .FirstOrDefault(c => c.AnimalId == id);
 
-            var adoption = new Adoption
+            var model = new AnimalViewModel
             {
-                Id = 0,
-                AnimalId = id,
-                UserId = user.Id,
-                StartDate = DateTime.Now
+                Id = animal.Id,
+                Name = animal.Name,
+                Age = animal.Age,
+                Description = animal.Description,
+                Gender = animal.Gender.ToString(),
+                State = animal.State.ToString(),
+                CategoryName = "Neznámá kategorie",
+                DisplayName = animal.Name,
+                Introduction = animal.Description ?? "",
+                ImageSrc = image?.ImageSrc
             };
-            
-            _adoptionService.AddAdoption(adoption);
 
-            animal.NumberOfAdoptees += 1;
-            animal.State = AnimalState.Adopted; 
-            _animalService.UpdateAnimal(animal);
-
-            TempData["Success"] = $"Úspěšně jste adoptovali zvířátko {animal.Name}. Děkujeme!";
-            return RedirectToAction("MyAdoptions", "Account");
+            return View(model);
         }
     }
 }

@@ -48,13 +48,9 @@
                     
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <form asp-controller="Animals" asp-action="Adopt" method="post" style="display: inline-block;">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="id" value="@Model.Id" />
-                            <button type="submit" class="btn-adopt">
-                                Chci adoptovat
-                            </button>
-                        </form>
+                        <a asp-area="" asp-controller="Animals" asp-action="AdoptAnimal" asp-route-id="@Model.Id" class="btn-adopt" style="text-decoration: none;">
+                            Chci adoptovat
+                        </a>
                     }
                     else
                     {
