@@ -1,13 +1,13 @@
-@using System.Diagnostics.Eventing.Reader
 @using Microsoft.AspNetCore.Identity
 @using Utulek.Infrastructure.Identity
 @inject UserManager<User> UserManager
+@model Utulek.Web.Models.DepositCreditViewModel
 
 <div class="credit-page py-5">
     <div class="account-form credit-form">
         <h1 class="account-heading">Dobití kreditu</h1>
         <p class="text-muted mb-4">
-            Dobijte si kredit, který můžete později využít na virtuální adopce zvířátek.
+            Dobijte si kredit platební kartou pro virtuální adopce zvířátek.
         </p>
 
         @if (TempData["Error"] is string error)
@@ -19,60 +19,49 @@
             <div class="alert alert-success" role="status">@success</div>
         }
 
-         @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            var currentUser = await UserManager.GetUserAsync(User);
-                                    <div class="credit-balance mb-4">
-            <span class="text-muted">Aktuální zůstatek kreditu</span>
-            <strong>@(currentUser?.Money ?? 0) Kč</strong>
-            <small class="text-muted">Kredit můžete použít při virtuální adopci.</small>
-        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            var currentUser = await UserManager.GetUserAsync(User);
+            <div class="credit-balance mb-4">
+                <span class="text-muted">Aktuální zůstatek kreditu</span>
+                <strong>@(currentUser?.Money ?? 0) Kč</strong>
+                <small class="text-muted">Kredit můžete použít při virtuální adopci.</small>
+            </div>
 
-        <form asp-area="" asp-controller="Credit" asp-action="Deposit" method="post" id="depositForm">
-            @Html.AntiForgeryToken()
+            <form asp-controller="Account" asp-action="DepositCredit" method="post" id="depositForm">
+                @Html.AntiForgeryToken()
 
-            <section class="mb-4" aria-labelledby="payment-details-heading">
-                <h2 id="payment-details-heading" class="h5 mb-3">Platební údaje</h2>
+                <section class="mb-4" aria-labelledby="payment-details-heading">
+                    <h2 id="payment-details-heading" class="h5 mb-3">Údaje o kartě</h2>
 
-                <div class="mb-3">
-                    <label for="bankAccountNumber" class="form-label">Číslo bankovního účtu</label>
-                    <input type="text" id="bankAccountNumber" name="bankAccountNumber"
-                           class="form-control" placeholder="Např. 123456789/0100"
-                           autocomplete="off" inputmode="text" maxlength="34" required
-                           aria-describedby="bankAccountHelp" />
-                    <div id="bankAccountHelp" class="form-text">
-                        Zadejte číslo účtu, ze kterého budete platbu odesílat.
+                    <div class="mb-3">
+                        <label asp-for="CardNumber" class="form-label">Číslo platební karty</label>
+                        <input asp-for="CardNumber" class="form-control" placeholder="1234567812345678" maxlength="16" />
+                        <span asp-validation-for="CardNumber" class="text-danger"></span>
                     </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ExpirationDate" class="form-label">Platnost karty (MM/RR)</label>
+                        <input asp-for="ExpirationDate" class="form-control" placeholder="12/28" maxlength="5" />
+                        <span asp-validation-for="ExpirationDate" class="text-danger"></span>
+                    </div>
+
+                    <label asp-for="Amount" class="form-label">Kolik kreditu chcete dobít?</label>
+                    <div class="input-group mb-2">
+                        <input asp-for="Amount" class="form-control" />
+                        <span class="input-group-text">Kč</span>
+                    </div>
+                    <span asp-validation-for="Amount" class="text-danger d-block mb-2"></span>
+                    <div id="amountHelp" class="form-text">Minimální částka je 100 Kč.</div>
+                </section>
+
+                <hr class="account-divider" />
+
+                <div class="account-actions credit-actions">
+                    <a asp-action="MyAdoptions" class="btn btn-account-reset">Zpět na profil</a>
+                    <button type="submit" class="btn btn-login">Zaplatit kartou</button>
                 </div>
-
-                <label for="amount" class="form-label">Kolik kreditu chcete dobít?</label>
-                <div class="input-group mb-2">
-                    <input type="number" id="amount" name="amount" class="form-control"
-                           min="100" max="100000" step="1" value="300" required
-                           aria-describedby="amountHelp" />
-                    <span class="input-group-text">Kč</span>
-                </div>
-                <div id="amountHelp" class="form-text">Minimální částka je 100 Kč.</div>
-            </section>
-
-            <hr class="account-divider" />
-
-            <div class="credit-summary mb-4" aria-live="polite">
-                <span>Částka k dobití</span>
-                <strong id="depositTotal">300 Kč</strong>
-            </div>
-
-            <p class="text-muted small mb-4">
-                Kredit bude připsán až po ověření přijetí platby. Samotné odeslání formuláře
-                neprovede bankovní převod ani nezvýší zůstatek.
-            </p>
-
-            <div class="account-actions credit-actions">
-                <button type="reset" class="btn btn-account-reset">Vrátit změny</button>
-                <button type="submit" class="btn btn-login">Potvrdit platbu</button>
-            </div>
-
-        </form>
+            </form>
         }
     </div>
 </div>

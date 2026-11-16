@@ -59,6 +59,23 @@ namespace Utulek.Web.Controllers
             {
                 return View(model);
             }
+            
+            var existingUserByName = await _userManager.FindByNameAsync(model.UserName);
+            if (existingUserByName != null)
+            {
+                // První text "UserName" musí přesně sedět s názvem vlastnosti v RegisterViewModelu!
+                ModelState.AddModelError("UserName", "Tato přezdívka je již obsazená.");
+                return View(model);
+            }
+
+            // --- PŘIDÁNO: Kontrola obsazenosti E-mailu ---
+            var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
+            if (existingUserByEmail != null)
+            {
+                ModelState.AddModelError("Email", "Tento e-mail je již zaregistrovaný.");
+                return View(model);
+            }
+            // --- KONEC PŘIDANÉ ČÁSTI ---
 
             var success = await _accountService.RegisterAsync(
                 model.UserName, 
@@ -155,9 +172,37 @@ namespace Utulek.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public IActionResult DepositCredit()
         {
-            return View();
+            return View(new DepositCreditViewModel());
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DepositCredit(DepositCreditViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Challenge();
+
+            // Přičtení částky přímo přes UserManager
+            user.Money += model.Amount;
+            var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+            {
+                TempData["Success"] = $"Úspěšně jste dobili {model.Amount} Kč na svůj účet.";
+                return RedirectToAction(nameof(DepositCredit));
+            }
+
+            ModelState.AddModelError(string.Empty, "Došlo k systémové chybě při dobíjení kreditu.");
+            return View(model);
         }
     }
 }
