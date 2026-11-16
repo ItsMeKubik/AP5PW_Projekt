@@ -65,7 +65,8 @@
 
                             <div class="me-3">
                                 <span class="badge bg-success px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.95rem;">
-                                    <i class="bi bi-wallet2 me-2"></i>@(currentUser?.Money ?? 0) Kč
+                                    <i class="bi bi-wallet2 me-2"></i>@(currentUser?.Money ?? 0) Kč 
+                                    <a class="btn" asp-area="" asp-controller="Account" asp-action="DepositCredit">+</a>
                                 </span>
                             </div>
 

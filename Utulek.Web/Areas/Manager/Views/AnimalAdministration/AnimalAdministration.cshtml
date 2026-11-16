@@ -36,8 +36,7 @@
                         <th>Jméno</th>
                         <th>Věk</th>
                         <th>Stav</th>
-                        <th>Typ</th>
-                        <th>Akce</th>
+                        <th> </th>
                     </tr>
                 </thead>
 
@@ -48,7 +47,6 @@
                             <td>@animal.Name</td>
                             <td>@animal.Age</td>
                             <td>@animal.State</td>
-                            <td>@animal.AnimalCategory</td>
                             <td>
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
                                     <a asp-area="Manager" asp-controller="AnimalAdministration" asp-action="EditAnimal" asp-route-id="@animal.Id"

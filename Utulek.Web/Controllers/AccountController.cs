@@ -146,5 +146,18 @@ namespace Utulek.Web.Controllers
             TempData["Success"] = "Adopce byla úspěšně zrušena.";
             return RedirectToAction(nameof(MyAdoptions));
         }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult DepositCredit()
+        {
+            return View();
+        }
     }
 }

@@ -50,6 +50,7 @@
                             {
                                 <p><strong>Konec:</strong> @adoption.EndDate.Value.ToString("dd.MM.yyyy")</p>
                             }
+                            else {<p><strong>Konec:</strong> Neupřesněno</p>}
                             <div class="d-flex flex-wrap gap-2 mt-3">
                                 <a asp-controller="Animals" asp-action="Details"
                                    asp-route-id="@adoption.AnimalId" class="btn-ma-back">

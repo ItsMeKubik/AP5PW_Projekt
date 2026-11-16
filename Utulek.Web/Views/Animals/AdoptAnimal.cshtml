@@ -64,29 +64,3 @@
            class="btn-back d-block text-center mt-3">Zpět na stránku zvířete</a>
     </form>
 </div>
-
-@section Scripts {
-    <script>
-        (() => {
-            const pricePerMonth = @monthlyPrice;
-            const plans = document.querySelectorAll('.adoption-form input[name="paymentPlan"]');
-            const monthsInput = document.getElementById('months');
-            const monthsBox = document.getElementById('monthsBox');
-            const total = document.getElementById('total');
-
-            function updatePrice() {
-                const plan = document.querySelector('.adoption-form input[name="paymentPlan"]:checked').value;
-                const isOnce = plan === 'once';
-                monthsBox.hidden = !isOnce;
-                monthsInput.disabled = !isOnce;
-                const months = isOnce ? Math.max(1, Math.min(36, Number(monthsInput.value) || 1))
-                                      : plan === 'yearly' ? 12 : 1;
-                total.textContent = (months * pricePerMonth).toLocaleString('cs-CZ') + ' Kč';
-            }
-
-            plans.forEach(radio => radio.addEventListener('change', updatePrice));
-            monthsInput.addEventListener('input', updatePrice);
-            updatePrice();
-        })();
-    </script>
-}

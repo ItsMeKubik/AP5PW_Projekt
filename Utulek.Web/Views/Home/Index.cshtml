@@ -30,7 +30,7 @@
 <!-- Pokud v databázi nějaké obrázky jsou, vykreslíme slider -->
 @if (Model != null && Model.Any())
 {
-    var slides = Model.ToList();
+    var slides = Model.OrderBy(x => Random.Shared.Next()).ToList();
     var slideGroups = slides.Select((slide, index) => new { slide, index })
     .GroupBy(x => x.index / 3)
     .Select(g => g.Select(x => x.slide).ToList())
@@ -100,7 +100,7 @@
     </section>
 }
 
- 
+<section class="section-index">
 <section class="home-about">
     <div class="container">
         <div class="home-about-content">
@@ -128,7 +128,7 @@
             <p>Prohlédněte si některé z našich svěřenců.</p>
 
             @{
-                var galleryAnimals = Model?
+                var galleryAnimals = Model.OrderBy(x => Random.Shared.Next()).ToList()
                 .Where(slide => slide.Animal != null)
                 .Take(5)
                 .ToList();
@@ -154,4 +154,5 @@
                 </div>
             }
         </div>
+    </section>
     </section>

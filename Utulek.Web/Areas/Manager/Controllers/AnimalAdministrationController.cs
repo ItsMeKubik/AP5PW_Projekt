@@ -67,7 +67,7 @@ public class AnimalAdministrationController : Controller
             State = form.State,
             Gender = form.Gender,
             Description = form.Description,
-            AnimalCategoryId = form.AnimalCategoryId,
+            AnimalCategoryId = form.AnimalCategoryId + 1,
             NumberOfAdoptees = form.NumberOfAdoptees
         };
         _animalService.AddAnimal(animal);
@@ -98,7 +98,7 @@ public class AnimalAdministrationController : Controller
             State = animal.State,
             Gender = animal.Gender,
             Description = animal.Description,
-            AnimalCategoryId = animal.AnimalCategoryId,
+            AnimalCategoryId = animal.AnimalCategoryId - 1,
             NumberOfAdoptees = animal.NumberOfAdoptees,
             Image = GetAnimalImage(animal.Id)
         });
@@ -122,7 +122,7 @@ public class AnimalAdministrationController : Controller
         animal.State = form.State;
         animal.Gender = form.Gender;
         animal.Description = form.Description;
-        animal.AnimalCategoryId = form.AnimalCategoryId;
+        animal.AnimalCategoryId = form.AnimalCategoryId + 1;
         animal.NumberOfAdoptees = form.NumberOfAdoptees;
         _animalService.UpdateAnimal(animal);
         

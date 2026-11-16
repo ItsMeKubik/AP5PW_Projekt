@@ -32,6 +32,10 @@ builder.Services.AddScoped<IPaymentService, PaymentService>();
 
 builder.Services.AddScoped<IAccountManager, AccountIdentityManager>();
 builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 
 builder.Services.AddIdentity<Utulek.Infrastructure.Identity.User, Utulek.Infrastructure.Role>(options =>
 {
@@ -45,7 +49,7 @@ builder.Services.AddIdentity<Utulek.Infrastructure.Identity.User, Utulek.Infrast
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
-    options.AccessDeniedPath = "/Home/AccessDenied";
+    options.AccessDeniedPath = "/Account/AccessDenied";
 });
 
 builder.Services.AddAuthorization();

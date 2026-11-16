@@ -20,7 +20,7 @@ public class AnimalFormViewModel
     public AnimalGender Gender { get; set; }
     public string? Description { get; set; }
 
-    [Range(1, int.MaxValue, ErrorMessage = "Zadejte platné ID kategorie.")]
+    [Range(0, int.MaxValue, ErrorMessage = "Zadejte platné ID kategorie.")]
     public int AnimalCategoryId { get; set; }
 
     [Range(0, int.MaxValue)]
