@@ -1,35 +1,66 @@
+<!-- --- PŘIDÁNO: Připojení modelu pro validace --- -->
+@model Utulek.Web.Models.RegisterViewModel
+<!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
+
 <div>
     <div>
-        <form class="register-form" method="post">
+        <!-- --- PŘIDÁNO: Tag helpery do formuláře (asp-controller a asp-action) --- -->
+        <form class="register-form" asp-controller="Account" asp-action="Register" method="post">
             <h3 class="login-heading">Registrujte se:</h3>
+            
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
+
             <div class="mb-4">
-            <label for="email" class="form-label">E-mailová adresa</label>
-            <input type="text" id="registerEmail" name="email" class="form-control" autocomplete="email" required />
+                <label asp-for="Email" class="form-label">E-mailová adresa</label>
+                <!-- --- PŘIDÁNO: Tag helper asp-for a zobrazení chybové hlášky --- -->
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
             </div>  
+
             <div class="mb-4">
-            <label class="form-label">Křestní jméno</label>
-            <input type="text" id="registerFirstName" name="firstName" class="form-control" />
+                <label asp-for="FirstName" class="form-label">Křestní jméno</label>
+                <!-- --- PŘIDÁNO: Tag helper asp-for a zobrazení chybové hlášky --- -->
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+                <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
             </div>
+
             <div class="mb-4">
-            <label class="form-label">Přijmení</label>
-            <input type="text" id="registerLastName" name="lastName" class="form-control" />
+                <label asp-for="LastName" class="form-label">Přijmení</label>
+                <!-- --- PŘIDÁNO: Tag helper asp-for a zobrazení chybové hlášky --- -->
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+                <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
             </div>
+
             <div class="mb-4">
-            <label class="form-label">Přezdívka</label>
-            <input type="text" id="registerUsername" name="userName" class="form-control" />
+                <label asp-for="UserName" class="form-label">Přezdívka</label>
+                <!-- --- PŘIDÁNO: Tag helper asp-for a zobrazení chybové hlášky --- -->
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+                <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
             </div>
+
+            <!-- --- PŘIDÁNO: Úplně nové pole pro Datum narození --- -->
             <div class="mb-4">
-            <label class="form-label">Heslo</label>
-            <input type="password" id="registerPassword" name="password" class="form-control" />
+                <label asp-for="BirthDate" class="form-label">Datum narození</label>
+                <input asp-for="BirthDate" class="form-control" />
+                <span asp-validation-for="BirthDate" class="text-danger"></span>
             </div>
+            <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
+
             <div class="mb-4">
-            <label class="form-label">Heslo znovu</label>
-            <input type="password" id="registerRepeatPassword" name="registerRepeatPassword" class="form-control" />
+                <label asp-for="Password" class="form-label">Heslo</label>
+                <!-- --- PŘIDÁNO: Tag helper asp-for a zobrazení chybové hlášky (zde se propíše StrongPasswordAttribute) --- -->
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+                <!-- --- KONEC PŘIDANÉ ČÁSTI --- -->
             </div>
 
             <div class="form-check d-flex justify-content-center mb-4">
-                <input class="form-check-input me-2" type="checkbox" value="" id="registerCheck" checked
-                       aria-describedby="registerCheckHelpText" />
+                <input class="form-check-input me-2" type="checkbox" id="registerCheck" required />
                 <label class="form-check-label" for="registerCheck">
                     Přečetl(a) jsem si smluvní podmínky a souhlasím s nimi
                 </label>

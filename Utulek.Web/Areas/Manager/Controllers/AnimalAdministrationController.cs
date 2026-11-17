@@ -16,18 +16,31 @@ public class AnimalAdministrationController : Controller
     private readonly IAnimalService _animalService;
     private readonly ICarouselService _carouselService;
     private readonly IWebHostEnvironment _environment;
+    
+    // --- PŘIDÁNO: Služba pro správu adopcí ---
+    private readonly IAdoptionService _adoptionService;
+    // --- KONEC PŘIDANÉ ČÁSTI ---
 
     public AnimalAdministrationController (
         UserManager<AppUser> users,
         RoleManager<AppRole> roles,
         IAnimalService animalService,
         ICarouselService carouselService,
-        IWebHostEnvironment environment)
+        IWebHostEnvironment environment,
+        // --- PŘIDÁNO: Parametr v konstruktoru ---
+        IAdoptionService adoptionService
+        // --- KONEC PŘIDANÉ ČÁSTI ---
+        )
     {
         _animalService = animalService;
         _carouselService = carouselService;
         _environment = environment;
+        
+        // --- PŘIDÁNO: Přiřazení služby ---
+        _adoptionService = adoptionService;
+        // --- KONEC PŘIDANÉ ČÁSTI ---
     }
+    
     [HttpGet]
     public IActionResult AnimalAdministration(string? search)
     {
@@ -117,6 +130,10 @@ public class AnimalAdministrationController : Controller
             return View(form);
         }
 
+        // --- PŘIDÁNO: Uchování původního stavu pro pozdější kontrolu ---
+        var previousState = animal.State;
+        // --- KONEC PŘIDANÉ ČÁSTI ---
+
         animal.Name = form.Name.Trim();
         animal.Age = form.Age;
         animal.State = form.State;
@@ -136,6 +153,22 @@ public class AnimalAdministrationController : Controller
 
         if (form.ImageFile is { Length: > 0 } newImage)
             await SaveImageAsync(animal, newImage);
+
+        // --- PŘIDÁNO: Automatické ukončení adopcí při úhynu nebo odebrání ---
+        if (previousState != form.State && 
+            (form.State == AnimalState.Deceased /* || form.State == AnimalState.Departed */))
+        {
+            var adoptions = _adoptionService.GetAllAdoptions()
+                .Where(a => a.AnimalId == id && (a.EndDate == null || a.EndDate > DateTime.Now))
+                .ToList();
+
+            foreach (var adoption in adoptions)
+            {
+                adoption.EndDate = DateTime.Now;
+                _adoptionService.UpdateAdoption(adoption);
+            }
+        }
+        // --- KONEC PŘIDANÉ ČÁSTI ---
 
         TempData["Success"] = "Zvíře bylo upraveno.";
         return RedirectToAction(nameof(AnimalAdministration));
