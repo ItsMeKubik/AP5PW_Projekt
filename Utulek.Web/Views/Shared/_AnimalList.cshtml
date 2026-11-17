@@ -7,6 +7,7 @@
     var age = Context.Request.Query["age"].ToString();
 
     var animals = Model?.Where(a =>
+        a.State != "Departed" &&
         (string.IsNullOrWhiteSpace(search) ||
             (a.Name?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false) ||
             (a.Description?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false)) &&
@@ -56,7 +57,6 @@
                     <option value="ForAdoption" selected="@(state == "ForAdoption")">K adopci</option>
                     <option value="Adopted" selected="@(state == "Adopted")">Adoptovaní</option>
                     <option value="Deceased" selected="@(state == "Deceased")">Zemřelí</option>
-                    <option value="Departed" selected="@(state == "Departed")">Odešlí</option>
                 </select>
             }
         </div>
@@ -82,12 +82,13 @@
     <div class="row">
         @if (animals != null && animals.Any())
         {
-            @foreach (var animal in animals!)
-            {
-                <div class="col-md-4 mb-4 animal-item" data-name="@animal.Name" data-description="@animal.Description"
-                     data-category="@animal.CategoryName" data-state="@animal.State" data-age="@animal.Age">
-                       
-                    <div class="card h-100 animal-list-card">
+                @foreach (var animal in animals!)
+                {
+                    var isDeceased = animal.State == "Deceased";
+
+                    <div class="col-md-4 mb-4 animal-item">
+
+                        <div class="card h-100 animal-list-card @(isDeceased ? "animal-deceased" : "")">
 
                         @if (!string.IsNullOrWhiteSpace(animal.ImageSrc))
                         {
@@ -102,7 +103,10 @@
                         }
 
                         <div class="card-body">
-                            <h3 class="card-title">@animal.Name</h3>
+                            <div class="animal-title-row">
+                                <h3 class="card-title">@animal.Name</h3>
+                                <span class="animal-state">@animal.StatusText</span>
+                            </div>
 
                             <p class="text-muted small">
                                 Věk: @animal.Age @(animal.Age switch
@@ -116,9 +120,7 @@
                             <p class="text-muted small">
                                 @animal.Description
                             </p>
-                            <p class="text-muted small">
-                                @animal.StatusText
-                            </p>
+                           
 
                             <a asp-controller="Animals" asp-action="Details" asp-route-id="@animal.Id" class="animal-read-more">
                                 Zjistit více

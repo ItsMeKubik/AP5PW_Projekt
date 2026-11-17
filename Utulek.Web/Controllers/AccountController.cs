@@ -29,21 +29,37 @@ namespace Utulek.Web.Controllers
             _adoptionService = adoptionService;
             _animalService = animalService;
         }
-
         [HttpGet]
-        public IActionResult Login() => View();
+        public IActionResult Login()
+        {
+            return View();
+        }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string email, string password)
         {
             var success = await _accountService.LoginAsync(email, password);
+
             if (success)
             {
                 TempData["SuccessMessage"] = "Přihlášení proběhlo úspěšně!";
-                return RedirectToAction("Index", "Home"); 
+                return RedirectToAction("Index", "Home");
             }
-            ViewBag.Error = "Neplatné přihlašovací údaje.";
+
+            var user = await _userManager.FindByEmailAsync(email);
+
+            if (user != null && await _userManager.IsLockedOutAsync(user))
+            {
+                ViewBag.Error = "Váš účet byl zablokován administrátorem. " +
+                                "Pro více informací kontaktujte správce útulku.";
+            }
+            else
+            {
+                ViewBag.Error = "Neplatné přihlašovací údaje.";
+            }
+
             return View();
         }
 

@@ -22,8 +22,7 @@ body {
 }
 
 /*Navbar and footer*/
-.navbar-custom,
-.footer-custom {
+.navbar-custom, .footer-custom {
     background: var(--forest-green);
     color: var(--text-light);
 }
@@ -32,13 +31,12 @@ body {
     padding: 3rem 0;
 }
 
-.navbar-brand,
-.nav-link {
+.navbar-brand, .nav-link, .credit-link {
     color: var(--text-light);
+    text-decoration: none;
 }
 
-.navbar-brand:hover,
-.nav-link:hover {
+.navbar-brand:hover, .nav-link:hover, .credit-link:hover {
     color: var(--warm-orange);
 }
 
@@ -91,8 +89,7 @@ body {
 }
 
 
-.find-more-btn,
-.btn-account {
+.find-more-btn, .btn-account {
     background: var(--dark-orange);
     color: var(--text-light);
     border: 0;
@@ -104,8 +101,7 @@ body {
     transition: 0.25s;
 }
 
-.find-more-btn:hover,
-.btn-account:hover {
+.find-more-btn:hover, .btn-account:hover {
     background: var(--warm-orange);
     color: var(--text-light);
     text-decoration: none;
@@ -272,6 +268,13 @@ body {
     outline-offset: 3px;
 }
 
+.animal-title-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 450;
+    font-size: 1.1rem;
+}
+
 
 /*Carousel navigation*/
 .carousel-navigation {
@@ -282,7 +285,6 @@ body {
     -webkit-text-stroke: 3px;
 }
  
-
 .animal-carousel-btn {
     width: 42px;
     height: 42px;
@@ -585,4 +587,12 @@ body {
 .btn-ma-back:hover, .btn-ma-back:focus {
     background-color: var(--dark-orange);
     transition: 0.2s;
+}
+
+/*Grey background for deceased*/
+.animal-card.animal-deceased,
+.animal-list-card.animal-deceased,
+.gallery-item.animal-deceased {
+    background-color: #eeeeee;
+    filter: grayscale(100%);
 }

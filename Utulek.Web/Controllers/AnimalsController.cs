@@ -38,8 +38,9 @@ namespace Utulek.Web.Controllers
         {
             var animals = categoryId.HasValue
                 ? _animalService.GetAnimalsByCategory(categoryId.Value)
-                : _animalService.GetAllAnimals();
-
+                : _animalService.GetAllAnimals()
+                .Where(a => a.State != AnimalState.Departed)
+                .ToList();
             var viewModel = CreateAnimalViewModels(animals);
             if (!categoryId.HasValue)
             {
@@ -61,7 +62,7 @@ namespace Utulek.Web.Controllers
         public IActionResult Details(int id)
         {
             var animal = _animalService.GetAnimalById(id);
-            if (animal == null)
+            if (animal == null || animal.State == AnimalState.Departed)
             {
                 return NotFound();
             }

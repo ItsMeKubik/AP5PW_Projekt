@@ -49,8 +49,10 @@
                             <div class="row g-3">
                                 @foreach (var slide in slideGroups[i])
                                 {
-                                    <div class="col-md-4">
-                                        <div class="animal-card">
+                                        var isDeceased = slide.Animal?.State.ToString() == "Deceased";
+
+                                        <div class="col-md-4">
+                                        <div class="animal-card @(isDeceased ? "animal-deceased" : "")">
                                             <div class="animal-card-image-wrapper">
                                             <img src="@slide.ImageSrc" class="animal-card-image" alt="@slide.ImageAlt" />
                                             </div>
@@ -139,8 +141,10 @@
                     @for (int i = 0; i < galleryAnimals.Count; i++)
                     {
                         var slide = galleryAnimals[i];
+                        var isDeceased = slide.Animal?.State.ToString() == "Deceased";
+
                         <div class="@(i < 3 ? "col-md-4" : "col-md-6")">
-                            <div class="gallery-item">
+                            <div class="gallery-item @(isDeceased ? "animal-deceased" : "")">
                                 <a asp-controller="Animals" asp-action="Details" asp-route-id="@slide.Animal?.Id" class="animal-read-more">
                                     <img src="@slide.ImageSrc" class="gallery-img" alt="@slide.Animal?.Name" />
                                     <div class="gallery-overlay">

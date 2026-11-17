@@ -20,7 +20,7 @@ namespace Utulek.Infrastructure
             {
                 Id = 2,
                 ImageSrc = "/images/animals/vilicek.jpg",
-                Title = "Vilíček UwU",
+                Title = "Vilíček",
                 ImageAlt = "Vilíček pod stromečkem",
                 AnimalId = 1
             });
