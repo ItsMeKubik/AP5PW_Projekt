@@ -1,9 +1,9 @@
-@using Microsoft.AspNetCore.Identity
-@using Utulek.Infrastructure.Identity
-@inject UserManager<Utulek.Infrastructure.Identity.User> UserManager
+@inject Utulek.Application.Abstraction.IAccountService AccountService
 
 @{
-    var currentUser = await UserManager.GetUserAsync(User);
+    var currentUser = User.Identity?.Name != null
+        ? await AccountService.GetUserByUserNameAsync(User.Identity.Name)
+        : null;
 }
 
 @if (TempData["Error"] is string error)

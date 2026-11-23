@@ -83,7 +83,7 @@
 
 @if (Model.Image is { } photoToRemove)
 {
-    <form id="remove-photo" asp-area="Admin,Manager" asp-controller="Manager" asp-action="DeleteAnimalPhoto" method="post">
+    <form id="remove-photo" asp-area="Manager" asp-controller="AnimalAdministration" asp-action="DeleteAnimalPhoto" method="post">
         @Html.AntiForgeryToken()
         <input type="hidden" name="animalId" value="@Model.Id" />
         <input type="hidden" name="photoId" value="@photoToRemove.Id" />

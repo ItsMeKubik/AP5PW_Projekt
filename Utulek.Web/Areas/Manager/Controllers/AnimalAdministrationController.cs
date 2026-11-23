@@ -1,9 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Utulek.Web.Models;
-using AppUser = Utulek.Infrastructure.Identity.User;
-using AppRole = Utulek.Infrastructure.Role;
 using Utulek.Application.Abstraction;
 using Utulek.Domain.Entities;
 
@@ -17,28 +14,19 @@ public class AnimalAdministrationController : Controller
     private readonly ICarouselService _carouselService;
     private readonly IWebHostEnvironment _environment;
     
-    // --- PŘIDÁNO: Služba pro správu adopcí ---
     private readonly IAdoptionService _adoptionService;
-    // --- KONEC PŘIDANÉ ČÁSTI ---
 
     public AnimalAdministrationController (
-        UserManager<AppUser> users,
-        RoleManager<AppRole> roles,
         IAnimalService animalService,
         ICarouselService carouselService,
         IWebHostEnvironment environment,
-        // --- PŘIDÁNO: Parametr v konstruktoru ---
         IAdoptionService adoptionService
-        // --- KONEC PŘIDANÉ ČÁSTI ---
         )
     {
         _animalService = animalService;
         _carouselService = carouselService;
         _environment = environment;
-        
-        // --- PŘIDÁNO: Přiřazení služby ---
         _adoptionService = adoptionService;
-        // --- KONEC PŘIDANÉ ČÁSTI ---
     }
     
     [HttpGet]
@@ -130,9 +118,7 @@ public class AnimalAdministrationController : Controller
             return View(form);
         }
 
-        // --- PŘIDÁNO: Uchování původního stavu pro pozdější kontrolu ---
         var previousState = animal.State;
-        // --- KONEC PŘIDANÉ ČÁSTI ---
 
         animal.Name = form.Name.Trim();
         animal.Age = form.Age;
@@ -154,9 +140,8 @@ public class AnimalAdministrationController : Controller
         if (form.ImageFile is { Length: > 0 } newImage)
             await SaveImageAsync(animal, newImage);
 
-        // --- PŘIDÁNO: Automatické ukončení adopcí při úhynu nebo odebrání ---
         if (previousState != form.State && 
-            (form.State == AnimalState.Deceased /* || form.State == AnimalState.Departed */))
+            (form.State == AnimalState.Deceased || form.State == AnimalState.Departed))
         {
             var adoptions = _adoptionService.GetAllAdoptions()
                 .Where(a => a.AnimalId == id && (a.EndDate == null || a.EndDate > DateTime.Now))
@@ -168,7 +153,6 @@ public class AnimalAdministrationController : Controller
                 _adoptionService.UpdateAdoption(adoption);
             }
         }
-        // --- KONEC PŘIDANÉ ČÁSTI ---
 
         TempData["Success"] = "Zvíře bylo upraveno.";
         return RedirectToAction(nameof(AnimalAdministration));

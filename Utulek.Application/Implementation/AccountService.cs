@@ -19,6 +19,7 @@ namespace Utulek.Application.Implementation
             public string? PhoneNumber { get; set; }
             public string? FirstName { get; set; }
             public string? LastName { get; set; }
+            public double Money { get; set; }
         }
 
         public AccountService(IAccountManager accountManager)
@@ -38,7 +39,7 @@ namespace Utulek.Application.Implementation
                 FirstName = firstName,
                 LastName = lastName
             };
-            
+
             return await _accountManager.RegisterAsync(userRecord, password);
         }
 
@@ -50,6 +51,36 @@ namespace Utulek.Application.Implementation
         public async Task LogoutAsync()
         {
             await _accountManager.LogoutAsync();
+        }
+
+        public async Task<IUser<int>?> GetUserByUserNameAsync(string userName)
+        {
+            return await _accountManager.GetUserByUserNameAsync(userName);
+        }
+
+        public async Task<bool> IsLockedOutByEmailAsync(string email)
+        {
+            return await _accountManager.IsLockedOutByEmailAsync(email);
+        }
+
+        public async Task<bool> UserNameExistsAsync(string userName)
+        {
+            return await _accountManager.UserNameExistsAsync(userName);
+        }
+
+        public async Task<bool> EmailExistsAsync(string email)
+        {
+            return await _accountManager.EmailExistsAsync(email);
+        }
+
+        public async Task<bool> ChangeUserMoneyAsync(int userId, double delta)
+        {
+            return await _accountManager.ChangeUserMoneyAsync(userId, delta);
+        }
+
+        public async Task<(bool Succeeded, string? Error)> DeleteOwnAccountAsync(int userId)
+        {
+            return await _accountManager.DeleteOwnAccountAsync(userId);
         }
     }
 }

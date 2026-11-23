@@ -6,7 +6,7 @@ namespace Utulek.Web.Models
 {
     public class RegisterViewModel
     {
-        [Required(ErrorMessage = "Uživatelské jméno je povinné.")]
+        [Required(ErrorMessage = "Přezdívka je povinná.")]
         public string UserName { get; set; } = null!;
 
         [Required(ErrorMessage = "Email je povinný.")]

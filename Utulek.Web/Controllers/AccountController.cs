@@ -1,10 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Utulek.Application.Abstraction;
-using Utulek.Infrastructure.Identity;
-using Utulek.Web.Models;
 using Utulek.Domain.Entities;
+using Utulek.Web.Models;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,46 +12,39 @@ namespace Utulek.Web.Controllers
     public class AccountController : Controller
     {
         private readonly IAccountService _accountService;
-        private readonly UserManager<User> _userManager;
         private readonly IAdoptionService _adoptionService;
-        private readonly IAnimalService _animalService; // Přidáno pro rušení adopcí
+        private readonly IAnimalService _animalService;
 
         public AccountController(
             IAccountService accountService,
-            UserManager<User> userManager, 
             IAdoptionService adoptionService,
             IAnimalService animalService)
         {
             _accountService = accountService;
-            _userManager = userManager;
             _adoptionService = adoptionService;
             _animalService = animalService;
         }
+
         [HttpGet]
         public IActionResult Login()
         {
             return View();
         }
 
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string email, string password)
         {
             var success = await _accountService.LoginAsync(email, password);
-
             if (success)
             {
                 TempData["SuccessMessage"] = "Přihlášení proběhlo úspěšně!";
                 return RedirectToAction("Index", "Home");
             }
 
-            var user = await _userManager.FindByEmailAsync(email);
-
-            if (user != null && await _userManager.IsLockedOutAsync(user))
+            if (await _accountService.IsLockedOutByEmailAsync(email))
             {
-                ViewBag.Error = "Váš účet byl zablokován administrátorem. " +
-                                "Pro více informací kontaktujte správce útulku.";
+                ViewBag.Error = "Váš účet byl zablokován administrátorem. Pro více informací kontaktujte správce útulku.";
             }
             else
             {
@@ -64,51 +55,48 @@ namespace Utulek.Web.Controllers
         }
 
         [HttpGet]
-        public IActionResult Register() => View();
+        public IActionResult Register()
+        {
+            return View();
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            // Kontrola validace - zde se aktivuje váš StrongPassword a PastDate atribut
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
-            
-            var existingUserByName = await _userManager.FindByNameAsync(model.UserName);
-            if (existingUserByName != null)
+
+            if (await _accountService.UserNameExistsAsync(model.UserName))
             {
-                // První text "UserName" musí přesně sedět s názvem vlastnosti v RegisterViewModelu!
                 ModelState.AddModelError("UserName", "Tato přezdívka je již obsazená.");
                 return View(model);
             }
 
-            // --- PŘIDÁNO: Kontrola obsazenosti E-mailu ---
-            var existingUserByEmail = await _userManager.FindByEmailAsync(model.Email);
-            if (existingUserByEmail != null)
+            if (await _accountService.EmailExistsAsync(model.Email))
             {
                 ModelState.AddModelError("Email", "Tento e-mail je již zaregistrovaný.");
                 return View(model);
             }
-            // --- KONEC PŘIDANÉ ČÁSTI ---
 
             var success = await _accountService.RegisterAsync(
-                model.UserName, 
-                model.Email, 
-                model.Password, 
-                model.FirstName, 
-                model.LastName, 
-                model.Phone, 
+                model.UserName,
+                model.Email,
+                model.Password,
+                model.FirstName,
+                model.LastName,
+                model.Phone ?? string.Empty,
                 model.BirthDate);
 
             if (success)
             {
                 await _accountService.LoginAsync(model.Email, model.Password);
-
                 TempData["SuccessMessage"] = "Registrace proběhla úspěšně!";
                 return RedirectToAction("Index", "Home");
             }
+
             ViewBag.Error = "Registrace se nezdařila.";
             return View(model);
         }
@@ -120,19 +108,32 @@ namespace Utulek.Web.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        public IActionResult ForgotPassword() => View();
-        
-        public IActionResult Settings() => View();
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+        public IActionResult Settings()
+        {
+            return View();
+        }
 
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> MyAdoptions()
         {
-            var user = await _userManager.GetUserAsync(User);
+            var user = User.Identity?.Name != null
+                ? await _accountService.GetUserByUserNameAsync(User.Identity.Name)
+                : null;
             if (user == null)
+            {
                 return Challenge();
+            }
 
-            var adoptions = _adoptionService.GetAdoptionsByUser(user.Id);
+            var adoptions = _adoptionService.GetAdoptionsByUser(user.Id)
+                .Where(a => (a.EndDate == null || a.EndDate > DateTime.Now) &&
+                            a.Animal?.State != AnimalState.Deceased &&
+                            a.Animal?.State != AnimalState.Departed);
 
             var model = adoptions.Select(a => new MyAdoptionViewModel
             {
@@ -151,13 +152,16 @@ namespace Utulek.Web.Controllers
         [Authorize]
         public async Task<IActionResult> CancelAdoption(int id)
         {
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null) return Challenge();
+            var user = User.Identity?.Name != null
+                ? await _accountService.GetUserByUserNameAsync(User.Identity.Name)
+                : null;
+            if (user == null)
+            {
+                return Challenge();
+            }
 
             var adoption = _adoptionService.GetAdoptionById(id);
-            
-            // Ochrana: Zrušit lze jen existující adopci, která patří aktuálnímu uživateli
-            if (adoption == null || adoption.UserId != user.Id) 
+            if (adoption == null || adoption.UserId != user.Id)
             {
                 return NotFound();
             }
@@ -204,14 +208,16 @@ namespace Utulek.Web.Controllers
                 return View(model);
             }
 
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null) return Challenge();
+            var user = User.Identity?.Name != null
+                ? await _accountService.GetUserByUserNameAsync(User.Identity.Name)
+                : null;
+            if (user == null)
+            {
+                return Challenge();
+            }
 
-            // Přičtení částky přímo přes UserManager
-            user.Money += model.Amount;
-            var result = await _userManager.UpdateAsync(user);
-
-            if (result.Succeeded)
+            var succeeded = await _accountService.ChangeUserMoneyAsync(user.Id, model.Amount);
+            if (succeeded)
             {
                 TempData["Success"] = $"Úspěšně jste dobili {model.Amount} Kč na svůj účet.";
                 return RedirectToAction(nameof(DepositCredit));

@@ -74,7 +74,7 @@ namespace Utulek.Infrastructure
             carousels.Add(new Carousel
             {
                 Id = 8,
-                ImageSrc = "/images/animals/Utulek.Web/wwwroot/images/animals/1f3d0bad8abc4aa08354a71614492d33.jpeg",
+                ImageSrc = "/images/animals/1f3d0bad8abc4aa08354a71614492d33.jpeg",
                 Title = "Přemysl",
                 ImageAlt = "Tukan Přemysl",
                 AnimalId = 8
@@ -84,7 +84,7 @@ namespace Utulek.Infrastructure
             carousels.Add(new Carousel
             {
                 Id = 9,
-                ImageSrc = "/images/animals/Utulek.Web/wwwroot/images/animals/12b782ff3b034f5f8ee22ffe87dcd845.jpg",
+                ImageSrc = "/images/animals/12b782ff3b034f5f8ee22ffe87dcd845.jpg",
                 Title = "Blesk",
                 ImageAlt = "Pes Blesk",
                 AnimalId = 9

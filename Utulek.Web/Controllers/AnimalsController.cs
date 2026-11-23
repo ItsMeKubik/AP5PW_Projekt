@@ -4,8 +4,6 @@ using Utulek.Web.Models;
 using System.Linq;
 using Utulek.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Utulek.Infrastructure.Identity;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -18,20 +16,20 @@ namespace Utulek.Web.Controllers
         private readonly ICarouselService _carouselService;
         private readonly IAdoptionService _adoptionService;
         private readonly IPaymentService _paymentService;
-        private readonly UserManager<User> _userManager;
+        private readonly IAccountService _accountService;
 
         public AnimalsController(
             IAnimalService animalService,
             ICarouselService carouselService,
             IAdoptionService adoptionService,
             IPaymentService paymentService,
-            UserManager<User> userManager)
+            IAccountService accountService)
         {
             _animalService = animalService;
             _carouselService = carouselService;
             _adoptionService = adoptionService;
             _paymentService = paymentService;
-            _userManager = userManager;
+            _accountService = accountService;
         }
 
         public IActionResult Index(int? categoryId)
@@ -192,7 +190,9 @@ namespace Utulek.Web.Controllers
                 return RedirectToAction(nameof(Details), new { id = id });
             }
 
-            var user = await _userManager.GetUserAsync(User);
+            var user = User.Identity?.Name != null
+                ? await _accountService.GetUserByUserNameAsync(User.Identity.Name)
+                : null;
             if (user == null) return Challenge();
 
             double pricePerMonth = 300;
@@ -215,8 +215,7 @@ namespace Utulek.Web.Controllers
                 return RedirectToAction(nameof(AdoptAnimal), new { id = id });
             }
 
-            user.Money -= totalPrice;
-            await _userManager.UpdateAsync(user);
+            await _accountService.ChangeUserMoneyAsync(user.Id, -totalPrice);
 
             var adoption = new Adoption
             {

@@ -1,8 +1,6 @@
 ﻿@using System.Diagnostics.Eventing.Reader
-@using Microsoft.AspNetCore.Identity
-@using Utulek.Infrastructure.Identity
+@inject Utulek.Application.Abstraction.IAccountService AccountService
 @inject Utulek.Application.Abstraction.ICategoryService CategoryService
-@inject UserManager<User> UserManager
 
 <!DOCTYPE html>
 <html lang="en">
@@ -61,7 +59,9 @@
                         }
                         else
                         {
-                            var currentUser = await UserManager.GetUserAsync(User);
+                            var currentUser = User.Identity?.Name != null
+                                ? await AccountService.GetUserByUserNameAsync(User.Identity.Name)
+                                : null;
 
                             <div class="me-3">
                                 <span class="badge bg-success px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.95rem;">

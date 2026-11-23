@@ -1,6 +1,4 @@
-@using Microsoft.AspNetCore.Identity
-@using Utulek.Infrastructure.Identity
-@inject UserManager<User> UserManager
+@inject Utulek.Application.Abstraction.IAccountService AccountService
 @model Utulek.Web.Models.DepositCreditViewModel
 
 <div class="credit-page py-5">
@@ -21,7 +19,9 @@
 
         @if (User.Identity?.IsAuthenticated == true)
         {
-            var currentUser = await UserManager.GetUserAsync(User);
+            var currentUser = User.Identity?.Name != null
+                ? await AccountService.GetUserByUserNameAsync(User.Identity.Name)
+                : null;
             <div class="credit-balance mb-4">
                 <span class="text-muted">Aktuální zůstatek kreditu</span>
                 <strong>@(currentUser?.Money ?? 0) Kč</strong>
@@ -65,3 +65,7 @@
         }
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

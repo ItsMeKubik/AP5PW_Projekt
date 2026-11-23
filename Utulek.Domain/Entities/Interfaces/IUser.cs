@@ -8,5 +8,6 @@
         string? PhoneNumber { get; set; }
         string? FirstName { get; set; }
         string? LastName { get; set; }
+        double Money {get;set;}
     }
 }

@@ -1,49 +1,42 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using AppUser = Utulek.Infrastructure.Identity.User;
+using Utulek.Application.Abstraction;
 
 [Authorize]
 public class SettingsController : Controller
 {
-    private readonly UserManager<AppUser> _users;
-    private readonly SignInManager<AppUser> _signInManager;
+    private readonly IAccountService _accountService;
 
-    public SettingsController(UserManager<AppUser> users, SignInManager<AppUser> signInManager)
+    public SettingsController(IAccountService accountService)
     {
-        _users = users;
-        _signInManager = signInManager;
+        _accountService = accountService;
     }
 
     [HttpGet]
-    public IActionResult Index() => View();
+    public IActionResult Index()
+    {
+        return View();
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteAccount()
     {
-        var person = await _users.GetUserAsync(User);
-        if (person == null)
-            return Challenge();
-
-        if (await _users.IsInRoleAsync(person, "Admin"))
+        var user = User.Identity?.Name != null
+            ? await _accountService.GetUserByUserNameAsync(User.Identity.Name)
+            : null;
+        if (user == null)
         {
-            var admins = await _users.GetUsersInRoleAsync("Admin");
-            if (admins.Count <= 1)
-            {
-                TempData["Error"] = "Poslední administrátor nemůže odstranit svůj účet.";
-                return RedirectToAction(nameof(Index));
-            }
+            return Challenge();
         }
 
-        var result = await _users.DeleteAsync(person);
-        if (!result.Succeeded)
+        var (succeeded, error) = await _accountService.DeleteOwnAccountAsync(user.Id);
+        if (!succeeded)
         {
-            TempData["Error"] = string.Join(" ", result.Errors.Select(e => e.Description));
+            TempData["Error"] = error ?? "Účet se nepodařilo odstranit.";
             return RedirectToAction(nameof(Index));
         }
 
-        await _signInManager.SignOutAsync();
         TempData["SuccessMessage"] = "Váš účet byl trvale odstraněn.";
         return RedirectToAction("Index", "Home");
     }
